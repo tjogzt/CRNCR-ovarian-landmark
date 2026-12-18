@@ -4,7 +4,7 @@ This repository is the standardized, GitHub-ready release of the code, configura
 
 > **Objective response obscures the prognostic difference between complete and partial response in ovarian cancer: a TCGA-OV landmark analysis**
 
-**Release v1.1.0 — 18 December 2026.** Code and results: <https://github.com/tjogzt/CRNCR-ovarian-landmark/tree/v1.1.0>. Archived release: Zenodo DOI [10.5281/zenodo.25366608](https://doi.org/10.5281/zenodo.25366608); concept DOI [10.5281/zenodo.24055537](https://doi.org/10.5281/zenodo.24055537) resolves the latest version. Earlier public releases remain available from their version tags and DOI records.
+**Release v1.1.1 — 18 December 2026.** Code and results: <https://github.com/tjogzt/CRNCR-ovarian-landmark/tree/v1.1.1>. Archived releases: Zenodo concept DOI [10.5281/zenodo.24055537](https://doi.org/10.5281/zenodo.24055537) always resolves the latest archived version. Earlier public releases remain available from their version tags and DOI records.
 
 ## Scientific scope
 

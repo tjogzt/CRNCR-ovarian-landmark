@@ -19,13 +19,13 @@ authors:
     given-names: Tao
     orcid: "https://orcid.org/0009-0001-0779-2245"
 license: MIT
-version: "1.1.0"
+version: "1.1.1"
 date-released: "2026-12-18"
 repository-code: "https://github.com/tjogzt/CRNCR-ovarian-landmark"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25366608"
-    description: "Zenodo archive of version 1.1.0; concept DOI 10.5281/zenodo.24055537"
+    value: "10.5281/zenodo.24055537"
+    description: "Zenodo concept DOI resolving the latest archived release (v1.1.1); version DOI is recorded in the Zenodo record"
 abstract: "Reproducible analysis code and manuscript sources for a landmark analysis of first-line response and subsequent survival in the TCGA ovarian cancer cohort."
 keywords:
   - ovarian cancer

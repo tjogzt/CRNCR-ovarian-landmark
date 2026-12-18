@@ -36,6 +36,6 @@ Formal tables from scripts 34-35 are unchanged. The regenerated Figure S6 PDF di
 
 The frozen-method registry was added after the validated baseline `e7a5523e4a4b46c6b1c0c28e7169fd6929512ee0` (annotated tag `submission-baseline-20261218`) without editing any analysis script or numeric result. `make check` now also verifies the registry schema, per-entry source SHA-256 and anchor occurrence, the presence of every affected-output path and the digest of the generated human view. `make audit` and the existing clinical outputs are unchanged by this documentation-only governance layer.
 
-## Release v1.1.0 artifact identity
+## Release v1.1.1 artifact identity
 
-Release v1.1.0 is the public archival version dated 2026-12-18. Its GitHub tag is `v1.1.0`, its version DOI is `10.5281/zenodo.25366608`, and the concept DOI `10.5281/zenodo.24055537` resolves the latest release. The public archive contains only the tracked, non-cache release tree; the pre-release provenance tags and internal review directories remain local and are not required to reproduce the analysis. The scientific result tables are unchanged relative to the preceding public release.
+Release v1.1.1 is the public archival version dated 2026-12-18. Its GitHub tag is `v1.1.1`. The Zenodo concept DOI `10.5281/zenodo.24055537` resolves the latest archived release and its version-specific DOI; citing the concept DOI in manuscript and software metadata avoids a version archive citing a not-yet-registered DOI. The public archive contains only the tracked, non-cache release tree; the pre-release provenance tags and internal review directories remain local and are not required to reproduce the analysis. The scientific result tables are unchanged relative to the preceding public release.

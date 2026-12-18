@@ -1,5 +1,10 @@
 # Changelog
 
+## Release v1.1.1 — 2026-12-18
+
+- Corrects archival self-citation to use the persistent Zenodo concept DOI `10.5281/zenodo.24055537`, which resolves the latest release and its version-specific DOI.
+- Supersedes v1.1.0 for citation and submission use; scientific analyses and results are identical. v1.1.1 is the release intended for the ESMO Open submission.
+
 ## Release v1.1.0 — 2026-12-18
 
 - Final archival release integrating the standardized repository with the prior public GitHub history, without rewriting earlier release tags.
