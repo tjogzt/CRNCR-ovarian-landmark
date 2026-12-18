@@ -12,7 +12,8 @@
 #   - data/supplementary/SupplementaryData1_TCGA_OV_cases.csv: published
 #     case-level landmark flags, response labels, recorded therapy end, OS time
 #     and OS indicator.
-#   - config/analysis.yml: survival.days_per_month.
+#   - config/analysis.yml: survival.days_per_month and
+#     selection_tipping.synthetic_landmark_time_months.
 # Outputs:
 #   - results/tables/ov_selection_tipping/landmark_selection_tipping.csv:
 #     observed fit, two extreme re-inclusion scenarios and the full tipping
@@ -20,10 +21,12 @@
 #   - results/tables/ov_selection_tipping/landmark_selection_tipping_summary.csv:
 #     one-row summary used in the manuscript text, including Kaplan-Meier
 #     median OS from diagnosis for included and excluded NCR patients.
-# Runtime parameters: none beyond the configured days-per-month constant.
+# Runtime parameters: configured days-per-month conversion and hypothetical
+#   assignment time; observed cohort counts are read from Data 1.
 # Notes:
 #   - Excluded patients have no usable landmark. The extreme scenarios assign
-#     them a synthetic time of 0.01 month after the landmark: all CR deaths and
+#     them a synthetic time of the configured landmark-relative duration:
+#     all CR deaths and
 #     all NCR censoring (adverse), or the reverse (favourable). These bounds are
 #     deliberately implausible; persistence of the association under them shows
 #     that the direction of the CR-NCR contrast is not created by landmark
@@ -44,6 +47,9 @@ project_dir <- normalizePath(file.path(dirname(script_path), ".."), mustWork = T
 source(file.path(project_dir, "R", "00_project_configuration.R"))
 config <- load_project_configuration(project_dir)
 mo <- config$analysis$survival$days_per_month
+scenario_time <- as.numeric(
+  config$analysis$selection_tipping$synthetic_landmark_time_months
+)
 
 cases_path <- file.path(project_dir, "data", "supplementary", "SupplementaryData1_TCGA_OV_cases.csv")
 out_dir <- file.path(config$paths$results_dir, "tables", "ov_selection_tipping")
@@ -61,6 +67,8 @@ included <- cases %>%
   transmute(time = (OS_days - therapy_end) / mo, event = event, ncr = ncr)
 excluded <- cases %>%
   filter(main_landmark_cohort == 0)
+n_excluded_cr <- sum(excluded$response4 == "CR")
+n_excluded_ncr <- sum(excluded$response4 != "CR")
 
 stopifnot(nrow(included) == 372L, sum(included$event) == 220L,
           nrow(excluded) == 82L,
@@ -92,34 +100,49 @@ observed <- fit_binary(
 adverse <- bind_rows(
   included,
   tibble(
-    time = 0.01,
+    time = scenario_time,
     event = as.integer(excluded$response4 == "CR"),
     ncr = as.integer(excluded$response4 != "CR")
   )
 )
+# Counterfactual attribution is intentionally asymmetric: every excluded CR is
+# assigned a death and every excluded non-CR case is censored. The synthetic
+# times are fixed at the configured duration and are not estimated from data.
 adverse_fit <- fit_binary(
   adverse, "adverse_extreme",
-  "All 46 excluded CR patients die at 0.01 month; all 36 excluded NCR patients censored at 0.01 month"
+  sprintf(
+    "All %d excluded CR patients die at %g month; all %d excluded NCR patients censored at %g month",
+    n_excluded_cr, scenario_time, n_excluded_ncr, scenario_time
+  )
 )
 
 favourable <- bind_rows(
   included,
   tibble(
-    time = 0.01,
+    time = scenario_time,
     event = as.integer(excluded$response4 != "CR"),
     ncr = as.integer(excluded$response4 != "CR")
   )
 )
+# Reverse the attribution: all excluded non-CR patients die and all excluded CR
+# patients are censored at the same configured time. Together the two scenarios
+# illustrate sensitivity to extreme assumptions, not credible bounds.
 favourable_fit <- fit_binary(
   favourable, "favourable_extreme",
-  "All 36 excluded NCR patients die at 0.01 month; all 46 excluded CR patients censored at 0.01 month"
+  sprintf(
+    "All %d excluded NCR patients die at %g month; all %d excluded CR patients censored at %g month",
+    n_excluded_ncr, scenario_time, n_excluded_cr, scenario_time
+  )
 )
 
 tipping_curve <- function(death_response, scenario_prefix) {
+  # Add excluded patients of one response class one at a time as early deaths;
+  # every other excluded patient remains censored. The resulting sequence
+  # locates how many such deaths are needed before the HR interval includes 1.
   deaths <- which(excluded$response4 == death_response)
   bind_rows(lapply(seq_along(deaths), function(k) {
     scenario <- tibble(
-      time = 0.01,
+      time = scenario_time,
       event = 0L,
       ncr = as.integer(excluded$response4 != "CR")
     )
@@ -127,7 +150,10 @@ tipping_curve <- function(death_response, scenario_prefix) {
     fit_binary(
       bind_rows(included, scenario),
       paste0(scenario_prefix, "_", k),
-      paste0(k, " excluded ", death_response, " deaths at 0.01 month; all other excluded patients censored")
+      sprintf(
+        "%d excluded %s deaths at %g month; all other excluded patients censored",
+        k, death_response, scenario_time
+      )
     )
   }))
 }

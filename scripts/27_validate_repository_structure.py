@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import hashlib
 import io
 import json
 import os
@@ -329,6 +330,88 @@ def validate_analysis_config(parsed: dict[Path, Any], errors: list[str]) -> None
             add_error(errors, f"Missing key analysis configuration: {dotted_path}")
 
 
+def validate_method_registry(contract: Any, errors: list[str]) -> None:
+    """Check the machine-readable protocol registry and its generated human view.
+
+    The registry is an audit snapshot, not a runtime input source. Each source
+    hash pins the reviewed baseline, and each anchor proves that the registered
+    declaration still occurs in that exact source file. A legitimate protocol
+    change therefore requires an explicit registry review and new baseline.
+    """
+    if not isinstance(contract, dict):
+        add_error(errors, "Method-registry contract must be a JSON object")
+        return
+    if contract.get("schema_version") != "2.0":
+        add_error(errors, "Method-registry contract must declare schema_version 2.0")
+    baseline = contract.get("baseline_commit")
+    if not isinstance(baseline, str) or re.fullmatch(r"[0-9a-f]{40}", baseline) is None:
+        add_error(errors, "Method-registry baseline_commit must be a 40-character lowercase SHA-1")
+    partition = contract.get("configuration_partition")
+    if not isinstance(partition, dict) or not all(
+        isinstance(partition.get(key), str) and partition[key].strip()
+        for key in ("policy", "submission_lock", "method_registry", "human_view")
+    ):
+        add_error(errors, "Method-registry contract is missing its three-tier configuration partition")
+    registry = contract.get("method_registry")
+    if not isinstance(registry, list) or not registry:
+        add_error(errors, "Method-registry contract must contain a nonempty method_registry list")
+        return
+    required = {
+        "id", "category", "value", "expression", "source_file", "source_symbol",
+        "anchor_text", "source_sha256", "scientific_meaning", "estimand",
+        "validation_level", "affected_outputs",
+    }
+    categories = {"tunable", "frozen_protocol", "math_or_presentation"}
+    levels = {"dynamic_regression", "static_inventory"}
+    seen: set[str] = set()
+    for index, entry in enumerate(registry):
+        label = f"method_registry[{index}]"
+        if not isinstance(entry, dict):
+            add_error(errors, f"{label} must be an object")
+            continue
+        missing = sorted(required - set(entry))
+        if missing:
+            add_error(errors, f"{label} missing fields: {', '.join(missing)}")
+            continue
+        if not re.fullmatch(r"[a-z0-9]+(?:[_.][a-z0-9]+)*", str(entry["id"])):
+            add_error(errors, f"{label} has invalid id: {entry['id']!r}")
+        if entry["id"] in seen:
+            add_error(errors, f"Duplicate method_registry id: {entry['id']}")
+        seen.add(entry["id"])
+        if entry["category"] not in categories:
+            add_error(errors, f"{entry['id']} has invalid category")
+        if entry["validation_level"] not in levels:
+            add_error(errors, f"{entry['id']} has invalid validation_level")
+        for field in ("expression", "source_symbol", "anchor_text", "scientific_meaning", "estimand"):
+            if not isinstance(entry[field], str) or not entry[field].strip():
+                add_error(errors, f"{entry['id']} requires nonempty {field}")
+        if "value" not in entry:
+            add_error(errors, f"{entry['id']} requires a value")
+        affected = entry["affected_outputs"]
+        if not isinstance(affected, list) or not affected:
+            add_error(errors, f"{entry['id']} requires nonempty affected_outputs")
+        else:
+            for output in affected:
+                if not isinstance(output, str) or not (ROOT / output).exists():
+                    add_error(errors, f"{entry['id']} references missing affected output: {output!r}")
+        source = ROOT / str(entry["source_file"])
+        if not source.is_file():
+            add_error(errors, f"{entry['id']} references missing source file: {entry['source_file']}")
+            continue
+        if hashlib.sha256(source.read_bytes()).hexdigest() != entry["source_sha256"]:
+            add_error(errors, f"{entry['id']} source hash changed; review the frozen protocol registry: {entry['source_file']}")
+        if isinstance(entry["anchor_text"], str) and entry["anchor_text"] not in source.read_text(encoding="utf-8"):
+            add_error(errors, f"{entry['id']} anchor no longer occurs in {entry['source_file']}")
+    view_expected = contract.get("governance_view_sha256")
+    view_path = ROOT / str(partition.get("human_view", "")) if isinstance(partition, dict) else ROOT
+    if not isinstance(view_expected, str) or re.fullmatch(r"[0-9a-f]{64}", view_expected) is None:
+        add_error(errors, "Method-registry contract requires governance_view_sha256")
+    elif not view_path.is_file():
+        add_error(errors, f"Missing generated method-registry view: {view_path.relative_to(ROOT)}")
+    elif hashlib.sha256(view_path.read_bytes()).hexdigest() != view_expected:
+        add_error(errors, "docs/METHOD_REGISTRY.md differs from the generated view digest in the contract")
+
+
 def validate_document_style(parsed: dict[Path, Any], errors: list[str]) -> None:
     path = ROOT / "config" / "submission_profile.json"
     profile = parsed.get(path)
@@ -558,6 +641,7 @@ def main() -> int:
     validate_local_paths(errors)
     parsed = load_structured_files(errors)
     validate_analysis_config(parsed, errors)
+    validate_method_registry(parsed.get(ROOT / "config/reproduction_contract.json"), errors)
     validate_document_style(parsed, errors)
     validate_syntax(errors)
 

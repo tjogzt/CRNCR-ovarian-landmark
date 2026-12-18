@@ -1,13 +1,14 @@
 {
   "output_prefix": "ESMO_Open",
   "document_metadata": {
-    "creator": "Project contributors",
-    "title": "Journal submission",
-    "description": "Original Article submission package"
+    "creator": "Qingqing Mo; Pingbo Chen; Cheng Xu; Ya Wang; Ting Hu; Qian Sun; Tao Zhu",
+    "title": "Objective response obscures the prognostic difference between complete and partial response in ovarian cancer: a TCGA-OV landmark analysis",
+    "description": "Original Article submitted to ESMO Open"
   },
   "limits": {
     "main_words": 4000,
     "abstract_words": 300,
+    "key_message_characters": 400,
     "references": 100,
     "display_items": 5,
     "highlights_minimum": 3,
@@ -47,6 +48,7 @@
     "table_cell_margin_twips": 60,
     "table_space_after_twips": 80,
     "table_font_size_half_points": 16,
+    "supplementary_table_s7_font_size_half_points": 22,
     "main_table_font_size_half_points": 16,
     "table_note_font_size_half_points": 18,
     "table_note_line_spacing_twips": 216,
@@ -271,23 +273,23 @@
       0.10642
     ],
     "supplementary_table_s7_a_fractions": [
-      0.045,
-      0.21,
-      0.045,
-      0.06,
-      0.185,
-      0.07,
-      0.065,
-      0.185,
-      0.07,
-      0.065
+      0.08334,
+      0.18938,
+      0.0379,
+      0.07198,
+      0.14146,
+      0.08047,
+      0.08047,
+      0.15405,
+      0.08047,
+      0.08048
     ],
     "supplementary_table_s7_b_fractions": [
-      0.26,
-      0.22,
-      0.18,
-      0.17,
-      0.17
+      0.20736,
+      0.19835,
+      0.13587,
+      0.25952,
+      0.1989
     ],
     "supplementary_table_s5_fonts": {
       "a": {
@@ -411,9 +413,9 @@
         "column_separation_pt": 2.5
       },
       "S7": {
-        "size_pt": 8.5,
-        "leading_pt": 10.2,
-        "column_separation_pt": 1.0
+        "size_pt": 11.0,
+        "leading_pt": 13.2,
+        "column_separation_pt": 2.0
       }
     }
   },
@@ -795,9 +797,13 @@
           538,
           240
         ],
+        "output_page_size_pt": [
+          538,
+          172
+        ],
         "raster_size_px": [
           4488,
-          2007
+          1434
         ],
         "baseline_png_sha256": "3ffd90e4d28f5c160af06407938d82fd6efd091617a3f81bffaef78fdd0ceede",
         "preserved_panels": [],

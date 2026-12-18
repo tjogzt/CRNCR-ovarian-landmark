@@ -1,0 +1,40 @@
+# STROBE checklist (cohort studies)
+
+The checklist follows von Elm et al., Lancet 2007. Locations refer to section headings in the main manuscript and Supplementary Appendix.
+
+| No. | Item | Recommendation (abridged) | Location in manuscript |
+|---|---|---|---|
+| 1a | Title and abstract | Indicate the design with a commonly used term in the title or abstract | Title ("landmark analysis"); Abstract, *Patients and methods* |
+| 1b | | Informative, balanced summary of what was done and found | Abstract |
+| 2 | Background/rationale | Scientific background and rationale | Introduction, paragraphs 1–2 |
+| 3 | Objectives | Specific objectives, including pre-specified hypotheses | Introduction, final paragraph; Patients and methods, *Study design* (primary objective; OS and PFI endpoints; post hoc analyses labelled) |
+| 4 | Study design | Key elements of the design, early in the paper | Patients and methods, *Study design*; Figure 1 |
+| 5 | Setting | Setting, locations, dates of recruitment, exposure, follow-up and data collection | Patients and methods, *TCGA-OV cohort and treatment dates*, *External cohorts*; Supplementary Methods, *Source-cohort settings and recruitment periods*; Declarations, *Data availability* (GDC access date). Verified source settings and available recruitment periods are reported there. TCGA-OV is a multicentre resource without a common calendar accrual interval in the public releases used here; the GSE63885 source reports treatment eras rather than exact dates, and GSE23554 does not report exact accrual dates |
+| 6a | Participants | Eligibility criteria, sources and methods of selection; methods of follow-up | Patients and methods, *TCGA-OV cohort and treatment dates*, *Landmark definition*, *External cohorts*; Supplementary Methods, *TCGA-OV clinical data and response labels*, *First-line treatment dates and landmark* |
+| 6b | | Matched studies: matching criteria | Not applicable |
+| 7 | Variables | Define outcomes, exposures, predictors, confounders and effect modifiers | Patients and methods, *TCGA-OV cohort and treatment dates* (response, OS, PFI, covariates), *Response codings and model comparison*; Supplementary Methods, *Exploratory molecular analyses* |
+| 8 | Data sources/measurement | Sources of data and methods of assessment for each variable | Patients and methods, *TCGA-OV cohort and treatment dates* (TCGA-CDR, UCSC Xena, GDC), *External cohorts*; Supplementary Methods |
+| 9 | Bias | Efforts to address potential sources of bias | Patients and methods, *Landmark definition* (time-origin alignment; residual guarantee-time bias acknowledged), *Selection and population sensitivity analyses*; Supplementary Methods, *First-line treatment dates and landmark* (treatment-date audit, Supplementary Data 3); Results, *PD-step estimates were sensitive to cohort selection*; Discussion, limitations paragraph |
+| 10 | Study size | How the study size was arrived at | Fixed by the available public data (Figure 1). Power and minimal detectable hazard ratios: Results, *Objective response obscured the PR–CR difference*; Supplementary Results, *Relative support and power*, *Power for the PD step*; Supplementary Figure S1C |
+| 11 | Quantitative variables | Handling of quantitative variables; groupings chosen and why | Patients and methods and Supplementary Methods: age per 10 years; FIGO stage and residual-disease groupings; end-date plausibility window of 60–365 days |
+| 12a | Statistical methods | All statistical methods, including those used to control for confounding | Patients and methods, *Response codings and model comparison* to *Software and data*; Supplementary Methods, *Model constraints and selection* through *Discrimination and diagnostics* |
+| 12b | | Methods used to examine subgroups and interactions | Patients and methods, *Selection and population sensitivity analyses*; Supplementary Methods, *Treatment, population and power analyses* (treatment subsets, operational HGSOC, residual-disease strata and interaction), *Exploratory molecular analyses* (30 pre-specified interactions) |
+| 12c | | How missing data were addressed | Multiple imputation of covariates; inverse probability of inclusion weighting and descriptive treatment-end-date scenarios for landmark inclusion (Patients and methods, *Selection and population sensitivity analyses*; Supplementary Methods, *Selection sensitivity analyses*) |
+| 12d | | Cohort study: how loss to follow-up was addressed | Censoring in Cox models; patients who died or were censored before the landmark were excluded (Figure 1); reverse Kaplan–Meier follow-up (Results, *Cohort*) |
+| 12e | | Sensitivity analyses | Patients and methods, *Selection and population sensitivity analyses*; Table 2; Supplementary Tables S2–S3 and S5 (all eight existing OS origins); Supplementary Figures S1–S2; Supplementary Data 5 (full existing result tables and navigation) |
+| 13a | Participants | Numbers of individuals at each stage | Results, *Cohort*; Figure 1; Table S1(b) (external flow); Supplementary Results, *PFI (secondary)* and *Power for the PD step*; Supplementary Data 4 (endpoint-specific and covariate-complete risk sets) |
+| 13b | | Reasons for non-participation at each stage | Figure 1 (OS exclusion reasons); Table 1 (excluded patients); Supplementary Methods, *First-line treatment dates and landmark*; Supplementary Results, *PFI (secondary)*; Supplementary Data 1, 3 and 4; risk_set_audit_summary.csv in Supplementary Data 5 |
+| 13c | | Flow diagram | Figure 1 |
+| 14a | Descriptive data | Characteristics of participants and information on exposures and potential confounders | Table 1; Supplementary Table S1 (external cohorts) |
+| 14b | | Number of participants with missing data for each variable | Table 1 ("Missing" rows) |
+| 14c | | Summarise follow-up time | Results, *Cohort* (reverse Kaplan–Meier median 73 months after the landmark); Table 1 |
+| 15 | Outcome data | Numbers of outcome events or summary measures over time | Results, *Cohort* (220 deaths); Table 1 (deaths by response); Figure 2 (numbers at risk) |
+| 16a | Main results | Unadjusted and confounder-adjusted estimates with precision; which confounders and why | Results, *Objective response obscured the PR–CR difference*; Table 2 (adjustment for age, stage and residual disease) |
+| 16b | | Category boundaries when continuous variables were categorised | Patients and methods; Supplementary Methods (stage, residual disease, end-date window) |
+| 16c | | Translate relative risk into absolute risk where relevant | Results, *Objective response obscured the PR–CR difference*: 36-month RMST difference; Supplementary Results, *RMST and tail support*, and Table S5(c): existing 36- and 60-month differences with numbers at risk |
+| 17 | Other analyses | Other analyses done (subgroups, interactions, sensitivity) | Results, *Robustness across treatment and disease subsets*, *External consistency and its limits*, *PD-step estimates were sensitive to cohort selection*, *Exploratory cross-cancer and molecular findings*; Supplementary Results |
+| 18 | Key results | Key results with reference to the study objectives | Discussion, paragraph 1 |
+| 19 | Limitations | Limitations, sources of potential bias or imprecision; direction and magnitude | Discussion, PD paragraph and limitations paragraph |
+| 20 | Interpretation | Cautious overall interpretation in light of objectives, limitations, multiplicity and other evidence | Discussion, paragraphs 2–4 and conclusion |
+| 21 | Generalisability | External validity of the results | Discussion, limitations paragraph (treatment era, legacy labels, external heterogeneity); Results, *Exploratory cross-cancer and molecular findings* |
+| 22 | Funding | Sources of funding and role of funders | Declarations, *Funding* (National Natural Science Foundation of China, grant nos. 82403759 to Cheng Xu and 82403616 to Ya Wang; the funders had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript) |

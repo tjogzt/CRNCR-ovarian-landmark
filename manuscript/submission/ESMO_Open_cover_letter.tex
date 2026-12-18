@@ -1,0 +1,167 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Arial}
+  \setsansfont[]{Arial}
+  \setmonofont[]{Courier New}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% ==============================================================================
+% File: latex_header.tex
+% Purpose: Define shared reviewer-friendly LaTeX formatting for the manuscript.
+% Author: Project authors
+% Created: 2026-10-15
+% Inputs: Included by scripts/23_build_submission_latex.py.
+% Outputs: Formatting definitions embedded in generated TeX and PDF files.
+% ==============================================================================
+% Shared reviewer-friendly formatting for the ESMO Open manuscript and SI.
+\usepackage{pdflscape}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{caption}
+\setstretch{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{3em}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.25em,topsep=0.35em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\footnotesize Response grouping and survival in ovarian cancer}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\@title\par}
+  \end{center}
+  \vspace{0.7em}
+}
+\makeatother
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\fancyhead[R]{}
+\renewcommand{\headrulewidth}{0pt}
+\geometry{margin=20mm,top=15mm,bottom=15mm}
+\setstretch{1.0}
+\setlength{\parskip}{0.2em}
+\begin{document}
+\fontsize{10.5}{12.8}\selectfont
+
+17 December 2026
+
+The Editor\\
+\emph{ESMO Open}
+
+Dear Editor,
+
+\textbf{Original Article for consideration: ``Objective response
+obscures the prognostic difference between complete and partial response
+in ovarian cancer: a TCGA-OV landmark analysis''}
+
+We submit this Original Article for consideration in \emph{ESMO Open}.
+
+First-line trials and prognostic studies record complete response (CR)
+and partial response (PR) separately, then usually pool them as
+objective response. We asked whether that convention keeps the
+prognostic information carried by the original categories. In TCGA-OV,
+among 372 patients alive at a patient-specific landmark at the end of
+first-line therapy, PR was associated with a hazard ratio for death of
+3.61 versus CR (95\% CI 2.54--5.13). A single
+CR-versus-non-complete-response (NCR) coding fitted better than the
+objective-response coding, and the objective-response constraint was
+rejected (\emph{P} = 8.5×10\textsuperscript{-10}), driven by the PR--CR difference.
+
+Three external cohorts were directionally consistent (pooled HR 4.25,
+95\% CI 1.43--12.6), but the Hartung--Knapp--Sidik--Jonkman interval
+included 1, and the only external four-class cohort did not reproduce
+the internal NCR plateau. The estimate was imprecise in patients without
+macroscopic residual disease. These findings therefore represent
+prognostic associations in a historical cohort, not evidence that
+raising CR rates lengthens survival; they do not change objective
+response rate as a measure of antitumour activity or maintenance-therapy
+eligibility.
+
+For readers who design and interpret first-line trials, the practical
+implication is that CR and PR should be reported separately in
+prognostic analyses, or the CR/PR split should be shown alongside any
+CR-versus-NCR grouping. We believe the manuscript fits the clinical and
+methodological scope of \emph{ESMO Open} because the question concerns
+how response outcomes are reported and interpreted in first-line ovarian
+cancer studies.
+
+The manuscript has not been published, is not under consideration
+elsewhere, and has not been posted as a preprint. All authors have
+approved the submission and declare no conflicts of interest. This work
+was supported by the National Natural Science Foundation of China (grant
+nos. 82403759 and 82403616). The study uses public, de-identified data
+from ethically approved studies with informed consent, is reported
+according to STROBE, and labels post hoc analyses; it was not publicly
+registered. The main text is 3,994 words, the structured abstract is 297
+words, and the manuscript includes 2 tables, 3 figures and 47
+references. Supplementary Data 1--5 and a STROBE checklist accompany the
+manuscript. The private frozen code snapshot
+\texttt{CRNCR\_reviewer\_code\_20261217.zip} accompanies the submission
+for review. The analysis code is publicly available at
+https://github.com/tjogzt/CRNCR-ovarian-landmark (release v1.1.0; DOI
+10.5281/zenodo.25366608).
+
+Thank you for considering our work.
+
+Yours sincerely,
+
+Tao Zhu\\
+Department of Obstetrics and Gynecology, National Clinical Research
+Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical
+College, Huazhong University of Science and Technology, Wuhan, China\\
+E-mail: zhutao@tjh.tjmu.edu.cn; ORCID: 0009-0001-0779-2245
+
+\end{document}

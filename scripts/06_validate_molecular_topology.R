@@ -262,6 +262,10 @@ classify_topology <- function(tab, effect_cutoff = molecular_config$gene_effect_
 
 run_one <- function(expression, phenotype, label_name, label_column, adjustment_name,
                     covariates, complete_on, level) {
+  # Evaluate the three prespecified expression codings in one label/adjustment
+  # stratum. The same prepared samples and design covariates are used for M1,
+  # M2 and M3. The two contrast matrices encode the plateau and objective-
+  # response constraints, and information criteria are computed per feature.
   prepared <- prepare_analysis(expression, phenotype, label_column, covariates, complete_on)
   y <- prepared$expression
   ph <- prepared$phenotype
@@ -323,6 +327,10 @@ run_one <- function(expression, phenotype, label_name, label_column, adjustment_
 }
 
 run_grid <- function(expression, level) {
+  # Cross every response-label source with every adjustment definition. Each
+  # row records the fitted coefficient rank so aliased or rank-deficient
+  # designs can be diagnosed; no topology label is assigned before the grid
+  # finishes its feature-wise multiple-testing correction.
   output <- list()
   designs <- list()
   i <- 1L

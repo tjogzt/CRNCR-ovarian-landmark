@@ -1,0 +1,33 @@
+% ==============================================================================
+% File: latex_header.tex
+% Purpose: Define shared reviewer-friendly LaTeX formatting for the manuscript.
+% Author: Project authors
+% Created: 2026-10-15
+% Inputs: Included by scripts/23_build_submission_latex.py.
+% Outputs: Formatting definitions embedded in generated TeX and PDF files.
+% ==============================================================================
+% Shared reviewer-friendly formatting for the ESMO Open manuscript and SI.
+\usepackage{pdflscape}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{caption}
+\setstretch{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{3em}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.25em,topsep=0.35em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\footnotesize Response grouping and survival in ovarian cancer}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\@title\par}
+  \end{center}
+  \vspace{0.7em}
+}
+\makeatother
+\captionsetup{font=small,labelfont=bf}

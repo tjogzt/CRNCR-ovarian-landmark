@@ -64,6 +64,9 @@ read_expression_samples <- function(path) {
   strsplit(header, "\t", fixed = TRUE)[[1]][-1]
 }
 
+# Map the source clinical-matrix wording to the four canonical response labels.
+# Unrecognised or missing source values remain NA rather than being assigned a
+# response category by position or by guessing from survival.
 canonical_response <- function(x) {
   case_when(
     x == "Complete Remission/Response" ~ "CR",
@@ -74,6 +77,8 @@ canonical_response <- function(x) {
   )
 }
 
+# Collapse the legacy free-text FIGO stage into the ordered three-level factor
+# used by every adjusted model; unknown stage strings are missing, not stage I.
 stage_group <- function(x) {
   case_when(
     grepl("Stage I($|A|B|C| )|Stage II($|A|B|C| )", x, ignore.case = TRUE) ~ "I-II",
@@ -83,6 +88,8 @@ stage_group <- function(x) {
   )
 }
 
+# Normalize the four recorded postoperative residual-disease categories while
+# preserving their clinically ordered levels and keeping non-recorded values NA.
 residual_group <- function(x) {
   case_when(
     x == "No Macroscopic disease" ~ "R0",
@@ -332,6 +339,10 @@ cv_cindex <- function(
 }
 
 fit_model_set <- function(data, time_col, event_col, endpoint, adjusted = FALSE) {
+  # Fit the four-category, objective-response and CR-threshold coding on one
+  # shared complete-case sample. Model-based Cox estimates use Efron ties.
+  # Cross-validation reuses the same precomputed folds for all three codings;
+  # nested likelihood-ratio tests compare each constrained coding with M1.
   required <- c(time_col, event_col, "response4", "response_m2", "response_m3")
   covariates <- if (adjusted) c("age_10y", "stage_group", "residual_group") else character()
   dat <- data[complete.cases(data[, c(required, covariates)]), , drop = FALSE]

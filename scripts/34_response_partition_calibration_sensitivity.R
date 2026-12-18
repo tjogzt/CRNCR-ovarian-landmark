@@ -12,7 +12,8 @@
 #     data/processed/pancancer_patient_response_treatment.csv, read through the
 #     configured processed-data directory.
 #   - config/analysis.yml: landmark plausible_end_days, survival.days_per_month,
-#     random_seeds.response_sensitivity and the response level order.
+#     random_seeds.response_sensitivity, response level order, clinical-model
+#     terms and levels, and the response_sensitivity configuration group.
 #   - config/submission_profile.json: figure width, height limit, minimum font
 #     size, font family and semantic response colours.
 # Outputs:
@@ -24,9 +25,10 @@
 #   - results/figures/ov_response_sensitivity/FigureS6_calibration.pdf/.png and
 #     byte-identical copies under results/figures/supplementary.
 # Runtime parameters:
-#   - Bootstrap replicates for slope optimism are fixed at the manuscript value
-#     of 1000; the seed is random_seeds.response_sensitivity. Cohort sizes and
-#     death counts are stopifnot assertions on the published cohort, not inputs.
+#   - Optimism-bootstrap replicates, prediction horizons, calibration deciles,
+#     hazard-stability guards and prediction quantiles are read from the
+#     response_sensitivity configuration group. Cohort sizes and death counts
+#     are stopifnot assertions on the published cohort, not inputs.
 # Notes:
 #   - The cohort is reconstructed with the same rules as script 17; the
 #     assertions fail the run if those rules or the input data change.
@@ -60,6 +62,24 @@ seed <- analysis_config$random_seeds$response_sensitivity
 mo <- analysis_config$survival$days_per_month
 landmark_bounds <- analysis_config$landmark$plausible_end_days
 states <- analysis_config$response$four_levels
+clinical_config <- analysis_config$clinical_model
+sensitivity_config <- analysis_config$response_sensitivity
+covars <- as.character(clinical_config$covariates)
+stage_levels <- as.character(clinical_config$stage_levels)
+residual_levels <- as.character(clinical_config$residual_levels)
+adjustment_label <- as.character(clinical_config$adjustment_label)
+boot_replicates <- as.integer(sensitivity_config$bootstrap_replicates)
+calibration_horizons <- as.integer(sensitivity_config$calibration_horizons_months)
+stopifnot(length(calibration_horizons) == 2L)
+h1 <- calibration_horizons[1]
+h2 <- calibration_horizons[2]
+calibration_deciles <- as.integer(sensitivity_config$calibration_deciles)
+minimum_bootstrap_events <- as.integer(sensitivity_config$minimum_bootstrap_events)
+maximum_abs_log_hazard <- as.numeric(sensitivity_config$maximum_abs_log_hazard)
+minimum_valid_bootstrap <- as.integer(sensitivity_config$minimum_valid_bootstrap)
+common_outcome_minimum <- as.numeric(sensitivity_config$common_outcome_minimum_fraction)
+summary_quantiles <- as.numeric(sensitivity_config$summary_prediction_quantiles)
+wald_z <- as.numeric(analysis_config$survival$wald_z_95)
 processed_dir <- config$paths$processed_data_dir
 results_dir <- config$paths$results_dir
 out_tab <- file.path(results_dir, "tables", "ov_response_sensitivity")
@@ -71,9 +91,6 @@ for (directory in c(out_tab, out_fig, sup_tab, sup_fig)) {
 }
 configure_reproducible_runtime(seed)
 set.seed(seed)
-
-covars <- c("age_10y", "stage_group", "residual_group")
-boot_replicates <- 1000L
 
 # ---- Cohort reconstruction (same rules as script 17) -------------------------
 clin <- read_csv(file.path(processed_dir, "tcga_ov_phase0_clinical.csv"),
@@ -89,8 +106,8 @@ d0 <- clin %>%
   mutate(
     response4 = factor(response4, levels = states),
     noncr = as.integer(response4 != "CR"),
-    stage_group = factor(stage_group, levels = c("I-II", "III", "IV")),
-    residual_group = factor(residual_group, levels = c("R0", "1-10 mm", "11-20 mm", ">20 mm")),
+    stage_group = factor(stage_group, levels = stage_levels),
+    residual_group = factor(residual_group, levels = residual_levels),
     date_ok = is.finite(therapy_end) &
       therapy_end >= landmark_bounds[1] & therapy_end <= landmark_bounds[2]
   )
@@ -158,7 +175,7 @@ scan_set <- function(d, adjust) {
 }
 
 scan <- bind_rows(lapply(c(FALSE, TRUE), function(adj) {
-  scan_set(ld, adj) %>% mutate(adjustment = ifelse(adj, "age+stage+residual", "none"))
+  scan_set(ld, adj) %>% mutate(adjustment = ifelse(adj, adjustment_label, "none"))
 })) %>%
   group_by(adjustment) %>%
   mutate(
@@ -211,7 +228,7 @@ wide <- uniq %>%
               values_from = c(n, events, HR_complement_vs_subset, CI_low, CI_high,
                               wald_p, lrt_p, q_bh_7partitions, rank_p_7partitions),
               names_glue = "{.value}_{adjustment}") %>%
-  rename_with(~ str_replace_all(.x, "age\\+stage\\+residual", "adjusted")) %>%
+  rename_with(~ str_replace_all(.x, stringr::fixed(adjustment_label), "adjusted")) %>%
   rename_with(~ str_replace_all(.x, "none", "unadjusted")) %>%
   transmute(
     reference = subset,
@@ -246,8 +263,10 @@ write_csv(wide, file.path(out_tab, "table_s7_partition_scan.csv"))
 # ==============================================================================
 # 2. Calibration at 36 and 60 months for the adjusted CR-versus-NCR model
 # ==============================================================================
-m3 <- coxph(Surv(time, event) ~ noncr + age_10y + stage_group + residual_group,
-            data = cc, x = TRUE, y = TRUE)
+m3_formula <- as.formula(paste(
+  "Surv(time, event) ~ noncr +", paste(covars, collapse = " + ")
+))
+m3 <- coxph(m3_formula, data = cc, x = TRUE, y = TRUE)
 
 risk_cox <- function(fit, newdata, horizon) {
   bh <- basehaz(fit, centered = FALSE)
@@ -280,7 +299,7 @@ ipcw_calibration <- function(d, pred, horizon) {
 }
 
 decile_calibration <- function(d, pred, horizon) {
-  d <- d %>% mutate(pred = pred, grp = dplyr::ntile(pred, 10))
+  d <- d %>% mutate(pred = pred, grp = dplyr::ntile(pred, calibration_deciles))
   km <- survfit(Surv(time, event) ~ grp, data = d)
   s <- summary(km, times = horizon, extend = TRUE)
   grp <- as.integer(sub("grp=", "", as.character(s$strata)))
@@ -298,19 +317,19 @@ calibrate_one <- function(d, horizon, B = boot_replicates) {
   ic <- ipcw_calibration(d, pred, horizon)
   km <- survfit(Surv(time, event) ~ 1, data = d)
   obs <- 1 - summary(km, times = horizon, extend = TRUE)$surv
-  form <- Surv(time, event) ~ noncr + age_10y + stage_group + residual_group
+  form <- m3_formula
   optimism <- rep(NA_real_, B)
   slope_boot <- rep(NA_real_, B)
   for (b in seq_len(B)) {
     idx <- sample.int(nrow(d), replace = TRUE)
     db <- d[idx, , drop = FALSE]
-    if (sum(db$event) < 10) next
+    if (sum(db$event) < minimum_bootstrap_events) next
     bad <- FALSE
     fb <- withCallingHandlers(
       tryCatch(coxph(form, data = db, x = TRUE), error = function(e) NULL),
       warning = function(w) { bad <<- TRUE; invokeRestart("muffleWarning") })
     if (bad || is.null(fb) || anyNA(coef(fb)) || any(!is.finite(coef(fb))) ||
-        max(abs(coef(fb))) > 10) next
+        max(abs(coef(fb))) > maximum_abs_log_hazard) next
     pb_app <- tryCatch(risk_cox(fb, db, horizon), error = function(e) rep(NA_real_, nrow(db)))
     pb_test <- tryCatch(risk_cox(fb, d, horizon), error = function(e) rep(NA_real_, nrow(d)))
     sa <- ipcw_calibration(db, pb_app, horizon)$slope
@@ -335,13 +354,14 @@ calibrate_one <- function(d, horizon, B = boot_replicates) {
     slope_corrected = ic$slope - opt,
     boot_valid = valid,
     boot_requested = B,
-    boot_slope_low = if (length(sb)) unname(quantile(sb, 0.025)) else NA_real_,
-    boot_slope_high = if (length(sb)) unname(quantile(sb, 0.975)) else NA_real_
+    boot_slope_low = if (length(sb)) unname(quantile(sb, summary_quantiles[1])) else NA_real_,
+    boot_slope_high = if (length(sb)) unname(quantile(sb, summary_quantiles[2])) else NA_real_
   )
 }
 
-cal <- bind_rows(calibrate_one(cc, 36), calibrate_one(cc, 60))
-stopifnot(nrow(cal) == 2L, all(cal$boot_valid > 950))
+cal <- bind_rows(lapply(calibration_horizons, function(horizon) calibrate_one(cc, horizon)))
+stopifnot(nrow(cal) == length(calibration_horizons),
+          all(cal$boot_valid > minimum_valid_bootstrap))
 write_csv(cal, file.path(out_tab, "calibration_summary.csv"))
 
 by_response_calibration <- function(d, horizon) {
@@ -371,19 +391,27 @@ by_response_calibration <- function(d, horizon) {
     relocate(horizon_months)
 }
 
-by_resp <- bind_rows(by_response_calibration(cc, 36), by_response_calibration(cc, 60))
+by_resp <- bind_rows(lapply(calibration_horizons, function(horizon) {
+  by_response_calibration(cc, horizon)
+}))
 write_csv(by_resp, file.path(out_tab, "calibration_by_response.csv"))
 
-deciles <- bind_rows(decile_calibration(cc, risk_cox(m3, cc, 36), 36),
-                     decile_calibration(cc, risk_cox(m3, cc, 60), 60))
+deciles <- bind_rows(lapply(calibration_horizons, function(horizon) {
+  decile_calibration(cc, risk_cox(m3, cc, horizon), horizon)
+}))
 write_csv(deciles, file.path(out_tab, "calibration_by_decile.csv"))
 
 # Cross-check predicted risks against riskRegression when installed.
 rr_check <- tryCatch({
-  pr <- riskRegression::predictRisk(m3, newdata = cc, times = c(36, 60))
-  c(max_abs_diff_36 = max(abs(pr[, 1] - risk_cox(m3, cc, 36))),
-    max_abs_diff_60 = max(abs(pr[, 2] - risk_cox(m3, cc, 60))))
-}, error = function(e) c(max_abs_diff_36 = NA_real_, max_abs_diff_60 = NA_real_))
+  pr <- riskRegression::predictRisk(m3, newdata = cc, times = calibration_horizons)
+  values <- vapply(seq_along(calibration_horizons), function(index) {
+    max(abs(pr[, index] - risk_cox(m3, cc, calibration_horizons[index])))
+  }, numeric(1))
+  setNames(values, paste0("max_abs_diff_", calibration_horizons))
+}, error = function(e) {
+  setNames(rep(NA_real_, length(calibration_horizons)),
+           paste0("max_abs_diff_", calibration_horizons))
+})
 writeLines(paste(names(rr_check), format(rr_check, scientific = TRUE, digits = 3), sep = ": "),
            file.path(out_tab, "predictrisk_crosscheck.txt"))
 stopifnot(all(is.na(rr_check) | rr_check < 1e-12))
@@ -428,10 +456,12 @@ cal_panel <- function(dat, horizon, xlab, ylab, title, point_colour = NULL,
              size = figure_text_size(figure_spec, figure_spec$min_font_pt),
              family = figure_spec$font_family,
              colour = figure_style$neutral[["muted_text"]]) +
+    # 3% padding keeps markers centred at 0% or 100% clear of the panel border
+    # at print size; ticks still run from 0 to 100.
     scale_x_continuous(limits = c(0, 100), breaks = c(0, 25, 50, 75, 100),
-                       expand = expansion(mult = 0.02)) +
+                       expand = expansion(mult = 0.03)) +
     scale_y_continuous(limits = c(0, 100), breaks = c(0, 25, 50, 75, 100),
-                       expand = expansion(mult = 0.02)) +
+                       expand = expansion(mult = 0.03)) +
     labs(x = xlab, y = ylab, title = title) +
     coord_cartesian(xlim = c(0, 100), ylim = c(0, 100)) +
     base_theme + axis_theme +
@@ -456,21 +486,21 @@ cal_panel <- function(dat, horizon, xlab, ylab, title, point_colour = NULL,
   p
 }
 
-resp_36 <- by_resp %>% filter(horizon_months == 36) %>%
+resp_36 <- by_resp %>% filter(horizon_months == h1) %>%
   mutate(response = factor(response, levels = response_levels))
-resp_60 <- by_resp %>% filter(horizon_months == 60) %>%
+resp_60 <- by_resp %>% filter(horizon_months == h2) %>%
   mutate(response = factor(response, levels = response_levels))
-dec_36 <- deciles %>% filter(horizon_months == 36, !is.na(mean_pred))
-dec_60 <- deciles %>% filter(horizon_months == 60, !is.na(mean_pred))
+dec_36 <- deciles %>% filter(horizon_months == h1, !is.na(mean_pred))
+dec_60 <- deciles %>% filter(horizon_months == h2, !is.na(mean_pred))
 
-pA <- cal_panel(resp_36, 36, NULL, "Observed death risk (%)",
-                "36 months, by response", point_colour = TRUE, show_legend = TRUE)
-pB <- cal_panel(resp_60, 60, NULL, NULL,
-                "60 months, by response", point_colour = TRUE, show_legend = FALSE)
-pC <- cal_panel(dec_36, 36, "Predicted death risk (%)", "Observed death risk (%)",
-                "36 months, by decile")
-pD <- cal_panel(dec_60, 60, "Predicted death risk (%)", NULL,
-                "60 months, by decile")
+pA <- cal_panel(resp_36, h1, NULL, "Observed death risk (%)",
+                sprintf("%d months, by response", h1), point_colour = TRUE, show_legend = TRUE)
+pB <- cal_panel(resp_60, h2, NULL, NULL,
+                sprintf("%d months, by response", h2), point_colour = TRUE, show_legend = FALSE)
+pC <- cal_panel(dec_36, h1, "Predicted death risk (%)", "Observed death risk (%)",
+                sprintf("%d months, by decile", h1))
+pD <- cal_panel(dec_60, h2, "Predicted death risk (%)", NULL,
+                sprintf("%d months, by decile", h2))
 
 assembly <- (pA | pB) / (pC | pD) +
   plot_annotation(tag_levels = "A") &
@@ -509,24 +539,39 @@ evalue_common_ci <- function(low, high) {
   else if (high < 1) evalue_rr(hr_to_rr_common(1 / high))
   else 1
 }
-prop_death_36 <- mean(cc$event == 1 & cc$time <= 36)
-prop_death_60 <- mean(cc$event == 1 & cc$time <= 60)
-stopifnot(prop_death_36 > 0.15, prop_death_60 > 0.15)
+prop_death <- vapply(calibration_horizons, function(horizon) {
+  mean(cc$event == 1 & cc$time <= horizon)
+}, numeric(1))
+names(prop_death) <- calibration_horizons
+stopifnot(all(prop_death > common_outcome_minimum))
 
 # Adjusted estimates are read from the fitted model and the partition scan so
 # the reported E-values cannot drift from the manuscript numbers.
 m3_coef <- summary(m3)$coefficients
 hr_adj <- exp(unname(m3_coef["noncr", "coef"]))
-hr_adj_low <- exp(unname(m3_coef["noncr", "coef"] - 1.96 * m3_coef["noncr", "se(coef)"]))
-hr_adj_high <- exp(unname(m3_coef["noncr", "coef"] + 1.96 * m3_coef["noncr", "se(coef)"]))
+hr_adj_low <- exp(unname(m3_coef["noncr", "coef"] - wald_z * m3_coef["noncr", "se(coef)"]))
+hr_adj_high <- exp(unname(m3_coef["noncr", "coef"] + wald_z * m3_coef["noncr", "se(coef)"]))
 ncr_split <- wide %>% filter(reference == "CR")
 stopifnot(abs(hr_adj - ncr_split$HR_adjusted) < 0.005)
 
+# Read the adjusted PR-versus-CR context from the locked four-category model
+# rather than retyping previously reported estimates. Rounding to three
+# significant figures preserves the versioned context rows used for E-values.
+topology_path <- file.path(results_dir, "tables", "ov_therapy_end_landmark",
+                           "topology_by_landmark.csv")
+pr_context <- read_csv(topology_path, show_col_types = FALSE) %>%
+  filter(endpoint == "OS", landmark == "therapy_end",
+         adjustment == adjustment_label)
+stopifnot(nrow(pr_context) == 1L)
+pr_hr <- signif(pr_context$HR_PR, 3)
+pr_low <- signif(pr_context$HR_PR_low, 3)
+pr_high <- signif(pr_context$HR_PR_high, 3)
+
 ev <- tibble(
   estimand = c("NCR vs CR, adjusted", "NCR vs CR, unadjusted", "PR vs CR, adjusted (context)"),
-  HR = c(hr_adj, ncr_split$HR_unadjusted, 3.14),
-  CI_low = c(hr_adj_low, ncr_split$CI_low_unadjusted, 2.14),
-  CI_high = c(hr_adj_high, ncr_split$CI_high_unadjusted, 4.62),
+  HR = c(hr_adj, ncr_split$HR_unadjusted, pr_hr),
+  CI_low = c(hr_adj_low, ncr_split$CI_low_unadjusted, pr_low),
+  CI_high = c(hr_adj_high, ncr_split$CI_high_unadjusted, pr_high),
   source = c("M3, age+stage+residual, n=343",
              "M3, unadjusted, n=372",
              "M1 PR coefficient, age+stage+residual, n=343")
@@ -539,8 +584,8 @@ ev <- tibble(
          RR_CI_low_approx = hr_to_rr_common(CI_low),
          E_value_common_point = evalue_rr(RR_approx),
          E_value_common_CI = mapply(evalue_common_ci, CI_low, CI_high),
-         outcome_36 = prop_death_36,
-         outcome_60 = prop_death_60)
+         outcome_36 = unname(prop_death[as.character(h1)]),
+         outcome_60 = unname(prop_death[as.character(h2)]))
 stopifnot(abs(ev$E_value_common_point[1] - 4.21) < 0.02)
 stopifnot(abs(ev$E_value_common_CI[1] - 3.27) < 0.02)
 write_csv(ev, file.path(out_tab, "evalues.csv"))
@@ -563,8 +608,8 @@ writeLines(c(
   paste("covariate-complete n:", nrow(cc), "events:", sum(cc$event)),
   paste("bootstrap requested:", boot_replicates),
   paste("bootstrap valid:", paste(cal$boot_valid, collapse = ", ")),
-  paste("deaths by 36 months:", sum(cc$event == 1 & cc$time <= 36)),
-  paste("deaths by 60 months:", sum(cc$event == 1 & cc$time <= 60))
+  paste0("deaths by ", h1, " months: ", sum(cc$event == 1 & cc$time <= h1)),
+  paste0("deaths by ", h2, " months: ", sum(cc$event == 1 & cc$time <= h2))
 ), file.path(out_tab, "run_metadata.txt"))
 
 cat("Response partition, calibration and E-value analyses complete.\n")

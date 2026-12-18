@@ -1,0 +1,5 @@
+In TCGA-OV, partial response was associated with a hazard ratio for death of 3.61 versus complete response.
+The objective-response constraint was rejected (P=8.5×10⁻¹⁰), driven by the PR–CR difference.
+CR versus NCR was the best single-parameter coding, but the plateau test was underpowered and did not replicate externally.
+External cohorts were directionally consistent, but whether a separate PD hazard exists remains uncertain.
+Complete and partial responses should be reported separately in prognostic analyses.

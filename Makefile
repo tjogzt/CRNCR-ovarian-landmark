@@ -7,7 +7,7 @@
 # Outputs: Analysis results and configured journal-submission files.
 # ==============================================================================
 
-.PHONY: check cv-check repo-check release-check pipeline clinical sensitivity publication manuscript latex audit zh zh-check clean
+.PHONY: check cv-check repo-check release-check pipeline clinical sensitivity publication manuscript latex audit clean
 
 check:
 	python3 scripts/27_validate_repository_structure.py
@@ -15,7 +15,6 @@ check:
 	python3 -c 'import ast,json,pathlib; [ast.parse(p.read_text(), filename=str(p)) for p in pathlib.Path("scripts").glob("*.py")]; [json.loads(p.read_text()) for p in pathlib.Path("config").glob("*.json")]; print("Python and JSON syntax checks passed")'
 	node --check scripts/22_generate_submission_docx.js
 	Rscript -e 'source("R/00_project_configuration.R"); cfg <- load_project_configuration(normalizePath(".")); invisible(get_figure_style(cfg$$root)); validate_cv_concordance_invariants(); cat("Runtime configuration checks passed\n")'
-	python3 scripts/37_check_chinese_sync.py
 
 cv-check:
 	Rscript -e 'source("R/00_project_configuration.R"); validate_cv_concordance_invariants()'
@@ -57,15 +56,6 @@ audit:
 	python3 scripts/24_validate_manuscript_claims.py
 	python3 scripts/26_audit_figure_typography.py
 
-# Build the Chinese review edition from the current English sources.
-# Required after any change to the English manuscript, supplement or cover letter.
-zh:
-	python3 scripts/36_build_chinese_review.py
-
-# Fail when the Chinese edition predates its recorded English sources or figures.
-zh-check:
-	python3 scripts/37_check_chinese_sync.py
-
 # Remove rebuildable local artefacts that .gitignore excludes from commits:
 # LaTeX auxiliaries, logs, Python caches, Node dependencies and the local
 # review copy with embedded figures. Submission DOCX/PDF/TeX files are kept.
@@ -77,5 +67,5 @@ clean:
 		-o -name '*.fls' -o -name '*.fdb_latexmk' -o -name '*.out' -o -name '*.toc' -o -name '*.xdv' -o -name '*.synctex.gz' \
 		-o -name '*.log' -o -name '*.py[cod]' -o -name '.DS_Store' \) -print -exec rm -f {} +
 	rm -f manuscript/submission/*_review_copy_with_figures.*
-	rm -rf logs node_modules manuscript/zh/build
+	rm -rf logs node_modules
 	find . -path ./.git -prune -o -type d -name '__pycache__' -prune -exec rm -rf {} +

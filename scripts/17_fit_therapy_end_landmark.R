@@ -830,7 +830,7 @@ pD <- ggplot(bd, aes(analysis, freq, fill = model)) +
   scale_y_continuous(labels = scales::label_percent(accuracy = 1), limits = c(0, 1), expand = expansion(mult = c(0, 0))) +
   labs(
     x = NULL, y = "Lowest-AIC selection frequency",
-    subtitle = sprintf("Unadjusted response-only Cox models\n%d bootstrap samples; ORR selected: %.0f%%",
+    subtitle = sprintf("Unadjusted response-only Cox models\n%d bootstrap samples; M2 selected: %.0f%%",
                        unique(bootstrap_plot$B), 100 * max(bootstrap_plot$M2)),
     fill = "Response coding", tag = "D"
   ) +

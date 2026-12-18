@@ -223,12 +223,29 @@ def protect_main_figure3(t):
     return t
 
 
+def keep_key_message(t):
+    """Keep the Key message heading and its paragraph on one page.
+
+    The block follows a full abstract page and would otherwise split after
+    "and a separate PD hazard" with the final line orphaned on the next page.
+    """
+    head = r"\section{Key message}\label{key-message}"
+    if head not in t:
+        raise SystemExit("Key message heading not found")
+    start = t.index(head)
+    end = t.index(r"\textbf{Keywords:}", start)
+    block = t[start:end].rstrip("\n")
+    return (t[:start] + "\\filbreak\n\\begin{samepage}\n" + block +
+            "\n\\end{samepage}\n\n" + t[end:])
+
+
 def finish_main(raw, out):
     """Apply the upload manuscript's page breaks and landscape table layout."""
     t = common_tex(raw)
     t = protect_reference_journals(t)
     t = protect_reference_entries(t)
     t = protect_main_figure3(t)
+    t = keep_key_message(t)
     # Do not break a page after a hyphen: the Introduction revision left page 3
     # ending in "subse-" and page 4 opening with "quent survival". The penalty
     # only moves the affected line to the next page; line breaking is unchanged.
@@ -460,10 +477,12 @@ def style_supplementary_tables(tab):
     contrast, n, deaths, adjusted and unadjusted hazard ratios with P and q
     values) and panel (b) has five columns (estimand, model, hazard ratio and
     the common-outcome and uncorrected E-values). The configured fractions
-    distribute the 277 mm block so the contrast and hazard-ratio columns carry
-    the long strings while the numeric P and q columns keep their values on one
-    line at 8.5 pt; four headers are set on two lines in the generated LaTeX
-    only.
+    distribute the 277 mm block so every cell stays on one line at 11 pt
+    without the wide gaps left by the original equal-padding fractions; four
+    headers are set on two lines, and the numeric columns and their headers
+    are right-aligned in the generated LaTeX so each heading sits over the
+    values it labels; the DOCX pipe tables keep their source text and inherit
+    the same alignment from stage 22.
     """
     caption_font = text_font(LATEX_STYLE["supplementary_table_caption_font"])
     pattern = re.compile(r"(\\textbf\{Supplementary Table S\d+\.(?:(?!\n\n).)*)\n\n", re.S)
@@ -752,6 +771,56 @@ def style_supplementary_tables(tab):
         if s7.count(header) != 1:
             raise SystemExit(f"Table S7 header not found exactly once: {header}")
         s7 = s7.replace(header, broken, 1)
+    # Right-align the numeric columns so digits line up across rows, and give
+    # their headers the same alignment so each heading sits over its column.
+    # The descriptive columns stay left-aligned.
+    for label, right_columns, column_count in (("a", set(range(2, 10)), 10),
+                                               ("b", {2, 3, 4}, 5)):
+        start = s7.index(r"\textbf{(%s)}" % label)
+        stop = s7.index(r"\end{longtable}", start)
+        panel = s7[start:stop]
+        spec_start = panel.index(r"\begin{longtable}")
+        spec_stop = panel.index(r"\toprule", spec_start)
+        marker = r">{\raggedright\arraybackslash}p{"
+        parts = panel[spec_start:spec_stop].split(marker)
+        if len(parts) != column_count + 1:
+            raise SystemExit(
+                "Table S7 panel (%s) column specification changed" % label)
+        spec = parts[0]
+        for index, chunk in enumerate(parts[1:]):
+            command = (r"\raggedleft" if index in right_columns
+                       else r"\raggedright")
+            spec += r">{%s\arraybackslash}p{" % command + chunk
+        panel = panel[:spec_start] + spec + panel[spec_stop:]
+        # Pandoc wraps every header cell in a left-aligned minipage, which
+        # leaves a numeric heading at the far left of a right-aligned column.
+        # Give those headings the column's alignment so heading and values
+        # share an edge.
+        header_start = panel.index(r"\toprule", spec_start)
+        header_stop = panel.index(r"\midrule", header_start)
+        header = panel[header_start:header_stop]
+        head_marker = r"\begin{minipage}[b]{\linewidth}\raggedright"
+        head_chunks = header.split(head_marker)
+        if len(head_chunks) != column_count + 1:
+            raise SystemExit(
+                "Table S7 panel (%s) header cells changed: %d for %d columns"
+                % (label, len(head_chunks) - 1, column_count))
+        header = head_chunks[0]
+        for index, chunk in enumerate(head_chunks[1:]):
+            if index in right_columns:
+                command = r"\raggedleft"
+                # A \\ line break adds \hfil, which shares the slack with
+                # \rightskip and leaves the first line short of the right
+                # edge. Split the heading into paragraphs instead so every
+                # line ends over the numbers.
+                if r"\newline" in chunk:
+                    chunk = chunk.replace(r"\newline", r"\par ")
+                    command += r"\setlength{\parskip}{0pt}"
+            else:
+                command = r"\raggedright"
+            header += r"\begin{minipage}[c]{\linewidth}" + command + chunk
+        panel = panel[:header_start] + header + panel[header_stop:]
+        s7 = s7[:start] + panel + s7[stop:]
     s7 = s7.rstrip("\n") + "\n" + table_font("supplementary_table_font") + "\n\n"
     styled = styled[:s7_start] + s7 + styled[s7_stop:]
 
@@ -1167,15 +1236,26 @@ def write_review_copy(main_tex, review_tex):
 
 
 def pdf_pages(pdf):
-    """Read the compiled PDF's page count using pdfinfo."""
-    info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True).stdout
+    """Read the compiled PDF's page count using pdfinfo, with a PyMuPDF fallback."""
+    try:
+        info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True).stdout
+    except FileNotFoundError:
+        import fitz
+        with fitz.open(pdf) as document:
+            return len(document)
     return int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
 
 
 def page_text(pdf, first, last):
-    """Extract layout-preserving text for an inclusive PDF page interval."""
-    return subprocess.run(["pdftotext", "-layout", "-f", str(first), "-l", str(last), str(pdf), "-"],
-                          check=True, capture_output=True, text=True).stdout
+    """Extract text for an inclusive page interval, using poppler or PyMuPDF."""
+    try:
+        return subprocess.run(["pdftotext", "-layout", "-f", str(first), "-l", str(last), str(pdf), "-"],
+                              check=True, capture_output=True, text=True).stdout
+    except FileNotFoundError:
+        import fitz
+        with fitz.open(pdf) as document:
+            return "\n".join(document[index].get_text("text", sort=True)
+                             for index in range(first - 1, last))
 
 
 def verify_review_copy(main_pdf, review_pdf):

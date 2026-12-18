@@ -55,6 +55,7 @@ profile_limits = PROFILE["limits"]
 LIMITS = dict(
     main_words=profile_limits["main_words"],
     abstract_words=profile_limits["abstract_words"],
+    key_message_chars=profile_limits["key_message_characters"],
     refs=profile_limits["references"],
     display_items=profile_limits["display_items"],
     highlights=(profile_limits["highlights_minimum"], profile_limits["highlights_maximum"]),
@@ -477,16 +478,16 @@ for i, (row, src) in enumerate(zip(t2, t2_src)):
         t2_boot(src),
     ])
 table2 = pipe_table(["Analysis", "Adj.", "n (CR/PR/SD/PD)", "PR vs CR", "SD vs CR", "PD vs CR",
-                     "NCR vs CR", "PD vs PR+SD", "Plateau P", "ORR P", "PD-step P",
+                     "NCR vs CR", "PD vs PR+SD", "Plateau P", "M2 P", "PD-step P",
                      "ΔAIC (M1/M2/M3/M_PD)", "Bootstrap, % M3 / M_PD"], t2_rows)
 # Notes sit directly below the table body in both PDF and DOCX, so the table
 # does not depend on the legend page for its abbreviations.
 TABLE2_NOTES = (
     "Values are hazard ratios for death (95% CI) from the stated model; rows are unadjusted unless "
-    "Adj. is Yes (age, stage and residual disease). Plateau P, objective-response (ORR) constraint P "
+    "Adj. is Yes (age, stage and residual disease). Plateau P, M2 (objective-response) constraint P "
     "and PD-step P are likelihood-ratio tests of PR=SD=PD, PR=CR and SD=PD, and PD=PR+SD. ΔAIC is AIC "
-    "minus the lowest AIC in the row; 0.00 marks the reference and a gap below 0.05 indicates "
-    "indistinguishable codings. BIC selected M3 in every unweighted TCGA-OV row and M_PD in both GSE63885 "
+    "minus the lowest AIC in the row; 0.00 marks the reference, and differences below 2 do not distinguish "
+    "codings. BIC selected M3 in every unweighted TCGA-OV row and M_PD in both GSE63885 "
     "rows. Bootstrap gives the percentage of 1000 resamples (500 for the platinum–taxane subset) in which "
     "M3 and M_PD had the lowest AIC. P values are unadjusted for multiplicity; values below 0.001 are "
     "shown as <0.001. †Robust Wald P from exploratory weighted models, not directly comparable with the "
@@ -514,6 +515,10 @@ hl_lines = [l[2:].strip() for l in open(SOURCE / "highlights.md").read().splitli
 title = open(SOURCE / "title_page.md").read().strip()
 abstract = title[title.index("## Abstract"):title.index("**Keywords:**")]
 keywords = [k.strip() for k in title[title.index("**Keywords:**") + 13:].strip().split(";")]
+# The Key message is a standalone journal field: keep it out of the abstract
+# word count and out of the keyword list, and enforce its own limit.
+key_message = " ".join(open(SOURCE / "key_message.md").read().split())
+n_key = len(key_message)
 
 n_main, n_leg, n_abs = words(body_src), words(legends), words(abstract.replace("## Abstract", ""))
 n_display = len(re.findall(r"^\*\*Figure \d", legends, re.M)) + len(re.findall(r"^\*\*Table \d", legends, re.M))
@@ -523,6 +528,7 @@ checks = {
     f"main text {n_main} ≤ {LIMITS['main_words']} words": n_main <= LIMITS["main_words"],
     f"main text + legends {n_main + n_leg} ≤ {LIMITS['main_words']} (conservative)": n_main + n_leg <= LIMITS["main_words"],
     f"abstract {n_abs} ≤ {LIMITS['abstract_words']} words": n_abs <= LIMITS["abstract_words"],
+    f"key message {n_key} ≤ {LIMITS['key_message_chars']} characters including spaces": n_key <= LIMITS["key_message_chars"],
     f"references {len(order)} ≤ {LIMITS['refs']}": len(order) <= LIMITS["refs"],
     f"tables+figures {n_display} ≤ {LIMITS['display_items']}": n_display <= LIMITS["display_items"],
     f"no inline tables in main text ({len(inline_tables)} lines)": not inline_tables,
@@ -539,7 +545,11 @@ if not all(percentage_checks.values()):
 
 title = (title.replace("{{MAIN_WORDS}}", f"{n_main:,}").replace("{{LEGEND_WORDS}}", f"{n_leg:,}")
          .replace("{{ABSTRACT_WORDS}}", str(n_abs)).replace("{{N_REFS}}", str(len(order)))
+         .replace("{{KEY_MESSAGE_CHARS}}", str(n_key))
          .replace("{{HIGHLIGHTS}}", "\n".join(f"- {x}" for x in hl_lines)))
+# Journal order is abstract, Key message, keywords. Insert after the counts above
+# so the Key message never enters the abstract total or the keyword list.
+title = title.replace("**Keywords:**", f"## Key message\n\n{key_message}\n\n**Keywords:**", 1)
 # Journal typography applies to displayed prose, legends and generated tables;
 # the numbered reference list is left untouched.
 title = journal_p(title)
@@ -679,7 +689,7 @@ hgsoc_definition = {"TCGA-OV (serous by study design), grade G2-G4, FIGO III-IV"
 tHa = pipe_table(["Cohort", "Definition", "Total", "CR", "PR", "SD", "PD"],
                  [[r[c] if c != "definition" else hgsoc_definition.get(r[c], r[c])
                    for c in ["stage", "definition", "total", "CR", "PR", "SD", "PD"]] for r in flow])
-tHb = pipe_table(["Setting", "Adjustment", "n", "Events", "PR vs CR", "SD vs CR", "PD vs CR", "NCR vs CR", "PD vs PR+SD", "Plateau P", "ORR P", "PD-step P", "Best AIC", "Best BIC"],
+tHb = pipe_table(["Setting", "Adjustment", "n", "Events", "PR vs CR", "SD vs CR", "PD vs CR", "NCR vs CR", "PD vs PR+SD", "Plateau P", "M2 P", "PD-step P", "Best AIC", "Best BIC"],
                   [[r["setting"], r["adjustment"], r["n"], r["events"], hr(r["HR_PR"], r["HR_PR_low"], r["HR_PR_high"]),
                     hr(r["HR_SD"], r["HR_SD_low"], r["HR_SD_high"]), hr(r["HR_PD"], r["HR_PD_low"], r["HR_PD_high"]),
                     hr(r["HR_NonCR"], r["HR_NonCR_low"], r["HR_NonCR_high"]), hr(r["HR_PD_vs_PRSD"], r["HR_PD_vs_PRSD_low"], r["HR_PD_vs_PRSD_high"]),
@@ -717,11 +727,11 @@ def topo_cells(r):
     return [hr(r["HR_PR"], r["HR_PR_low"], r["HR_PR_high"]), hr(r["HR_SD"], r["HR_SD_low"], r["HR_SD_high"]),
             hr(r["HR_PD"], r["HR_PD_low"], r["HR_PD_high"]), fp3(r["plateau_p"]), fp3(r["ORR_p"]), fp3(r["PD_step_p"]),
             "/".join(f"{float(r[c]):.1f}" for c in ["dAIC_M1", "dAIC_M2", "dAIC_M3", "dAIC_M_PD"]), r["best_AIC"]]
-tRb = pipe_table(["Stratum", "Adjustment", "n (CR/PR/SD/PD)", "PR vs CR", "SD vs CR", "PD vs CR", "Plateau P", "ORR P", "PD-step P",
+tRb = pipe_table(["Stratum", "Adjustment", "n (CR/PR/SD/PD)", "PR vs CR", "SD vs CR", "PD vs CR", "Plateau P", "M2 P", "PD-step P",
                   "ΔAIC M1/M2/M3/M_PD", "Best AIC"],
                  [[stratum_label[r["stratum"]], r["adjustment"], f"{r['n']} ({r['CR']}/{r['PR']}/{r['SD']}/{r['PD']})", *topo_cells(r)] for r in rt])
 de = read_csv(RESULTS / "tables/ov_therapy_end_landmark/topology_delayed_entry_and_L_adjusted.csv")
-tRc = pipe_table(["Model", "Adjustment", "n", "NCR vs CR", "PR vs CR", "SD vs CR", "PD vs CR", "Plateau P", "ORR P", "PD-step P",
+tRc = pipe_table(["Model", "Adjustment", "n", "NCR vs CR", "PR vs CR", "SD vs CR", "PD vs CR", "Plateau P", "M2 P", "PD-step P",
                   "ΔAIC M1/M2/M3/M_PD", "Best AIC"],
                  [[r["model"], r["adjustment"] + ("" if r["model"].startswith("Delayed") else " + L"), r["n"],
                    hr(r["HR_NonCR"], r["HR_NonCR_low"], r["HR_NonCR_high"]), *topo_cells(r)[:7], r["best_AIC"]] for r in de])
@@ -734,7 +744,7 @@ for label, source in (("Clinical-matrix label", "topology_excluding_cdr_only.csv
         label_source_rows.append([label, r["adjustment"], r["n"], r["events"],
                                   hr(r["HR_NonCR"], r["HR_NonCR_low"], r["HR_NonCR_high"]),
                                   fp3(r["plateau_p"]), fp3(r["ORR_p"]), r["best_AIC"], r["best_BIC"]])
-tRf = pipe_table(["Label set", "Adjustment", "n", "Deaths", "NCR vs CR", "Plateau P", "ORR P", "Best AIC", "Best BIC"],
+tRf = pipe_table(["Label set", "Adjustment", "n", "Deaths", "NCR vs CR", "Plateau P", "M2 P", "Best AIC", "Best BIC"],
                  label_source_rows)
 ss = [r for r in read_csv(RESULTS / "tables/phase4_external_validation/os_meta_noncr_vs_cr_small_sample.csv")
       if r["landmark_days"] == str(external_landmark_days) and r["analysis"] == primary_analysis]
@@ -759,7 +769,7 @@ origin_labels = {
 }
 tS5a = pipe_table(
     ["Origin", "Adjustment", "n / deaths", "CR/PR/SD/PD", "PR vs CR", "SD vs CR",
-     "PD vs CR", "NCR vs CR", "Plateau P", "ORR P", "PD-step P"],
+     "PD vs CR", "NCR vs CR", "Plateau P", "M2 P", "PD-step P"],
     [[origin_labels[r["landmark"]], r["adjustment"], f"{r['n']} / {r['events']}",
       "/".join(r[c] for c in ("CR", "PR", "SD", "PD")),
       *(hr(r[c], r[c + "_low"], r[c + "_high"]) for c in ("HR_PR", "HR_SD", "HR_PD", "HR_NonCR")),
@@ -878,9 +888,9 @@ S_TABLES = {
                      "setting retains pre-landmark person-time, whereas the landmark setting starts follow-up at the landmark. n and Events are patients "
                      "and deaths in each model; adjusted models are complete-case for age (per 10 years), stage and residual disease. PR, SD and PD versus "
                      "CR come from the four-category model (M1); NCR versus CR from the CR-versus-NCR model (M3); PD versus PR+SD from the CR | PR+SD | PD "
-                     "model (M_PD). Plateau P, ORR P and PD-step P are likelihood-ratio tests of PR=SD=PD (2 df), PR=CR and SD=PD jointly (2 df), and "
-                     "PD=PR+SD (1 df); ORR P is the objective-response constraint, not a test of the response rate. Best AIC and Best BIC identify the "
-                     "coding with the lowest criterion in that row; differences below 1 do not distinguish models.\n\n(a)\n\n" + tHa + "\n\n(b)\n\n" + tHb),
+                     "model (M_PD). Plateau P, M2 P and PD-step P are likelihood-ratio tests of PR=SD=PD (2 df), PR=CR and SD=PD jointly (2 df), and "
+                     "PD=PR+SD (1 df); M2 P is the objective-response constraint, not a test of the response rate. Best AIC and Best BIC identify the "
+                     "coding with the lowest criterion in that row; differences below 2 do not distinguish models.\n\n(a)\n\n" + tHa + "\n\n(b)\n\n" + tHb),
     "{{TABLE_S3}}": ("**Supplementary Table S3. Post hoc robustness analyses (TCGA-OV therapy-end landmark and external pooling).** "
                      "(a) Hazard ratios (95% CI) for death, NCR versus CR, within residual-disease strata. The two partitions overlap: "
                      "≤10 mm includes the 77 patients with no macroscopic residual (246+98=344; 77+267=344), and Any comprises 1–10 mm and >10 mm. "
@@ -921,7 +931,7 @@ S_TABLES = {
         "60–365 days after diagnosis; End + 30 d adds 30 days; Any recorded end applies no window; "
         "Imputed end uses the existing deterministic scenario for unusable dates. None means "
         "unadjusted; adjusted models include age (per 10 years), stage and residual disease and are "
-        "complete-case. M1–M3, M_PD and the plateau, ORR and PD-step tests are defined in Table S2; "
+        "complete-case. M1–M3, M_PD and the plateau, M2 objective-response and PD-step tests are defined in Table S2; "
         "all P values are unadjusted.\n\n"
         "In (c), differences are NCR minus CR in months from the landmark; negative values "
         "indicate shorter RMST in NCR, P is from the asymptotic RMST test, and at 60 months only "
@@ -1176,7 +1186,15 @@ fig_md = [
 sup = sup.replace("{{FIGURES}}", "\n\n".join(fig_md))
 # Apply journal P typography before the reference list is appended.
 sup = journal_p(sup)
-sup += f"\n\n## Supplementary References\n\n{srefs}\n"
+# ESMO Open prescribes consecutive superscript numerals but says nothing about
+# supplementary numbering; the appendix is a separate document, so define the
+# independent S-numbering rather than leaving readers to infer it.
+reference_note = (
+    f"References cited in this appendix are numbered S1\u2013S{len(sorder)} in order of "
+    "first citation and are listed separately from the main reference list; works also "
+    "cited in the main text keep their main-text numbers in that list.\n\n"
+)
+sup += f"\n\n## Supplementary References\n\n{reference_note}{srefs}\n"
 (OUTPUT / f"{OUTPUT_PREFIX}_supplementary_appendix.md").write_text(sup)
 
 # ---------- Cover letter and Word outputs ----------

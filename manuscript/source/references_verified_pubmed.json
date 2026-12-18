@@ -1,0 +1,1823 @@
+{
+ "tcga2011": {
+  "pmid": 21720365,
+  "authors": [
+   "Cancer Genome Atlas Research Network"
+  ],
+  "title": "Integrated genomic analyses of ovarian carcinoma.",
+  "journal": "Nature",
+  "date": "2011 Jun 29",
+  "vol": "474",
+  "issue": "7353",
+  "pages": "609-15",
+  "doi": "10.1038/nature10166",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ]
+ },
+ "tcgacdr": {
+  "pmid": 29625055,
+  "authors": [
+   "Liu J",
+   "Lichtenberg T",
+   "Hoadley KA",
+   "Poisson LM",
+   "Lazar AJ",
+   "Cherniack AD",
+   "Kovatich AJ",
+   "Benz CC",
+   "Levine DA",
+   "Lee AV",
+   "Omberg L",
+   "Wolf DM",
+   "Shriver CD",
+   "Thorsson V",
+   "Cancer Genome Atlas Research Network",
+   "Hu H"
+  ],
+  "title": "An integrated TCGA pan-cancer clinical data resource to drive high-quality survival outcome analytics.",
+  "journal": "Cell",
+  "date": "2018 Apr 5",
+  "vol": "173",
+  "issue": "2",
+  "pages": "400-416.e11",
+  "doi": "10.1016/j.cell.2018.02.052",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, U.S. Gov't, Non-P.H.S."
+  ]
+ },
+ "villalobos": {
+  "pmid": 30652548,
+  "authors": [
+   "Villalobos VM",
+   "Wang YC",
+   "Sikic BI"
+  ],
+  "title": "Reannotation and analysis of clinical and chemotherapy outcomes in the ovarian data set from The Cancer Genome Atlas.",
+  "journal": "JCO Clin Cancer Inform",
+  "date": "2018 Dec",
+  "vol": "2",
+  "issue": "",
+  "pages": "1-16",
+  "doi": "10.1200/CCI.17.00096",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "recist": {
+  "pmid": 19097774,
+  "authors": [
+   "Eisenhauer EA",
+   "Therasse P",
+   "Bogaerts J",
+   "Schwartz LH",
+   "Sargent D",
+   "Ford R",
+   "Dancey J",
+   "Arbuck S",
+   "Gwyther S",
+   "Mooney M",
+   "Rubinstein L",
+   "Shankar L",
+   "Dodd L",
+   "Kaplan R",
+   "Lacombe D",
+   "Verweij J"
+  ],
+  "title": "New response evaluation criteria in solid tumours: revised RECIST guideline (version 1.1).",
+  "journal": "Eur J Cancer",
+  "date": "2009 Jan",
+  "vol": "45",
+  "issue": "2",
+  "pages": "228-47",
+  "doi": "10.1016/j.ejca.2008.10.026",
+  "pubtype": [
+   "Journal Article",
+   "Practice Guideline"
+  ]
+ },
+ "gcig": {
+  "pmid": 21270624,
+  "authors": [
+   "Rustin GJ",
+   "Vergote I",
+   "Eisenhauer E",
+   "Pujade-Lauraine E",
+   "Quinn M",
+   "Thigpen T",
+   "du Bois A",
+   "Kristensen G",
+   "Jakobsen A",
+   "Sagae S",
+   "Greven K",
+   "Parmar M",
+   "Friedlander M",
+   "Cervantes A",
+   "Vermorken J",
+   "Gynecological Cancer Intergroup"
+  ],
+  "title": "Definitions for response and progression in ovarian cancer clinical trials incorporating RECIST 1.1 and CA 125 agreed by the Gynecological Cancer Intergroup (GCIG).",
+  "journal": "Int J Gynecol Cancer",
+  "date": "2011 Feb",
+  "vol": "21",
+  "issue": "2",
+  "pages": "419-23",
+  "doi": "10.1097/IGC.0b013e3182070f17",
+  "pubtype": [
+   "Consensus Statement",
+   "Journal Article"
+  ]
+ },
+ "anderson1983": {
+  "pmid": 6668489,
+  "authors": [
+   "Anderson JR",
+   "Cain KC",
+   "Gelber RD"
+  ],
+  "title": "Analysis of survival by tumor response.",
+  "journal": "J Clin Oncol",
+  "date": "1983 Nov",
+  "vol": "1",
+  "issue": "11",
+  "pages": "710-9",
+  "doi": "10.1200/JCO.1983.1.11.710",
+  "pubtype": [
+   "Comparative Study",
+   "Journal Article",
+   "Research Support, U.S. Gov't, P.H.S."
+  ]
+ },
+ "giobbie": {
+  "pmid": 23835712,
+  "authors": [
+   "Giobbie-Hurder A",
+   "Gelber RD",
+   "Regan MM"
+  ],
+  "title": "Challenges of guarantee-time bias.",
+  "journal": "J Clin Oncol",
+  "date": "2013 Aug 10",
+  "vol": "31",
+  "issue": "23",
+  "pages": "2963-9",
+  "doi": "10.1200/JCO.2013.49.5283",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "dafni": {
+  "pmid": 21586725,
+  "authors": [
+   "Dafni U"
+  ],
+  "title": "Landmark analysis at the 25-year landmark point.",
+  "journal": "Circ Cardiovasc Qual Outcomes",
+  "date": "2011 May",
+  "vol": "4",
+  "issue": "3",
+  "pages": "363-71",
+  "doi": "10.1161/CIRCOUTCOMES.110.957951",
+  "pubtype": [
+   "Historical Article",
+   "Journal Article",
+   "Review"
+  ]
+ },
+ "suissa": {
+  "pmid": 18056625,
+  "authors": [
+   "Suissa S"
+  ],
+  "title": "Immortal time bias in pharmaco-epidemiology.",
+  "journal": "Am J Epidemiol",
+  "date": "2008 Feb 15",
+  "vol": "167",
+  "issue": "4",
+  "pages": "492-9",
+  "doi": "10.1093/aje/kwm324",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't",
+   "Review"
+  ]
+ },
+ "ozols": {
+  "pmid": 12860964,
+  "authors": [
+   "Ozols RF",
+   "Bundy BN",
+   "Greer BE",
+   "Fowler JM",
+   "Clarke-Pearson D",
+   "Burger RA",
+   "Mannel RS",
+   "DeGeest K",
+   "Hartenbach EM",
+   "Baergen R",
+   "Gynecologic Oncology Group"
+  ],
+  "title": "Phase III trial of carboplatin and paclitaxel compared with cisplatin and paclitaxel in patients with optimally resected stage III ovarian cancer: a Gynecologic Oncology Group study.",
+  "journal": "J Clin Oncol",
+  "date": "2003 Sep 1",
+  "vol": "21",
+  "issue": "17",
+  "pages": "3194-200",
+  "doi": "10.1200/JCO.2003.02.153",
+  "pubtype": [
+   "Clinical Trial",
+   "Clinical Trial, Phase III",
+   "Comparative Study",
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, U.S. Gov't, P.H.S."
+  ]
+ },
+ "lheureux": {
+  "pmid": 30910306,
+  "authors": [
+   "Lheureux S",
+   "Gourley C",
+   "Vergote I",
+   "Oza AM"
+  ],
+  "title": "Epithelial ovarian cancer.",
+  "journal": "Lancet",
+  "date": "2019 Mar 23",
+  "vol": "393",
+  "issue": "10177",
+  "pages": "1240-1253",
+  "doi": "10.1016/S0140-6736(18)32552-2",
+  "pubtype": [
+   "Comparative Study",
+   "Journal Article",
+   "Review"
+  ]
+ },
+ "solo1": {
+  "pmid": 30345884,
+  "authors": [
+   "Moore K",
+   "Colombo N",
+   "Scambia G",
+   "Kim BG",
+   "Oaknin A",
+   "Friedlander M",
+   "Lisyanskaya A",
+   "Floquet A",
+   "Leary A",
+   "Sonke GS",
+   "Gourley C",
+   "Banerjee S",
+   "Oza A",
+   "González-Martín A",
+   "Aghajanian C",
+   "Bradley W",
+   "Mathews C",
+   "Liu J",
+   "Lowe ES",
+   "Bloomfield R",
+   "DiSilvestro P"
+  ],
+  "title": "Maintenance olaparib in patients with newly diagnosed advanced ovarian cancer.",
+  "journal": "N Engl J Med",
+  "date": "2018 Dec 27",
+  "vol": "379",
+  "issue": "26",
+  "pages": "2495-2505",
+  "doi": "10.1056/NEJMoa1810858",
+  "pubtype": [
+   "Clinical Trial, Phase II",
+   "Journal Article",
+   "Multicenter Study",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "prima": {
+  "pmid": 31562799,
+  "authors": [
+   "González-Martín A",
+   "Pothuri B",
+   "Vergote I",
+   "DePont Christensen R",
+   "Graybill W",
+   "Mirza MR",
+   "McCormick C",
+   "Lorusso D",
+   "Hoskins P",
+   "Freyer G",
+   "Baumann K",
+   "Jardon K",
+   "Redondo A",
+   "Moore RG",
+   "Vulsteke C",
+   "O'Cearbhaill RE",
+   "Lund B",
+   "Backes F",
+   "Barretina-Ginesta P",
+   "Haggerty AF",
+   "Rubio-Pérez MJ",
+   "Shahin MS",
+   "Mangili G",
+   "Bradley WH",
+   "Bruchim I",
+   "Sun K",
+   "Malinowska IA",
+   "Li Y",
+   "Gupta D",
+   "Monk BJ",
+   "PRIMA/ENGOT-OV26/GOG-3012 Investigators"
+  ],
+  "title": "Niraparib in patients with newly diagnosed advanced ovarian cancer.",
+  "journal": "N Engl J Med",
+  "date": "2019 Dec 19",
+  "vol": "381",
+  "issue": "25",
+  "pages": "2391-2402",
+  "doi": "10.1056/NEJMoa1910962",
+  "pubtype": [
+   "Clinical Trial, Phase III",
+   "Journal Article",
+   "Multicenter Study",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "paola1": {
+  "pmid": 31851799,
+  "authors": [
+   "Ray-Coquard I",
+   "Pautier P",
+   "Pignata S",
+   "Pérol D",
+   "González-Martín A",
+   "Berger R",
+   "Fujiwara K",
+   "Vergote I",
+   "Colombo N",
+   "Mäenpää J",
+   "Selle F",
+   "Sehouli J",
+   "Lorusso D",
+   "Guerra Alía EM",
+   "Reinthaller A",
+   "Nagao S",
+   "Lefeuvre-Plesse C",
+   "Canzler U",
+   "Scambia G",
+   "Lortholary A",
+   "Marmé F",
+   "Combe P",
+   "de Gregorio N",
+   "Rodrigues M",
+   "Buderath P",
+   "Dubot C",
+   "Burges A",
+   "You B",
+   "Pujade-Lauraine E",
+   "Harter P",
+   "PAOLA-1 Investigators"
+  ],
+  "title": "Olaparib plus bevacizumab as first-line maintenance in ovarian cancer.",
+  "journal": "N Engl J Med",
+  "date": "2019 Dec 19",
+  "vol": "381",
+  "issue": "25",
+  "pages": "2416-2428",
+  "doi": "10.1056/NEJMoa1911361",
+  "pubtype": [
+   "Clinical Trial, Phase III",
+   "Journal Article",
+   "Multicenter Study",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "bohm": {
+  "pmid": 26124480,
+  "authors": [
+   "Böhm S",
+   "Faruqi A",
+   "Said I",
+   "Lockley M",
+   "Brockbank E",
+   "Jeyarajah A",
+   "Fitzpatrick A",
+   "Ennis D",
+   "Dowe T",
+   "Santos JL",
+   "Cook LS",
+   "Tinker AV",
+   "Le ND",
+   "Gilks CB",
+   "Singh N"
+  ],
+  "title": "Chemotherapy response score: development and validation of a system to quantify histopathologic response to neoadjuvant chemotherapy in tubo-ovarian high-grade serous carcinoma.",
+  "journal": "J Clin Oncol",
+  "date": "2015 Aug 1",
+  "vol": "33",
+  "issue": "22",
+  "pages": "2457-63",
+  "doi": "10.1200/JCO.2014.60.5212",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't",
+   "Validation Study"
+  ]
+ },
+ "cohen_crs": {
+  "pmid": 31118141,
+  "authors": [
+   "Cohen PA",
+   "Powell A",
+   "Böhm S",
+   "Gilks CB",
+   "Stewart CJR",
+   "Meniawy TM",
+   "Bulsara M",
+   "Avril S",
+   "Brockbank EC",
+   "Bosse T",
+   "de Azevedo Focchi GR",
+   "Ganesan R",
+   "Glasspool RM",
+   "Howitt BE",
+   "Kim HS",
+   "Lee JY",
+   "Le ND",
+   "Lockley M",
+   "Manchanda R",
+   "Mandalia T",
+   "McCluggage WG",
+   "McNeish I",
+   "Midha D",
+   "Srinivasan R",
+   "Tan YY",
+   "van der Griend R",
+   "Yunokawa M",
+   "Zannoni GF",
+   "HGSC CRS Collaborative Network (Supplementary 1)",
+   "Singh N"
+  ],
+  "title": "Pathological chemotherapy response score is prognostic in tubo-ovarian high-grade serous carcinoma: a systematic review and meta-analysis of individual patient data.",
+  "journal": "Gynecol Oncol",
+  "date": "2019 Aug",
+  "vol": "154",
+  "issue": "2",
+  "pages": "441-448",
+  "doi": "10.1016/j.ygyno.2019.04.679",
+  "pubtype": [
+   "Journal Article",
+   "Meta-Analysis",
+   "Systematic Review"
+  ]
+ },
+ "kelim": {
+  "pmid": 23694718,
+  "authors": [
+   "You B",
+   "Colomban O",
+   "Heywood M",
+   "Lee C",
+   "Davy M",
+   "Reed N",
+   "Pignata S",
+   "Varsellona N",
+   "Emons G",
+   "Rehman K",
+   "Steffensen KD",
+   "Reinthaller A",
+   "Pujade-Lauraine E",
+   "Oza A"
+  ],
+  "title": "The strong prognostic value of KELIM, a model-based parameter from CA 125 kinetics in ovarian cancer: data from CALYPSO trial (a GINECO-GCIG study).",
+  "journal": "Gynecol Oncol",
+  "date": "2013 Aug",
+  "vol": "130",
+  "issue": "2",
+  "pages": "289-94",
+  "doi": "10.1016/j.ygyno.2013.05.013",
+  "pubtype": [
+   "Clinical Trial, Phase III",
+   "Journal Article",
+   "Multicenter Study",
+   "Randomized Controlled Trial"
+  ]
+ },
+ "cortazar": {
+  "pmid": 24529560,
+  "authors": [
+   "Cortazar P",
+   "Zhang L",
+   "Untch M",
+   "Mehta K",
+   "Costantino JP",
+   "Wolmark N",
+   "Bonnefoi H",
+   "Cameron D",
+   "Gianni L",
+   "Valagussa P",
+   "Swain SM",
+   "Prowell T",
+   "Loibl S",
+   "Wickerham DL",
+   "Bogaerts J",
+   "Baselga J",
+   "Perou C",
+   "Blumenthal G",
+   "Blohmer J",
+   "Mamounas EP",
+   "Bergh J",
+   "Semiglazov V",
+   "Justice R",
+   "Eidtmann H",
+   "Paik S",
+   "Piccart M",
+   "Sridhara R",
+   "Fasching PA",
+   "Slaets L",
+   "Tang S",
+   "Gerber B",
+   "Geyer CE Jr",
+   "Pazdur R",
+   "Ditsch N",
+   "Rastogi P",
+   "Eiermann W",
+   "von Minckwitz G"
+  ],
+  "title": "Pathological complete response and long-term clinical benefit in breast cancer: the CTNeoBC pooled analysis.",
+  "journal": "Lancet",
+  "date": "2014 Jul 12",
+  "vol": "384",
+  "issue": "9938",
+  "pages": "164-72",
+  "doi": "10.1016/S0140-6736(13)62422-8",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, U.S. Gov't, P.H.S.",
+   "Review"
+  ]
+ },
+ "hsu": {
+  "pmid": 23134756,
+  "authors": [
+   "Hsu FH",
+   "Serpedin E",
+   "Hsiao TH",
+   "Bishop AJ",
+   "Dougherty ER",
+   "Chen Y"
+  ],
+  "title": "Reducing confounding and suppression effects in TCGA data: an integrated analysis of chemotherapy response in ovarian cancer.",
+  "journal": "BMC Genomics",
+  "date": "2012",
+  "vol": "13 Suppl 6",
+  "issue": "Suppl 6",
+  "pages": "S13",
+  "doi": "10.1186/1471-2164-13-S6-S13",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't",
+   "Research Support, U.S. Gov't, Non-P.H.S."
+  ]
+ },
+ "gonzalezbosquet": {
+  "pmid": 24848511,
+  "authors": [
+   "Bosquet JG",
+   "Marchion DC",
+   "Chon H",
+   "Lancaster JM",
+   "Chanock S"
+  ],
+  "title": "Analysis of chemotherapeutic response in ovarian cancers using publicly available high-throughput data.",
+  "journal": "Cancer Res",
+  "date": "2014 Jul 15",
+  "vol": "74",
+  "issue": "14",
+  "pages": "3902-12",
+  "doi": "10.1158/0008-5472.CAN-14-0186",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't",
+   "Research Support, U.S. Gov't, Non-P.H.S."
+  ]
+ },
+ "dressman": {
+  "pmid": 17290060,
+  "authors": [
+   "Dressman HK",
+   "Berchuck A",
+   "Chan G",
+   "Zhai J",
+   "Bild A",
+   "Sayer R",
+   "Cragun J",
+   "Clarke J",
+   "Whitaker RS",
+   "Li L",
+   "Gray J",
+   "Marks J",
+   "Ginsburg GS",
+   "Potti A",
+   "West M",
+   "Nevins JR",
+   "Lancaster JM"
+  ],
+  "title": "An integrated genomic-based approach to individualized treatment of patients with advanced-stage ovarian cancer.",
+  "journal": "J Clin Oncol",
+  "date": "2007 Feb 10",
+  "vol": "25",
+  "issue": "5",
+  "pages": "517-25",
+  "doi": "10.1200/JCO.2006.06.3743",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't",
+   "Validation Study",
+   "Retracted Publication"
+  ]
+ },
+ "dressman_retr": {
+  "pmid": 22451975,
+  "authors": [],
+  "title": "Retraction. An integrated genomic-based approach to individualized treatment of patients with advanced-stage ovarian cancer.",
+  "journal": "J Clin Oncol",
+  "date": "2012 Feb 20",
+  "vol": "30",
+  "issue": "6",
+  "pages": "678",
+  "doi": "10.1200/JCO.2012.42.0331",
+  "pubtype": [
+   "Retraction Notice"
+  ]
+ },
+ "lisowska2014": {
+  "pmid": 24478986,
+  "authors": [
+   "Lisowska KM",
+   "Olbryt M",
+   "Dudaladava V",
+   "Pamuła-Piłat J",
+   "Kujawa K",
+   "Grzybowska E",
+   "Jarząb M",
+   "Student S",
+   "Rzepecka IK",
+   "Jarząb B",
+   "Kupryjańczyk J"
+  ],
+  "title": "Gene expression analysis in ovarian cancer - faults and hints from DNA microarray study.",
+  "journal": "Front Oncol",
+  "date": "2014",
+  "vol": "4",
+  "issue": "",
+  "pages": "6",
+  "doi": "10.3389/fonc.2014.00006",
+  "pubtype": [
+   "Journal Article"
+  ]
+ },
+ "lisowska2016": {
+  "pmid": 27028324,
+  "authors": [
+   "Lisowska KM",
+   "Olbryt M",
+   "Student S",
+   "Kujawa KA",
+   "Cortez AJ",
+   "Simek K",
+   "Dansonka-Mieszkowska A",
+   "Rzepecka IK",
+   "Tudrej P",
+   "Kupryjańczyk J"
+  ],
+  "title": "Unsupervised analysis reveals two molecular subgroups of serous ovarian cancer with distinct gene expression profiles and survival.",
+  "journal": "J Cancer Res Clin Oncol",
+  "date": "2016 Jun",
+  "vol": "142",
+  "issue": "6",
+  "pages": "1239-52",
+  "doi": "10.1007/s00432-016-2147-y",
+  "pubtype": [
+   "Journal Article"
+  ]
+ },
+ "marchion": {
+  "pmid": 21849418,
+  "authors": [
+   "Marchion DC",
+   "Cottrill HM",
+   "Xiong Y",
+   "Chen N",
+   "Bicaku E",
+   "Fulp WJ",
+   "Bansal N",
+   "Chon HS",
+   "Stickles XB",
+   "Kamath SG",
+   "Hakam A",
+   "Li L",
+   "Su D",
+   "Moreno C",
+   "Judson PL",
+   "Berchuck A",
+   "Wenham RM",
+   "Apte SM",
+   "Gonzalez-Bosquet J",
+   "Bloom GC",
+   "Eschrich SA",
+   "Sebti S",
+   "Chen DT",
+   "Lancaster JM"
+  ],
+  "title": "BAD phosphorylation determines ovarian cancer chemosensitivity and patient survival.",
+  "journal": "Clin Cancer Res",
+  "date": "2011 Oct 1",
+  "vol": "17",
+  "issue": "19",
+  "pages": "6356-66",
+  "doi": "10.1158/1078-0432.CCR-11-0735",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't",
+   "Research Support, U.S. Gov't, Non-P.H.S."
+  ]
+ },
+ "ferriss": {
+  "pmid": 22348014,
+  "authors": [
+   "Ferriss JS",
+   "Kim Y",
+   "Duska L",
+   "Birrer M",
+   "Levine DA",
+   "Moskaluk C",
+   "Theodorescu D",
+   "Lee JK"
+  ],
+  "title": "Multi-gene expression predictors of single drug responses to adjuvant chemotherapy in ovarian carcinoma: predicting platinum resistance.",
+  "journal": "PLoS One",
+  "date": "2012",
+  "vol": "7",
+  "issue": "2",
+  "pages": "e30550",
+  "doi": "10.1371/journal.pone.0030550",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "berchuck2009": {
+  "pmid": 19318476,
+  "authors": [
+   "Berchuck A",
+   "Iversen ES",
+   "Luo J",
+   "Clarke JP",
+   "Horne H",
+   "Levine DA",
+   "Boyd J",
+   "Alonso MA",
+   "Secord AA",
+   "Bernardini MQ",
+   "Barnett JC",
+   "Boren T",
+   "Murphy SK",
+   "Dressman HK",
+   "Marks JR",
+   "Lancaster JM"
+  ],
+  "title": "Microarray analysis of early stage serous ovarian cancers shows profiles predictive of favorable outcome.",
+  "journal": "Clin Cancer Res",
+  "date": "2009 Apr 1",
+  "vol": "15",
+  "issue": "7",
+  "pages": "2448-55",
+  "doi": "10.1158/1078-0432.CCR-08-2430",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't",
+   "Validation Study"
+  ]
+ },
+ "curatedov": {
+  "pmid": 23550061,
+  "authors": [
+   "Ganzfried BF",
+   "Riester M",
+   "Haibe-Kains B",
+   "Risch T",
+   "Tyekucheva S",
+   "Jazic I",
+   "Wang XV",
+   "Ahmadifar M",
+   "Birrer MJ",
+   "Parmigiani G",
+   "Huttenhower C",
+   "Waldron L"
+  ],
+  "title": "curatedOvarianData: clinically annotated data for the ovarian cancer transcriptome.",
+  "journal": "Database (Oxford)",
+  "date": "2013",
+  "vol": "2013",
+  "issue": "",
+  "pages": "bat013",
+  "doi": "10.1093/database/bat013",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, U.S. Gov't, Non-P.H.S."
+  ]
+ },
+ "vergote2010": {
+  "pmid": 20818904,
+  "authors": [
+   "Vergote I",
+   "Tropé CG",
+   "Amant F",
+   "Kristensen GB",
+   "Ehlen T",
+   "Johnson N",
+   "Verheijen RH",
+   "van der Burg ME",
+   "Lacave AJ",
+   "Panici PB",
+   "Kenter GG",
+   "Casado A",
+   "Mendiola C",
+   "Coens C",
+   "Verleye L",
+   "Stuart GC",
+   "Pecorelli S",
+   "Reed NS",
+   "European Organization for Research and Treatment of Cancer-Gynaecological Cancer Group",
+   "NCIC Clinical Trials Group"
+  ],
+  "title": "Neoadjuvant chemotherapy or primary surgery in stage IIIC or IV ovarian cancer.",
+  "journal": "N Engl J Med",
+  "date": "2010 Sep 2",
+  "vol": "363",
+  "issue": "10",
+  "pages": "943-53",
+  "doi": "10.1056/NEJMoa0908806",
+  "pubtype": [
+   "Comparative Study",
+   "Journal Article",
+   "Multicenter Study",
+   "Randomized Controlled Trial",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "kehoe": {
+  "pmid": 26002111,
+  "authors": [
+   "Kehoe S",
+   "Hook J",
+   "Nankivell M",
+   "Jayson GC",
+   "Kitchener H",
+   "Lopes T",
+   "Luesley D",
+   "Perren T",
+   "Bannoo S",
+   "Mascarenhas M",
+   "Dobbs S",
+   "Essapen S",
+   "Twigg J",
+   "Herod J",
+   "McCluggage G",
+   "Parmar M",
+   "Swart AM"
+  ],
+  "title": "Primary chemotherapy versus primary surgery for newly diagnosed advanced ovarian cancer (CHORUS): an open-label, randomised, controlled, non-inferiority trial.",
+  "journal": "Lancet",
+  "date": "2015 Jul 18",
+  "vol": "386",
+  "issue": "9990",
+  "pages": "249-57",
+  "doi": "10.1016/S0140-6736(14)62223-6",
+  "pubtype": [
+   "Clinical Trial, Phase III",
+   "Comparative Study",
+   "Journal Article",
+   "Multicenter Study",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "burger": {
+  "pmid": 22204724,
+  "authors": [
+   "Burger RA",
+   "Brady MF",
+   "Bookman MA",
+   "Fleming GF",
+   "Monk BJ",
+   "Huang H",
+   "Mannel RS",
+   "Homesley HD",
+   "Fowler J",
+   "Greer BE",
+   "Boente M",
+   "Birrer MJ",
+   "Liang SX",
+   "Gynecologic Oncology Group"
+  ],
+  "title": "Incorporation of bevacizumab in the primary treatment of ovarian cancer.",
+  "journal": "N Engl J Med",
+  "date": "2011 Dec 29",
+  "vol": "365",
+  "issue": "26",
+  "pages": "2473-83",
+  "doi": "10.1056/NEJMoa1104390",
+  "pubtype": [
+   "Clinical Trial, Phase III",
+   "Journal Article",
+   "Multicenter Study",
+   "Randomized Controlled Trial",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "perren": {
+  "pmid": 22204725,
+  "authors": [
+   "Perren TJ",
+   "Swart AM",
+   "Pfisterer J",
+   "Ledermann JA",
+   "Pujade-Lauraine E",
+   "Kristensen G",
+   "Carey MS",
+   "Beale P",
+   "Cervantes A",
+   "Kurzeder C",
+   "du Bois A",
+   "Sehouli J",
+   "Kimmig R",
+   "Stähle A",
+   "Collinson F",
+   "Essapen S",
+   "Gourley C",
+   "Lortholary A",
+   "Selle F",
+   "Mirza MR",
+   "Leminen A",
+   "Plante M",
+   "Stark D",
+   "Qian W",
+   "Parmar MK",
+   "Oza AM",
+   "ICON7 Investigators"
+  ],
+  "title": "A phase 3 trial of bevacizumab in ovarian cancer.",
+  "journal": "N Engl J Med",
+  "date": "2011 Dec 29",
+  "vol": "365",
+  "issue": "26",
+  "pages": "2484-96",
+  "doi": "10.1056/NEJMoa1103799",
+  "pubtype": [
+   "Clinical Trial, Phase III",
+   "Journal Article",
+   "Multicenter Study",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "rano": {
+  "pmid": 21474379,
+  "authors": [
+   "van den Bent MJ",
+   "Wefel JS",
+   "Schiff D",
+   "Taphoorn MJ",
+   "Jaeckle K",
+   "Junck L",
+   "Armstrong T",
+   "Choucair A",
+   "Waldman AD",
+   "Gorlia T",
+   "Chamberlain M",
+   "Baumert BG",
+   "Vogelbaum MA",
+   "Macdonald DR",
+   "Reardon DA",
+   "Wen PY",
+   "Chang SM",
+   "Jacobs AH"
+  ],
+  "title": "Response assessment in neuro-oncology (a report of the RANO group): assessment of outcome in trials of diffuse low-grade gliomas.",
+  "journal": "Lancet Oncol",
+  "date": "2011 Jun",
+  "vol": "12",
+  "issue": "6",
+  "pages": "583-93",
+  "doi": "10.1016/S1470-2045(11)70057-2",
+  "pubtype": [
+   "Journal Article",
+   "Review"
+  ]
+ },
+ "strobe": {
+  "pmid": 18064739,
+  "authors": [
+   "von Elm E",
+   "Altman DG",
+   "Egger M",
+   "Pocock SJ",
+   "Gøtzsche PC",
+   "Vandenbroucke JP",
+   "STROBE Initiative"
+  ],
+  "title": "The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies.",
+  "journal": "Lancet",
+  "date": "2007 Oct 20",
+  "vol": "370",
+  "issue": "9596",
+  "pages": "1453-7",
+  "doi": "10.1016/S0140-6736(07)61602-X",
+  "pubtype": [
+   "Journal Article"
+  ]
+ },
+ "xena": {
+  "pmid": 32444850,
+  "authors": [
+   "Goldman MJ",
+   "Craft B",
+   "Hastie M",
+   "Repečka K",
+   "McDade F",
+   "Kamath A",
+   "Banerjee A",
+   "Luo Y",
+   "Rogers D",
+   "Brooks AN",
+   "Zhu J",
+   "Haussler D"
+  ],
+  "title": "Visualizing and interpreting cancer genomics data via the Xena platform.",
+  "journal": "Nat Biotechnol",
+  "date": "2020 Jun",
+  "vol": "38",
+  "issue": "6",
+  "pages": "675-678",
+  "doi": "10.1038/s41587-020-0546-8",
+  "pubtype": [
+   "Letter",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "gdc": {
+  "pmid": 27653561,
+  "authors": [
+   "Grossman RL",
+   "Heath AP",
+   "Ferretti V",
+   "Varmus HE",
+   "Lowy DR",
+   "Kibbe WA",
+   "Staudt LM"
+  ],
+  "title": "Toward a shared vision for cancer genomic data.",
+  "journal": "N Engl J Med",
+  "date": "2016 Sep 22",
+  "vol": "375",
+  "issue": "12",
+  "pages": "1109-12",
+  "doi": "10.1056/NEJMp1607591",
+  "pubtype": [
+   "Journal Article"
+  ]
+ },
+ "schoenfeld": {
+  "pmid": 6354290,
+  "authors": [
+   "Schoenfeld DA"
+  ],
+  "title": "Sample-size formula for the proportional-hazards regression model.",
+  "journal": "Biometrics",
+  "date": "1983 Jun",
+  "vol": "39",
+  "issue": "2",
+  "pages": "499-503",
+  "doi": "",
+  "pubtype": [
+   "Clinical Trial",
+   "Journal Article",
+   "Research Support, U.S. Gov't, P.H.S."
+  ]
+ },
+ "royston": {
+  "pmid": 24314264,
+  "authors": [
+   "Royston P",
+   "Parmar MK"
+  ],
+  "title": "Restricted mean survival time: an alternative to the hazard ratio for the design and analysis of randomized trials with a time-to-event outcome.",
+  "journal": "BMC Med Res Methodol",
+  "date": "2013 Dec 7",
+  "vol": "13",
+  "issue": "",
+  "pages": "152",
+  "doi": "10.1186/1471-2288-13-152",
+  "pubtype": [
+   "Journal Article"
+  ]
+ },
+ "uno": {
+  "pmid": 24982461,
+  "authors": [
+   "Uno H",
+   "Claggett B",
+   "Tian L",
+   "Inoue E",
+   "Gallo P",
+   "Miyata T",
+   "Schrag D",
+   "Takeuchi M",
+   "Uyama Y",
+   "Zhao L",
+   "Skali H",
+   "Solomon S",
+   "Jacobus S",
+   "Hughes M",
+   "Packer M",
+   "Wei LJ"
+  ],
+  "title": "Moving beyond the hazard ratio in quantifying the between-group difference in survival analysis.",
+  "journal": "J Clin Oncol",
+  "date": "2014 Aug 1",
+  "vol": "32",
+  "issue": "22",
+  "pages": "2380-5",
+  "doi": "10.1200/JCO.2014.55.2208",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ]
+ },
+ "seaman": {
+  "pmid": 21220355,
+  "authors": [
+   "Seaman SR",
+   "White IR"
+  ],
+  "title": "Review of inverse probability weighting for dealing with missing data.",
+  "journal": "Stat Methods Med Res",
+  "date": "2013 Jun",
+  "vol": "22",
+  "issue": "3",
+  "pages": "278-95",
+  "doi": "10.1177/0962280210395740",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't",
+   "Review"
+  ]
+ },
+ "blanche": {
+  "pmid": 24027076,
+  "authors": [
+   "Blanche P",
+   "Dartigues JF",
+   "Jacqmin-Gadda H"
+  ],
+  "title": "Estimating and comparing time-dependent areas under receiver operating characteristic curves for censored event times with competing risks.",
+  "journal": "Stat Med",
+  "date": "2013 Dec 30",
+  "vol": "32",
+  "issue": "30",
+  "pages": "5381-97",
+  "doi": "10.1002/sim.5958",
+  "pubtype": [
+   "Comparative Study",
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "harrell": {
+  "pmid": 8668867,
+  "authors": [
+   "Harrell FE Jr",
+   "Lee KL",
+   "Mark DB"
+  ],
+  "title": "Multivariable prognostic models: issues in developing models, evaluating assumptions and adequacy, and measuring and reducing errors.",
+  "journal": "Stat Med",
+  "date": "1996 Feb 28",
+  "vol": "15",
+  "issue": "4",
+  "pages": "361-87",
+  "doi": "10.1002/(SICI)1097-0258(19960229)15:4<361::AID-SIM168>3.0.CO;2-4",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't",
+   "Research Support, U.S. Gov't, P.H.S.",
+   "Review"
+  ]
+ },
+ "inthout": {
+  "pmid": 24548571,
+  "authors": [
+   "IntHout J",
+   "Ioannidis JP",
+   "Borm GF"
+  ],
+  "title": "The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method.",
+  "journal": "BMC Med Res Methodol",
+  "date": "2014 Feb 18",
+  "vol": "14",
+  "issue": "",
+  "pages": "25",
+  "doi": "10.1186/1471-2288-14-25",
+  "pubtype": [
+   "Comparative Study",
+   "Journal Article"
+  ]
+ },
+ "schuirmann": {
+  "pmid": 3450848,
+  "authors": [
+   "Schuirmann DJ"
+  ],
+  "title": "A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability.",
+  "journal": "J Pharmacokinet Biopharm",
+  "date": "1987 Dec",
+  "vol": "15",
+  "issue": "6",
+  "pages": "657-80",
+  "doi": "10.1007/BF01068419",
+  "pubtype": [
+   "Journal Article"
+  ]
+ },
+ "vickers": {
+  "pmid": 17099194,
+  "authors": [
+   "Vickers AJ",
+   "Elkin EB"
+  ],
+  "title": "Decision curve analysis: a novel method for evaluating prediction models.",
+  "journal": "Med Decis Making",
+  "date": "2006 Nov-Dec",
+  "vol": "26",
+  "issue": "6",
+  "pages": "565-74",
+  "doi": "10.1177/0272989X06295361",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ]
+ },
+ "limma": {
+  "pmid": 25605792,
+  "authors": [
+   "Ritchie ME",
+   "Phipson B",
+   "Wu D",
+   "Hu Y",
+   "Law CW",
+   "Shi W",
+   "Smyth GK"
+  ],
+  "title": "limma powers differential expression analyses for RNA-sequencing and microarray studies.",
+  "journal": "Nucleic Acids Res",
+  "date": "2015 Apr 20",
+  "vol": "43",
+  "issue": "7",
+  "pages": "e47",
+  "doi": "10.1093/nar/gkv007",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "camera": {
+  "pmid": 22638577,
+  "authors": [
+   "Wu D",
+   "Smyth GK"
+  ],
+  "title": "Camera: a competitive gene set test accounting for inter-gene correlation.",
+  "journal": "Nucleic Acids Res",
+  "date": "2012 Sep 1",
+  "vol": "40",
+  "issue": "17",
+  "pages": "e133",
+  "doi": "10.1093/nar/gks461",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "gsva": {
+  "pmid": 23323831,
+  "authors": [
+   "Hänzelmann S",
+   "Castelo R",
+   "Guinney J"
+  ],
+  "title": "GSVA: gene set variation analysis for microarray and RNA-seq data.",
+  "journal": "BMC Bioinformatics",
+  "date": "2013 Jan 16",
+  "vol": "14",
+  "issue": "",
+  "pages": "7",
+  "doi": "10.1186/1471-2105-14-7",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "hallmark": {
+  "pmid": 26771021,
+  "authors": [
+   "Liberzon A",
+   "Birger C",
+   "Thorvaldsdóttir H",
+   "Ghandi M",
+   "Mesirov JP",
+   "Tamayo P"
+  ],
+  "title": "The Molecular Signatures Database (MSigDB) hallmark gene set collection.",
+  "journal": "Cell Syst",
+  "date": "2015 Dec 23",
+  "vol": "1",
+  "issue": "6",
+  "pages": "417-425",
+  "doi": "10.1016/j.cels.2015.12.004",
+  "pubtype": [
+   "Journal Article"
+  ]
+ },
+ "liberzon2011": {
+  "pmid": 21546393,
+  "authors": [
+   "Liberzon A",
+   "Subramanian A",
+   "Pinchback R",
+   "Thorvaldsdóttir H",
+   "Tamayo P",
+   "Mesirov JP"
+  ],
+  "title": "Molecular signatures database (MSigDB) 3.0.",
+  "journal": "Bioinformatics",
+  "date": "2011 Jun 15",
+  "vol": "27",
+  "issue": "12",
+  "pages": "1739-40",
+  "doi": "10.1093/bioinformatics/btr260",
+  "pubtype": [
+   "Journal Article"
+  ]
+ },
+ "knijnenburg": {
+  "pmid": 29617664,
+  "authors": [
+   "Knijnenburg TA",
+   "Wang L",
+   "Zimmermann MT",
+   "Chambwe N",
+   "Gao GF",
+   "Cherniack AD",
+   "Fan H",
+   "Shen H",
+   "Way GP",
+   "Greene CS",
+   "Liu Y",
+   "Akbani R",
+   "Feng B",
+   "Donehower LA",
+   "Miller C",
+   "Shen Y",
+   "Karimi M",
+   "Chen H",
+   "Kim P",
+   "Jia P",
+   "Shinbrot E",
+   "Zhang S",
+   "Liu J",
+   "Hu H",
+   "Bailey MH",
+   "Yau C",
+   "Wolf D",
+   "Zhao Z",
+   "Weinstein JN",
+   "Li L",
+   "Ding L",
+   "Mills GB",
+   "Laird PW",
+   "Wheeler DA",
+   "Shmulevich I",
+   "Cancer Genome Atlas Research Network",
+   "Monnat RJ Jr",
+   "Xiao Y",
+   "Wang C"
+  ],
+  "title": "Genomic and molecular landscape of DNA damage repair deficiency across The Cancer Genome Atlas.",
+  "journal": "Cell Rep",
+  "date": "2018 Apr 3",
+  "vol": "23",
+  "issue": "1",
+  "pages": "239-254.e6",
+  "doi": "10.1016/j.celrep.2018.03.076",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't",
+   "Research Support, U.S. Gov't, Non-P.H.S."
+  ]
+ },
+ "cerami": {
+  "pmid": 22588877,
+  "authors": [
+   "Cerami E",
+   "Gao J",
+   "Dogrusoz U",
+   "Gross BE",
+   "Sumer SO",
+   "Aksoy BA",
+   "Jacobsen A",
+   "Byrne CJ",
+   "Heuer ML",
+   "Larsson E",
+   "Antipin Y",
+   "Reva B",
+   "Goldberg AP",
+   "Sander C",
+   "Schultz N"
+  ],
+  "title": "The cBio cancer genomics portal: an open platform for exploring multidimensional cancer genomics data.",
+  "journal": "Cancer Discov",
+  "date": "2012 May",
+  "vol": "2",
+  "issue": "5",
+  "pages": "401-4",
+  "doi": "10.1158/2159-8290.CD-12-0095",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "gao2013": {
+  "pmid": 23550210,
+  "authors": [
+   "Gao J",
+   "Aksoy BA",
+   "Dogrusoz U",
+   "Dresdner G",
+   "Gross B",
+   "Sumer SO",
+   "Sun Y",
+   "Jacobsen A",
+   "Sinha R",
+   "Larsson E",
+   "Cerami E",
+   "Sander C",
+   "Schultz N"
+  ],
+  "title": "Integrative analysis of complex cancer genomics and clinical profiles using the cBioPortal.",
+  "journal": "Sci Signal",
+  "date": "2013 Apr 2",
+  "vol": "6",
+  "issue": "269",
+  "pages": "pl1",
+  "doi": "10.1126/scisignal.2004088",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "mc3": {
+  "pmid": 29596782,
+  "authors": [
+   "Ellrott K",
+   "Bailey MH",
+   "Saksena G",
+   "Covington KR",
+   "Kandoth C",
+   "Stewart C",
+   "Hess J",
+   "Ma S",
+   "Chiotti KE",
+   "McLellan M",
+   "Sofia HJ",
+   "Hutter C",
+   "Getz G",
+   "Wheeler D",
+   "Ding L",
+   "MC3 Working Group",
+   "Cancer Genome Atlas Research Network"
+  ],
+  "title": "Scalable open science approach for mutation calling of tumor exomes using multiple genomic pipelines.",
+  "journal": "Cell Syst",
+  "date": "2018 Mar 28",
+  "vol": "6",
+  "issue": "3",
+  "pages": "271-281.e7",
+  "doi": "10.1016/j.cels.2018.03.002",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't",
+   "Research Support, U.S. Gov't, Non-P.H.S."
+  ]
+ },
+ "mitchison": {
+  "pmid": 22210845,
+  "authors": [
+   "Mitchison TJ"
+  ],
+  "title": "The proliferation rate paradox in antimitotic chemotherapy.",
+  "journal": "Mol Biol Cell",
+  "date": "2012 Jan",
+  "vol": "23",
+  "issue": "1",
+  "pages": "1-6",
+  "doi": "10.1091/mbc.E10-04-0335",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ]
+ },
+ "konstantinopoulos": {
+  "pmid": 26463832,
+  "authors": [
+   "Konstantinopoulos PA",
+   "Ceccaldi R",
+   "Shapiro GI",
+   "D'Andrea AD"
+  ],
+  "title": "Homologous Recombination Deficiency: Exploiting the Fundamental Vulnerability of Ovarian Cancer.",
+  "journal": "Cancer Discov",
+  "date": "2015 Nov",
+  "vol": "5",
+  "issue": "11",
+  "pages": "1137-54",
+  "doi": "10.1158/2159-8290.CD-15-0714",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't",
+   "Research Support, U.S. Gov't, Non-P.H.S.",
+   "Review"
+  ]
+ },
+ "wgcna": {
+  "pmid": 19114008,
+  "authors": [
+   "Langfelder P",
+   "Horvath S"
+  ],
+  "title": "WGCNA: an R package for weighted correlation network analysis.",
+  "journal": "BMC Bioinformatics",
+  "date": "2008 Dec 29",
+  "vol": "9",
+  "issue": "",
+  "pages": "559",
+  "doi": "10.1186/1471-2105-9-559",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural"
+  ]
+ },
+ "colomban2019": {
+  "pmid": 30936122,
+  "authors": [
+   "Colomban O",
+   "Tod M",
+   "Leary A",
+   "Ray-Coquard I",
+   "Lortholary A",
+   "Hardy-Bessard AC",
+   "Pfisterer J",
+   "Du Bois A",
+   "Kurzeder C",
+   "Burges A",
+   "Péron J",
+   "Freyer G",
+   "You B"
+  ],
+  "title": "Early modeled longitudinal CA-125 kinetics and survival of ovarian cancer patients: a GINECO AGO MRC CTU study.",
+  "journal": "Clin Cancer Res",
+  "date": "2019 Sep",
+  "vol": "25",
+  "issue": "17",
+  "pages": "5342-5350",
+  "doi": "10.1158/1078-0432.CCR-18-3335",
+  "pubtype": [
+   "Journal Article",
+   "Multicenter Study",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "waldron2016": {
+  "pmid": 27381624,
+  "authors": [
+   "Waldron L",
+   "Riester M",
+   "Ramos M",
+   "Parmigiani G",
+   "Birrer M"
+  ],
+  "title": "The doppelgänger effect: hidden duplicates in databases of transcriptome profiles.",
+  "journal": "J Natl Cancer Inst",
+  "date": "2016 Nov",
+  "vol": "108",
+  "issue": "11",
+  "pages": "djw146",
+  "doi": "10.1093/jnci/djw146",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "volinsky": {
+  "pmid": 10783804,
+  "authors": [
+   "Volinsky CT",
+   "Raftery AE"
+  ],
+  "title": "Bayesian information criterion for censored survival models.",
+  "journal": "Biometrics",
+  "date": "2000 Mar",
+  "vol": "56",
+  "issue": "1",
+  "pages": "256-62",
+  "doi": "10.1111/j.0006-341x.2000.00256.x",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, U.S. Gov't, Non-P.H.S."
+  ]
+ },
+ "higgins2002": {
+  "pmid": 12111919,
+  "authors": [
+   "Higgins JP",
+   "Thompson SG"
+  ],
+  "title": "Quantifying heterogeneity in a meta-analysis.",
+  "journal": "Stat Med",
+  "date": "2002 Jun",
+  "vol": "21",
+  "issue": "11",
+  "pages": "1539-58",
+  "doi": "10.1002/sim.1186",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "reactome2022": {
+  "pmid": 34788843,
+  "authors": [
+   "Gillespie M",
+   "Jassal B",
+   "Stephan R",
+   "Milacic M",
+   "Rothfels K",
+   "Senff-Ribeiro A",
+   "Griss J",
+   "Sevilla C",
+   "Matthews L",
+   "Gong C",
+   "Deng C",
+   "Varusai T",
+   "Ragueneau E",
+   "Haider Y",
+   "May B",
+   "Shamovsky V",
+   "Weiser J",
+   "Brunson T",
+   "Sanati N",
+   "Beckman L",
+   "Shao X",
+   "Fabregat A",
+   "Sidiropoulos K",
+   "Murillo J",
+   "Viteri G",
+   "Cook J",
+   "Shorser S",
+   "Bader G",
+   "Demir E",
+   "Sander C",
+   "Haw R",
+   "Wu G",
+   "Stein L",
+   "Hermjakob H",
+   "D'Eustachio P"
+  ],
+  "title": "The Reactome pathway knowledgebase 2022.",
+  "journal": "Nucleic Acids Res",
+  "date": "2022 Jan",
+  "vol": "50",
+  "issue": "D1",
+  "pages": "D687-D692",
+  "doi": "10.1093/nar/gkab1028",
+  "pubtype": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "geoquery": {
+  "pmid": 17496320,
+  "authors": [
+   "Davis S",
+   "Meltzer PS"
+  ],
+  "title": "GEOquery: a bridge between the Gene Expression Omnibus (GEO) and BioConductor.",
+  "journal": "Bioinformatics",
+  "date": "2007 Jul",
+  "vol": "23",
+  "issue": "14",
+  "pages": "1846-7",
+  "doi": "10.1093/bioinformatics/btm254",
+  "pubtype": [
+   "Journal Article"
+  ]
+ },
+ "vanderweele2017": {
+  "pmid": 28693043,
+  "authors": [
+   "VanderWeele TJ",
+   "Ding P"
+  ],
+  "title": "Sensitivity analysis in observational research: introducing the E-value.",
+  "journal": "Ann Intern Med",
+  "date": "2017 Aug 15",
+  "vol": "167",
+  "issue": "4",
+  "pages": "268-274",
+  "doi": "10.7326/M16-2607",
+  "pubtype": [
+   "Journal Article"
+  ]
+ },
+ "esmo2023": {
+  "pmid": 37597580,
+  "authors": [
+   "González-Martín A",
+   "Harter P",
+   "Leary A",
+   "Lorusso D",
+   "Miller RE",
+   "Pothuri B",
+   "Ray-Coquard I",
+   "Tan DSP",
+   "Bellet E",
+   "Oaknin A",
+   "Ledermann JA",
+   "ESMO Guidelines Committee"
+  ],
+  "title": "Newly diagnosed and relapsed epithelial ovarian cancer: ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up.",
+  "journal": "Ann Oncol",
+  "date": "2023 Oct",
+  "vol": "34",
+  "issue": "10",
+  "pages": "833-848",
+  "doi": "10.1016/j.annonc.2023.07.011",
+  "pubtype": [
+   "Practice Guideline",
+   "Journal Article"
+  ]
+ },
+ "esmo2026update": {
+  "pmid": 41741111,
+  "authors": [
+   "González-Martín A",
+   "Ledermann JA",
+   "ESMO Guidelines Committee"
+  ],
+  "title": "ESMO Clinical Practice Guideline Express Update on the management of epithelial ovarian cancer.",
+  "journal": "ESMO Open",
+  "date": "2026 Feb",
+  "vol": "11",
+  "issue": "2",
+  "pages": "106032",
+  "doi": "10.1016/j.esmoop.2025.106032",
+  "pubtype": [
+   "Journal Article",
+   "Practice Guideline"
+  ]
+ }
+}

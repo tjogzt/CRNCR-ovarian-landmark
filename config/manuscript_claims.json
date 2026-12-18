@@ -1308,7 +1308,7 @@
       "claim_id": "orr_component_sd_pd_main",
       "manuscript_file": "manuscript/source/methods_results.md",
       "anchor": "The rejection arose from the PR–CR difference",
-      "pattern": "not the SD–PD difference \\(P=(?P<p>[0-9.]+)\\)",
+      "pattern": "; no SD–PD difference was detected \\(P=(?P<p>[0-9.]+)\\)",
       "source_file": "tables/ov_therapy_end_landmark/orr_constraint_components.csv",
       "row_filter": {
         "adjustment": "none",

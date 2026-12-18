@@ -298,7 +298,8 @@ validate_analysis_configuration <- function(analysis) {
     "project", "random_seeds", "response", "survival", "landmark",
     "resampling", "cohort", "selection", "expression", "molecular",
     "wgcna", "integration", "multiomics", "external_validation",
-    "pancancer", "power", "api", "hrr", "reporting"
+    "pancancer", "power", "api", "hrr", "reporting", "clinical_model",
+    "response_sensitivity", "selection_tipping"
   )
   for (group in required_groups) {
     value <- required_analysis_value(analysis, group)
@@ -355,7 +356,8 @@ validate_analysis_configuration <- function(analysis) {
   assert_character("project.created")
   random_seed_fields <- c(
     "default", "external_validation", "pancancer_topology", "therapy_end_landmark",
-    "hgsoc_sensitivity", "selection_power", "manuscript_outputs"
+    "hgsoc_sensitivity", "selection_power", "manuscript_outputs",
+    "response_sensitivity"
   )
   for (field in random_seed_fields) assert_integer(paste0("random_seeds.", field))
 
@@ -533,6 +535,32 @@ validate_analysis_configuration <- function(analysis) {
     if (required_analysis_value(analysis, path) <= 0) stop("Configuration must be positive: ", path)
   }
   assert_integer("resampling.landmark_mi_max_iterations")
+  for (path in c(
+    "clinical_model.covariates", "clinical_model.stage_levels",
+    "clinical_model.residual_levels"
+  )) assert_nonempty_unique_character(path)
+  assert_character("clinical_model.adjustment_label")
+  assert_integer("response_sensitivity.bootstrap_replicates")
+  assert_integer("response_sensitivity.calibration_horizons_months", 2L)
+  assert_integer("response_sensitivity.calibration_deciles")
+  if (analysis$response_sensitivity$calibration_deciles < 2L) {
+    stop("response_sensitivity.calibration_deciles must be at least 2.")
+  }
+  assert_integer("response_sensitivity.minimum_bootstrap_events")
+  assert_integer("response_sensitivity.minimum_valid_bootstrap")
+  assert_numeric("response_sensitivity.maximum_abs_log_hazard")
+  if (analysis$response_sensitivity$maximum_abs_log_hazard <= 0) {
+    stop("response_sensitivity.maximum_abs_log_hazard must be positive.")
+  }
+  assert_fraction("response_sensitivity.common_outcome_minimum_fraction", strict = TRUE)
+  assert_fraction("response_sensitivity.summary_prediction_quantiles", 2L, strict = TRUE)
+  if (is.unsorted(analysis$response_sensitivity$summary_prediction_quantiles, strictly = TRUE)) {
+    stop("response_sensitivity.summary_prediction_quantiles must be strictly increasing.")
+  }
+  assert_numeric("selection_tipping.synthetic_landmark_time_months")
+  if (analysis$selection_tipping$synthetic_landmark_time_months <= 0) {
+    stop("selection_tipping.synthetic_landmark_time_months must be positive.")
+  }
   assert_fraction("reporting.split_quantiles", 2L, strict = TRUE)
   if (is.unsorted(analysis$reporting$split_quantiles, strictly = TRUE)) {
     stop("reporting.split_quantiles must be strictly increasing.")
@@ -660,11 +688,4 @@ is_platinum_taxane_doublet <- function(agents, platinum_agents, taxane_agents) {
   tokens <- stringr::str_split(agents, ";")[[1]]
   all(tokens %in% c(platinum_agents, taxane_agents)) &&
     any(tokens %in% platinum_agents) && any(tokens %in% taxane_agents)
-}
-
-# Create a repository-relative output directory and return its absolute path.
-ensure_output_directory <- function(project_root, ...) {
-  path <- file.path(project_root, ...)
-  dir.create(path, recursive = TRUE, showWarnings = FALSE)
-  path
 }

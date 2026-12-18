@@ -65,6 +65,26 @@ if (!identical(entry_args, "--legacy-analysis")) {
   # changes PATH. Executable paths remain runtime overrides, never committed.
   python <- Sys.getenv("CRNCR_PYTHON", unset = Sys.which("python3"))
   if (!nzchar(python)) stop("python3 with PyMuPDF/Pillow is required; set CRNCR_PYTHON if needed.")
+  # Stages 17 and 19 render Figure 2 and Supplementary Figure S2 directly in
+  # their analysis-native directories; utility 30 intentionally protects these
+  # locked artworks. Stage their freshly regenerated PDF/PNG pairs before the
+  # protected-hash check so formal copies cannot remain stale after `make
+  # clinical` (metadata-only timestamps are synchronized without altering art).
+  project_dir <- normalizePath(file.path(dirname(entry_script), ".."), mustWork = TRUE)
+  staged_figures <- list(
+    c("ov_therapy_end_landmark/Figure2_therapy_end_topology", "main/Figure2_therapy_end_topology"),
+    c("ov_hgsoc_sensitivity/hgsoc_four_state_forest", "supplementary/FigureS2_hgsoc_four_state")
+  )
+  for (pair in staged_figures) {
+    for (extension in c(".pdf", ".png")) {
+      source <- file.path(project_dir, "results", "figures", paste0(pair[1], extension))
+      destination <- file.path(project_dir, "results", "figures", paste0(pair[2], extension))
+      if (!file.exists(source)) stop("Missing analysis-native figure: ", source)
+      if (!file.copy(source, destination, overwrite = TRUE, copy.date = FALSE)) {
+        stop("Could not stage analysis-native figure: ", source)
+      }
+    }
+  }
   status <- system2(python, args = c(shQuote(renderer), "--render-only"))
   quit(save = "no", status = status, runLast = FALSE)
 }

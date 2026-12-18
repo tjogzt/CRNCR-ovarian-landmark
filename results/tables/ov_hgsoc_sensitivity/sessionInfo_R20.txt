@@ -1,13 +1,13 @@
 R version 4.5.0 (2025-04-11)
 Platform: aarch64-apple-darwin24.4.0
-Running under: macOS 27.0.1
+Running under: macOS 27.2.1
 
 Matrix products: default
 BLAS:   /opt/homebrew/Cellar/openblas/0.3.34/lib/libopenblasp-r0.3.34.dylib 
 LAPACK: /opt/homebrew/Cellar/r/4.5.0_1/lib/R/lib/libRlapack.dylib;  LAPACK version 3.12.1
 
 locale:
-[1] zh_CN/zh_CN/zh_CN/C/zh_CN/C
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C
 
 time zone: UTC
 tzcode source: internal

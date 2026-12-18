@@ -65,6 +65,28 @@ reporting:
   # Empirical repeat-split percentiles, not confidence limits.
   split_quantiles: [0.05, 0.95]
 
+clinical_model:
+  # Ordered terms shared by the adjusted Cox models and the calibration script.
+  covariates: [age_10y, stage_group, residual_group]
+  stage_levels: [I-II, III, IV]
+  residual_levels: ['R0', '1-10 mm', '11-20 mm', '>20 mm']
+  adjustment_label: 'age+stage+residual'
+
+response_sensitivity:
+  # Exploratory partition scan, risk calibration and E-value reporting.
+  bootstrap_replicates: 1000
+  calibration_horizons_months: [36, 60]
+  calibration_deciles: 10
+  minimum_bootstrap_events: 10
+  maximum_abs_log_hazard: 10
+  minimum_valid_bootstrap: 950
+  common_outcome_minimum_fraction: 0.15
+  summary_prediction_quantiles: [0.025, 0.975]
+
+selection_tipping:
+  # Deliberately extreme hypothetical assignment time for excluded patients.
+  synthetic_landmark_time_months: 0.01
+
 cohort:
   hgsoc_grades: [G2, G3, G4]
   advanced_stages: [III, IV]

@@ -1,8 +1,8 @@
 {
-  "title": "Objective response obscures the prognostic difference between complete and partial response in ovarian cancer: a TCGA-OV landmark analysis (analysis code and result tables)",
+  "title": "Objective response obscures the prognostic difference between complete and partial response in ovarian cancer: a TCGA-OV landmark analysis (analysis code, result tables and manuscript sources)",
   "upload_type": "software",
-  "publication_date": "2026-11-08",
-  "version": "1.0.0",
+  "publication_date": "2026-12-18",
+  "version": "1.1.0",
   "license": "MIT",
   "access_right": "open",
   "creators": [
@@ -22,5 +22,12 @@
     "landmark analysis",
     "guarantee-time bias"
   ],
-  "description": "<p>Reproducible analysis code, versioned configuration and formal result tables for a landmark analysis of first-line response and subsequent survival in the TCGA ovarian cancer cohort. The manuscript is under review and is not included in this release.</p>"
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/tjogzt/CRNCR-ovarian-landmark/tree/v1.1.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p>Standardized reproducible release of the analysis code, versioned configuration, compact public-data derivatives, formal result tables and figures, and English manuscript sources and outputs for a landmark analysis of first-line response and subsequent survival in the TCGA ovarian cancer cohort. Version 1.1.0 includes a frozen-method registry, source-cohort setting documentation, and a deterministic release tree. Public, de-identified data only; raw third-party datasets and private peer-review attachments are not included.</p>"
 }

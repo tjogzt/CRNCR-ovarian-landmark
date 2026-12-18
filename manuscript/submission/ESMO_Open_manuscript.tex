@@ -1,0 +1,1498 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Arial}
+  \setsansfont[]{Arial}
+  \setmonofont[]{Courier New}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% ==============================================================================
+% File: latex_header.tex
+% Purpose: Define shared reviewer-friendly LaTeX formatting for the manuscript.
+% Author: Project authors
+% Created: 2026-10-15
+% Inputs: Included by scripts/23_build_submission_latex.py.
+% Outputs: Formatting definitions embedded in generated TeX and PDF files.
+% ==============================================================================
+% Shared reviewer-friendly formatting for the ESMO Open manuscript and SI.
+\usepackage{pdflscape}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{caption}
+\setstretch{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{3em}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.25em,topsep=0.35em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\footnotesize Response grouping and survival in ovarian cancer}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\@title\par}
+  \end{center}
+  \vspace{0.7em}
+}
+\makeatother
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Objective response obscures the prognostic difference between complete and partial response in ovarian cancer: a TCGA-OV landmark analysis},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Objective response obscures the prognostic difference between
+complete and partial response in ovarian cancer: a TCGA-OV landmark
+analysis}
+\author{}
+\date{}
+
+\brokenpenalty=10000
+\begin{document}
+\maketitle
+
+\textbf{Short title:} Response grouping and survival in ovarian cancer
+
+\textbf{Authors:} Qingqing Mo\textsuperscript{1,2}, Pingbo
+Chen\textsuperscript{1,2}, Cheng Xu\textsuperscript{1,2}, Ya
+Wang\textsuperscript{1,2}, Ting Hu\textsuperscript{1,2}, Qian
+Sun\textsuperscript{1,2}, Tao Zhu\textsuperscript{1,2}
+
+\textsuperscript{1} Department of Obstetrics and Gynecology, National
+Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital,
+Tongji Medical College, Huazhong University of Science and Technology,
+Wuhan, China
+
+\textsuperscript{2} Key Laboratory of Cancer Invasion and Metastasis
+(Ministry of Education), Hubei Key Laboratory of Tumor Invasion and
+Metastasis, Tongji Hospital, Tongji Medical College, Huazhong University
+of Science and Technology, Wuhan, China
+
+\textbf{Author e-mail addresses:} Qingqing Mo,
+qingqingmo520@tjh.tjmu.edu.cn; Pingbo Chen, supercpb520@163.com; Cheng
+Xu, watt15629030676@tjh.tjmu.edu.cn; Ya Wang, misswangya@hotmail.com;
+Ting Hu, huting\_tj@163.com; Qian Sun, sunqian@tjh.tjmu.edu.cn; Tao Zhu,
+zhutao@tjh.tjmu.edu.cn.
+
+\textbf{ORCID iDs:} Qingqing Mo, 0009-0000-2946-2362; Pingbo Chen,
+0009-0009-2520-1697; Cheng Xu, 0009-0009-8304-5290; Ya Wang,
+0000-0002-8295-0784; Ting Hu, 0000-0002-9693-4697; Qian Sun,
+0000-0002-9313-8986; Tao Zhu, 0009-0001-0779-2245.
+
+\textbf{Corresponding author:} Tao Zhu, Department of Obstetrics and
+Gynecology, National Clinical Research Center for Obstetrics and
+Gynecology, Tongji Hospital, Tongji Medical College, Huazhong University
+of Science and Technology, Wuhan, China; e-mail: zhutao@tjh.tjmu.edu.cn;
+ORCID: 0009-0001-0779-2245.
+
+\textbf{Article type:} Original Article
+
+\textbf{Word count:} main text (Introduction to Discussion) 3,994 words;
+figure and table legends 1,007 words; abstract 297 words; key message
+392 characters. \textbf{Tables/figures:} 2 tables and 3 figures.
+\textbf{References:} 47. \textbf{Supplementary material:} one appendix
+(Supplementary Methods, Supplementary Results, Tables S1--S7, Figures
+S1--S6) and five data files.
+
+\textbf{Abbreviations:} AIC, Akaike information criterion; AUC, area
+under the curve; BIC, Bayesian information criterion; CI, confidence
+interval; CR, complete response; FIGO, International Federation of
+Gynecology and Obstetrics; GCIG, Gynecologic Cancer InterGroup; GDC,
+Genomic Data Commons; GEO, Gene Expression Omnibus; HGSOC, high-grade
+serous ovarian cancer; HR, hazard ratio; HRD, homologous recombination
+deficiency; IPW, inverse probability of inclusion weighting; LGG,
+lower-grade glioma; NCR, non-complete response; ORR, objective response
+rate; OS, overall survival; PARP, poly(ADP-ribose) polymerase; PD,
+progressive disease; PFI, progression-free interval; PR, partial
+response; RECIST, Response Evaluation Criteria in Solid Tumours; REML,
+restricted maximum likelihood; RMST, restricted mean survival time; SD,
+stable disease; STROBE, Strengthening the Reporting of Observational
+Studies in Epidemiology; TCGA, The Cancer Genome Atlas; TCGA-CDR, TCGA
+Pan-Cancer Clinical Data Resource; TCGA-OV, TCGA ovarian cancer cohort;
+UCSC, University of California, Santa Cruz.
+
+\section{Highlights}\label{highlights}
+
+\begin{itemize}
+\tightlist
+\item
+  In TCGA-OV, partial response was associated with a hazard ratio for
+  death of 3.61 versus complete response.
+\item
+  The objective-response constraint was rejected (\emph{P}~=~8.5×10\textsuperscript{-10}),
+  driven by the PR--CR difference.
+\item
+  CR versus NCR was the best single-parameter coding, but the plateau
+  test was underpowered and did not replicate externally.
+\item
+  External cohorts were directionally consistent, but whether a separate
+  PD hazard exists remains uncertain.
+\item
+  Complete and partial responses should be reported separately in
+  prognostic analyses.
+\end{itemize}
+
+\section{Abstract}\label{abstract}
+
+\textbf{Background:} First-line response in ovarian cancer is usually
+summarised as objective response, comprising recorded complete response
+(CR) and partial response (PR). Whether this grouping or a CR threshold
+better reflects survival is uncertain.
+
+\textbf{Patients and methods:} In The Cancer Genome Atlas ovarian cancer
+cohort (TCGA-OV), survival was measured from the end of first-line
+therapy (the landmark, an assessment-time proxy) in 372 patients alive
+then. Response labels were chart-abstracted categories, not
+protocol-timed RECIST. Four codings, including a post hoc three-level
+model, were compared by likelihood-ratio tests, information criteria and
+cross-validation. Three external cohorts provided consistency checks.
+
+\textbf{Results:} Compared with CR, unadjusted hazard ratios (HRs) for
+death were 3.61 (95\% CI 2.54--5.13) for PR, 4.16 (2.16--8.00) for
+stable disease (SD) and 4.50 (2.90--6.98) for progressive disease (PD).
+The objective-response constraint was rejected (\emph{P}~=~8.5×10\textsuperscript{-10}),
+reflecting the PR--CR difference. A single hazard for PR, SD and PD
+(non-complete response, NCR) was not rejected (\emph{P}~=~0.67);
+equivalence was not established. The NCR HR was 3.91 (2.91--5.26), a
+summary contrast with CR. In 343 covariate-complete patients,
+discrimination was similar for clinical models with CR-threshold and
+four-category coding (median cross-validated Harrell's concordance index
+0.679 versus 0.677) and lower for objective response (0.641). The PD
+step was sensitive to cohort selection. At a 6-month landmark, NCR was
+associated with worse survival in each external cohort (HRs 2.18--20.2);
+the pooled HR was 4.25 (1.43--12.6; I\textsuperscript{2}=80\%), and
+Hartung--Knapp--Sidik--Jonkman and prediction intervals included 1.
+
+\textbf{Conclusions:} Among patients alive at the landmark,
+objective-response grouping obscured a large PR--CR difference.
+CR-versus-NCR was the best-supported single-parameter coding, but its
+plateau test was underpowered and rejected in the only external
+four-class cohort, and the contrast was not established in patients
+without macroscopic residual disease. CR and PR should be reported
+separately in prognostic analyses; any additional PD hazard remains
+unestablished.
+
+\filbreak
+\begin{samepage}
+\section{Key message}\label{key-message}
+
+Objective-response grouping concealed a hazard ratio of 3.61 for death,
+partial versus complete response, in TCGA-OV. Complete and partial
+responses should be reported separately in prognostic analyses. CR
+versus non-complete response was the best-supported single coding, but
+its plateau test was underpowered and did not replicate externally, and
+a separate PD hazard remains unestablished.
+\end{samepage}
+
+\textbf{Keywords:} ovarian cancer; complete response; partial response;
+objective response; landmark analysis; guarantee-time bias
+
+\section{Introduction}\label{introduction}
+
+Most patients with advanced high-grade serous ovarian cancer (HGSOC) are
+treated with cytoreductive surgery and platinum--taxane
+chemotherapy.\textsuperscript{1,2} At the end of first-line therapy,
+response is classified as complete response (CR), partial response (PR),
+stable disease (SD) or progressive disease (PD) using RECIST 1.1
+(Response Evaluation Criteria in Solid Tumours) and the GCIG
+(Gynecologic Cancer InterGroup) CA-125 criteria.\textsuperscript{3,4}
+These categories are usually collapsed into objective response (CR or
+PR) versus no objective response; the proportion with objective response
+is the objective response rate (ORR). First-line PARP-inhibitor
+maintenance trials required complete or partial response for eligibility
+and stratified randomisation by response or treatment
+outcome.\textsuperscript{5--7} ESMO guidance incorporates response and
+BRCA/HRD status into maintenance options.\textsuperscript{8} ORR
+summarises antitumour activity; whether this grouping is appropriate for
+prognosis is a separate question. Pooling PR with CR could obscure a
+survival distinction relevant to prognostic stratification.
+
+Several observations suggest the relevant boundary may lie at CR rather
+than between PR and SD. Response depth is prognostic. The pathological
+chemotherapy response score predicts outcome in first-line ovarian
+cancer,\textsuperscript{9,10} and modelled CA-125 elimination kinetics
+are likewise prognostic in first-line and recurrent
+disease.\textsuperscript{11,12} A re-annotation of The Cancer Genome
+Atlas (TCGA) ovarian clinical data found similar overall survival after
+SD and PR (34.4 versus 33.7 months).\textsuperscript{13}
+
+Two obstacles have kept the question open. Response is observed only
+after treatment, so measuring survival from diagnosis creates
+guarantee-time bias: responders must survive until
+assessment.\textsuperscript{14--16} Landmark methods align follow-up
+with response assessment,\textsuperscript{14,17} but the public datasets
+used here do not record assessment dates. Pairwise comparisons alone do
+not determine which response grouping best retains prognostic
+information. A non-significant pairwise difference cannot establish
+equivalence.
+
+We therefore compared the four-category, objective-response and
+CR-threshold (CR versus all other categories) models as competing
+descriptions of overall survival. The PR--CR contrast was the
+pre-specified driver, and the CR threshold was evaluated as a
+parsimonious summary rather than a uniquely correct model. First-line
+treatment dates from the Genomic Data Commons (GDC)\textsuperscript{18}
+defined a patient-specific landmark at therapy end in the TCGA ovarian
+cancer cohort (TCGA-OV). Treatment-subset analyses, a post hoc
+operationally defined HGSOC analysis and independent ovarian cohorts
+assessed the robustness of the binary CR contrast. Analyses of landmark
+selection, the post hoc PD step, other tumour types and pretreatment
+expression scores were sensitivity or exploratory. Reporting CR and PR
+separately does not depend on the three NCR states sharing a hazard.
+
+\section{Patients and methods}\label{patients-and-methods}
+
+\subsection{Study design}\label{study-design}
+
+This retrospective cohort study of publicly available data is reported
+according to the Strengthening the Reporting of Observational Studies in
+Epidemiology (STROBE) statement.\textsuperscript{19} The primary
+endpoint was overall survival from the landmark. The primary test was
+the objective-response constraint (M2 versus M1), which asks whether
+pooling PR with CR is tenable; the PR-versus-CR contrast within M1 was
+the pre-specified driver of any rejection. Four-category,
+objective-response and CR-threshold codings were compared as
+descriptions of survival in TCGA-OV.\textsuperscript{20} No a priori
+sample-size calculation was performed; the analysable cohort was
+determined by data availability, and post hoc detectable effects are
+reported. Analysis choices for each stage, including codings, gene-set
+scores and decision rules, were fixed before that stage and documented
+in code; the study was not publicly registered. Post hoc analyses are
+labelled.
+
+\subsection{TCGA-OV cohort and treatment
+dates}\label{tcga-ov-cohort-and-treatment-dates}
+
+Clinical data came from the TCGA Pan-Cancer Clinical Data Resource
+(TCGA-CDR)\textsuperscript{21} and the TCGA-OV clinical matrix
+distributed through the University of California, Santa Cruz (UCSC) Xena
+browser.\textsuperscript{22} First-line response was taken from the
+TCGA-CDR first-course treatment-outcome field, with the corresponding
+clinical-matrix field used to audit concordance (field names in the
+Supplementary Methods). The source categories (complete
+remission/response, partial remission/response, stable disease,
+progressive disease) are chart-abstracted outcomes, not protocol-timed
+RECIST 1.1 assessments; ``CR'' here denotes the recorded
+complete-remission category. Labels were not centrally adjudicated; 65
+landmark patients had only the TCGA-CDR label, and one discordant label
+(CR by TCGA-CDR, PD by the clinical matrix) was retained as CR. The 307
+patients with a clinical-matrix label were analysed separately as a
+label-source sensitivity analysis (Supplementary Methods). Overall
+survival (OS) was the endpoint and the progression-free interval (PFI)
+secondary. Covariates were age, International Federation of Gynecology
+and Obstetrics (FIGO) stage and residual disease after primary surgery;
+grade defined analysis populations only. Sex was uniformly female by
+cohort definition and was not analysed; gender was unavailable. Of 595
+primary tumours, 567 were linked to array expression data, required for
+molecular analyses, and 454 had a canonical (CR, PR, SD or PD) response
+label (CR 319, PR 64, SD 30, PD 41; Supplementary Methods). An
+expression-unrestricted analysis appears in the Results.
+
+Treatment records were retrieved from the GDC API\textsuperscript{18}
+and used to derive the end of first-line systemic treatment, or the
+later end of systemic treatment and radiotherapy when both were
+recorded. Radiotherapy intent was not adjudicated.
+
+\subsection{Landmark definition}\label{landmark-definition}
+
+To limit time-origin misalignment, the primary analysis used a
+patient-specific landmark at the recorded end of first-line
+therapy.\textsuperscript{14,17} A patient entered the OS risk set only
+if the landmark lay 60--365 days after diagnosis, within a prespecified
+plausibility window chosen to exclude implausibly short or prolonged
+records (others treated as missing), the OS indicator was known, and
+death or last follow-up occurred after it. Analysis time was
+(\emph{T}\textsubscript{\emph{i}} −
+\emph{L}\textsubscript{\emph{i}})/30.4375 months, where
+\emph{T}\textsubscript{\emph{i}} was the time of death or last follow-up
+from diagnosis and \emph{L}\textsubscript{\emph{i}} was the recorded
+treatment end; the death indicator was retained. Landmark comparisons
+estimate subsequent mortality conditional on survival to recorded
+therapy end, which may reflect early progression, toxicity or treatment
+discontinuation. Response dates were unavailable. Patients who died
+before recorded treatment end could not enter this cohort.
+
+Sensitivity analyses varied the time origin and treatment-end-date rules
+(Supplementary Methods).
+
+\subsection{Response codings and model
+comparison}\label{response-codings-and-model-comparison}
+
+Four Cox models were compared: M1, four-category (CR, PR, SD, PD); M2,
+objective-response coding (CR+PR versus SD+PD); M3, CR threshold (CR
+versus PR+SD+PD, termed non-complete response {[}NCR{]}); and M\textsubscript{PD} (CR
+versus PR+SD versus PD), added post hoc after the external analysis
+suggested a separate PD step. M2 and M3 are linear constraints on M1 and
+were tested by likelihood-ratio tests (2 df): the plateau test (M3
+versus M1; PR=SD=PD) and the objective-response constraint test (M2
+versus M1; PR=CR and SD=PD). The PD-step test compared M\textsubscript{PD} with M3 (1
+df).
+
+Models were ranked by the Akaike information criterion (AIC), with
+Akaike weights,\textsuperscript{23} and by the Bayesian information
+criterion (BIC). These comparisons were descriptive: Akaike weights were
+calculated post hoc, a ΔAIC below 2 did not distinguish models, and BIC
+penalised each parameter by ln(events). Selection stability was assessed
+in 1000 case-resampling bootstrap samples. \emph{P} values were not
+adjusted for multiple comparisons, except in the exploratory
+response-partition scan, which used Benjamini--Hochberg correction;
+secondary and exploratory analyses were interpreted descriptively.
+Non-significance did not establish equivalence. Pairwise equivalence
+among PR, SD and PD required the 90\% CI of the hazard ratio (HR) to lie
+within a prespecified 0.67--1.50 margin, a pragmatic rather than
+validated threshold chosen before analysis, with 0.50--2.00 as a relaxed
+sensitivity margin.\textsuperscript{24} Adjusted models included age
+(per 10 years), stage and residual disease and were fitted in the 343
+patients with complete covariates (29 excluded); multiple imputation was
+a sensitivity analysis.\textsuperscript{25,26} Proportional hazards were
+tested with scaled Schoenfeld residuals,\textsuperscript{27} and
+restricted mean survival time (RMST) differences were estimated at 36
+months\textsuperscript{28,29}; the 60-month estimate is reported in the
+Results with its sparse risk set.
+
+In 343 covariate-complete landmark patients, response-only,
+clinical-only and combined models used identical folds in each of 20
+repeats of five-fold cross-validation stratified by four-category
+response. Harrell's C-index\textsuperscript{30} was computed within
+validation folds and weighted by comparable-pair counts within each
+repeat; gains over the clinical-only model were paired by repeat.
+Empirical percentiles describe split variability, not confidence
+intervals.
+
+\subsection{Selection and population sensitivity
+analyses}\label{selection-and-population-sensitivity-analyses}
+
+Patients without usable end dates cannot enter the landmark cohort;
+missingness may depend on response. We examined selection sensitivity
+using inverse probability of inclusion weighting
+(IPW),\textsuperscript{31} descriptive treatment-end-date scenarios and
+hypothetical extreme-allocation scenarios (Supplementary Methods).
+Treatment and disease restrictions included a platinum--taxane subset
+and an operationally defined HGSOC population; TCGA-OV was designed as a
+serous cohort (Table 1). The HGSOC definition additionally required
+grade G2--G4 and FIGO stage III--IV; a grade G3--G4 subset gave a
+similar NCR HR (Supplementary Results). Post hoc delayed-entry models
+used both time scales, the landmark scale with landmark time as a
+covariate.
+
+\subsection{External cohorts}\label{external-cohorts}
+
+Ovarian cancer datasets in curatedOvarianData\textsuperscript{32} and
+the Gene Expression Omnibus were screened for first-line response labels
+with OS; duplicate samples were identified by expression
+correlation,\textsuperscript{33} and PMID19318476\,\textsuperscript{34}
+was excluded because it re-used PMID17290060 tumours and labels
+(Supplementary Methods). Three cohorts were analysed (Supplementary
+Table S1): GSE63885, with four-class labels\textsuperscript{35,36};
+GSE23554, CR versus incomplete response\textsuperscript{37}; and
+GSE30161, CR versus non-CR from the authors' chemoresponse field (CR or
+PR in all but one patient).\textsuperscript{38} In these cohorts NCR
+denotes PR+SD+PD (GSE63885), incomplete response (GSE23554), or non-CR
+(18 PR, 1 PD; GSE30161); the pooled HR combines these cohort-specific
+contrasts. PMID17290060\,\textsuperscript{39} was excluded because the
+article was retracted for genomic--clinical outcome
+misalignment,\textsuperscript{40} without verified correction of the
+analysed data. Analyses were restricted to serous histology.
+Response-assessment and treatment-end dates were unavailable, so a fixed
+6-month landmark, longer than the median first-line duration in TCGA-OV
+(4 months), was applied. Unadjusted cohort-specific estimates were the
+primary external evidence; they were pooled secondarily by restricted
+maximum likelihood (REML) random-effects
+meta-analysis,\textsuperscript{41} with small-sample sensitivity
+analyses.
+
+\subsection{Exploratory cross-cancer and molecular
+analyses}\label{exploratory-cross-cancer-and-molecular-analyses}
+
+First-course response labels were audited in 23 TCGA tumour
+types,\textsuperscript{21} with separate eligibility rules for
+four-state and CR-versus-NCR analyses. Pretreatment replication and
+proliferation scores were pre-specified (locked before external data
+were examined) and assessed against internal qualitative criteria
+(Supplementary Methods).
+
+\subsection{Software and data}\label{software-and-data}
+
+Analyses used R 4.5.0 (survival, survRM2, mice, timeROC, riskRegression,
+metafor, coxphf, limma, fgsea, GSVA, WGCNA). Case- and sample-level
+data, audit flags and a results-and-dictionary bundle are provided as
+Supplementary Data 1--5.
+
+\section{Results}\label{results}
+
+\subsection{Cohort}\label{cohort}
+
+One of the 454 labelled patients, a patient with PR and a recorded
+death, had no usable OS time. Of the remaining 453, 372 met the landmark
+criteria and formed the landmark cohort (CR 273, PR 51, SD 18, PD 30;
+220 deaths; Figure 1, Table 1). Excluded patients were more often SD or
+PD (\emph{P}~=~0.002) but had similar age, stage and recorded residual
+disease; 35 of the 82 excluded patients (43\%) had no first-line regimen
+record, versus none of the included patients. Median landmark timing was
+5.0--5.3 months across categories (\emph{P}~=~0.61); reverse
+Kaplan--Meier median follow-up was 73 months (Supplementary Results).
+
+\subsection{Selection into the landmark
+cohort}\label{selection-into-the-landmark-cohort}
+
+The 82 excluded labelled patients comprised 46 CR and 36 NCR patients;
+23 CR (50\%) and 29 NCR (81\%) died, and the 11 excluded PD patients had
+a median OS of 6.2 months. Kaplan--Meier median OS was 760 days (95\% CI
+506--1004) in excluded versus 1032 days (914--1199) in included NCR
+patients. In hypothetical extreme-allocation scenarios (Supplementary
+Methods), assigning all 46 excluded CR patients immediate death and all
+36 excluded NCR patients immediate censoring gave an NCR HR of 2.23
+(95\% CI 1.69--2.95); reverse allocation gave 5.17 (3.95--6.77).
+
+\subsection{Objective response obscured the PR--CR
+difference}\label{objective-response-obscured-the-prcr-difference}
+
+From the end of first-line therapy, each NCR category had markedly worse
+OS than CR, with wide intervals for SD and PD (Figure 2A--C, Table 2).
+Unadjusted HRs versus CR were 3.61 (95\% CI 2.54--5.13) for PR, 4.16
+(2.16--8.00) for SD and 4.50 (2.90--6.98) for PD. The NCR HR was 3.91
+(2.91--5.26) unadjusted and 3.59 (2.61--4.94) adjusted (n=343), and
+3.7--4.3 unadjusted and 3.55--4.18 adjusted across eight time origins
+(Supplementary Table S5). Restricting to 307 patients with a
+clinical-matrix label gave an NCR HR of 3.25 (2.38--4.43; adjusted 3.45,
+2.46--4.83), and the 306 with concordant labels gave 3.21 (2.35--4.39).
+The 36-month RMST difference (NCR minus CR) was −7.9 months (95\% CI
+−10.4 to −5.3); the 60-month estimate (−18.0, −22.1 to −13.9) rested on
+one NCR patient at risk. Proportional hazards were not violated (global
+\emph{P}~=~0.78, M1).
+
+The objective-response constraint was rejected unadjusted
+(\emph{P}~=~8.5×10\textsuperscript{-10}) and adjusted (\emph{P}~=~3.6×10\textsuperscript{-7}; ΔAIC 37.8/25.7
+versus M1), and in every bootstrap sample. The rejection arose from the
+PR--CR difference (\emph{P}~=~1.1×10\textsuperscript{-10}; 1 df); no SD--PD difference was
+detected (\emph{P}~=~0.83). The plateau constraint was not rejected
+(\emph{P}~=~0.67 unadjusted; 0.37 adjusted; Wald \emph{P}~=~0.26 after
+multiple imputation in all 372), and M3 had the lowest AIC and BIC,
+although the ΔAIC versus M\textsubscript{PD} was only 1.4. Akaike weights were 0.59
+for M3, 0.30 for M\textsubscript{PD} and 0.12 for M1 (0.44, 0.40 and 0.16 adjusted),
+and M3 had the lowest AIC in 62\% of bootstrap samples, M\textsubscript{PD} in 27\%
+and M1 in 11\%.
+
+Under Schoenfeld's formula, pairwise contrasts within NCR were powered
+(80\%) only to detect HRs of about 2.0--2.7. Equivalence could not be
+shown: SD versus PR HR 1.18 (90\% CI 0.66--2.10) and PD versus PR 1.23
+(90\% CI 0.81--1.87). Only the unadjusted PD comparisons met the relaxed
+margin. The plateau was also not rejected in the 307 label-source subset
+(\emph{P}~=~0.93; 0.82 adjusted). PFI showed a smaller, time-averaged
+NCR HR (2.41, 1.86--3.11; proportional-hazards \emph{P}~=~0.069); full
+PFI results are in the Supplementary Results.
+
+\subsection{Prognostic discrimination, calibration and confounding
+sensitivity}\label{prognostic-discrimination-calibration-and-confounding-sensitivity}
+
+With clinical covariates, median cross-validated C-indices were similar
+for CR-threshold and four-category coding (0.679/0.677), versus 0.641
+with objective response and 0.615 for covariates alone. Median paired
+gains over covariates were 0.067 (CR threshold), 0.065 (four-category)
+and 0.028 (objective response) (Figure 2E). Median paired ΔC
+(CR-threshold minus four-category) was 0.001 (empirical 5th--95th
+percentiles −0.0023 to 0.0059; 13 of 20 repeats positive), reflecting
+split variability, not patient-sampling confidence intervals.
+
+In an exploratory scan of all 14 proper response subsets, which form
+seven complementary bipartitions, CR versus NCR had the smallest
+\emph{P} value before and after Benjamini--Hochberg correction (adjusted
+HR 3.59, 95\% CI 2.61--4.94; q=2.4×10\textsuperscript{-14}), although every bipartition
+separated survival (all q≤0.007; Supplementary Table S7). Apparent
+overall calibration (post hoc; Supplementary Methods) was close to ideal
+at 36 and 60 months (observed-to-expected ratios 1.00 and 1.04); only
+slopes were optimism-corrected (0.89 and 0.88). At 36 months, predicted
+versus observed risks in PR (74.2\% vs 62.1\%) and PD (71.9\% vs 83.8\%)
+showed imprecise subgroup deviations, with overprediction in PR and
+underprediction in PD; both predictions lay within observed-risk
+intervals (Supplementary Figure S6). After approximate conversion to the
+risk-ratio scale, the E-value for the adjusted NCR hazard ratio was 4.21
+(3.27 for the 95\% CI bound nearer the null; Supplementary Table S7).
+
+\subsection{Robustness across treatment and disease
+subsets}\label{robustness-across-treatment-and-disease-subsets}
+
+An expression-unrestricted TCGA-OV analysis from the cross-cancer
+analysis (no plausibility window; all labelled patients at therapy end)
+included 396 patients (233 deaths). The unadjusted NCR HR was 3.97
+(2.98--5.27), the plateau was not rejected (\emph{P}~=~0.49), the
+objective-response constraint was rejected (\emph{P}~=~1.2×10\textsuperscript{-10}), and
+M3 had the lowest AIC and BIC. Across the six individual restriction
+subsets, the NCR HR was 3.5--3.9 unadjusted and 3.2--3.7 adjusted, with
+plateau \emph{P} 0.33--0.92 unadjusted and 0.27--0.73 adjusted. The
+objective-response constraint was rejected in each subset and in the
+combined-restriction analysis (\emph{P}~≤~8×10\textsuperscript{-4}; Supplementary Results,
+Treatment subsets). A post hoc delayed-entry analysis at the landmark
+gave the same result (plateau \emph{P}~=~0.74; M3 lowest AIC;
+Supplementary Table S3). In the post hoc operationally defined HGSOC
+population (n=334; 206 deaths), the NCR HR was 3.94 (2.90--5.35)
+unadjusted and 3.67 (2.64--5.09) adjusted. The objective-response
+constraint was rejected (\emph{P}~=~4.1×10\textsuperscript{-9}) and the plateau was not
+(\emph{P}~=~0.35). M3 and M\textsubscript{PD} were indistinguishable by AIC (ΔAIC
+0.03); M\textsubscript{PD} had the lowest AIC in 44\% of bootstrap samples and M3 in
+43\%, and the PD-step test was not significant (\emph{P}~=~0.16).
+Unadjusted estimates are in Table 2, adjusted in Supplementary Table S2
+(Supplementary Figure S2).
+
+The contrast was imprecise in 77 patients without macroscopic residual
+disease (R0; 28 deaths; 8 NCR; HR 1.54, 0.46--5.15; adjusted for
+age/stage 1.82, 0.53--6.23). With 69 CR patients but only one PR
+patient, the CR--PR contrast could not be estimated reliably. In a post
+hoc comparison among 246 patients with residual disease of 10 mm or less
+(including R0; 24 PR), PR remained associated with a higher hazard than
+CR (HR 4.04, 2.53--6.44; adjusted for age and stage 4.38, 2.69--7.14;
+Supplementary Table S3). The NCR contrast did not differ detectably
+between residual-disease strata ≤10 mm and \textgreater10 mm
+(interaction \emph{P}~=~0.81); this was not an R0-versus-any-residual
+interaction. In exploratory analyses with residual disease
+\textgreater10 mm (n=98), the plateau constraint was rejected
+(\emph{P}~=~0.028; adjusted 0.046), HRs versus CR were 2.56 (1.39--4.72)
+for PR, 4.64 (1.52--14.1) for SD and 7.78 (3.51--17.2) for PD, and M\textsubscript{PD}
+had the lowest AIC (Supplementary Table S3).
+
+\subsection{External consistency and its
+limits}\label{external-consistency-and-its-limits}
+
+At a 6-month landmark, NCR was associated with worse OS in each external
+cohort (Figure 3A): GSE63885, HR 3.24 (1.84--5.72; n=69); GSE23554, 20.2
+(4.12--99.1; n=25); and GSE30161, 2.18 (1.06--4.48; n=44). These
+cohort-specific estimates are the primary external evidence. The
+secondary pooled HR was 4.25 (1.43--12.6; I\textsuperscript{2}=80\%), sensitive to the
+small GSE23554 cohort; omitting it gave 2.78 (1.78--4.35; I\textsuperscript{2}=0\%). With
+only three heterogeneous cohorts, the post hoc
+Hartung--Knapp--Sidik--Jonkman interval (0.30--59.3) and the prediction
+interval (0.60--30.2) both included 1 (Supplementary Table S3).
+
+In GSE63885, the only external four-class cohort, PR was worse than CR
+(HR 3.04, 1.53--6.05) and the objective-response constraint was rejected
+(\emph{P}~=~2.8×10\textsuperscript{-4}). Unlike TCGA, the plateau was rejected
+(\emph{P}~=~0.010) and there was a large PD step (PD versus PR+SD HR
+5.28, 1.92--14.5; Figure 3B--C), resting on six patients with PD.
+External direction was consistent; NCR topology was not replicated.
+
+\subsection{PD-step estimates were sensitive to cohort
+selection}\label{pd-step-estimates-were-sensitive-to-cohort-selection}
+
+From diagnosis in the 372 landmark-cohort patients, the plateau was not
+rejected (\emph{P}~=~0.72), M3 had the lowest AIC and was best in 68\%
+of bootstrap samples (Figure 2D, Table 2). In the larger unadjusted
+diagnosis-origin analysis of all 453 labelled patients with OS time, PD
+appeared worse than CR (HR 5.89, 95\% CI 4.02--8.62; 3.86 for PR and
+3.58 for SD). The PD step beyond PR and SD showed a nominal association
+in this post hoc diagnosis-origin analysis (HR 1.55, 95\% CI 1.04--2.33;
+\emph{P}~=~0.038), with M\textsubscript{PD} lowest by AIC but the plateau not rejected
+(\emph{P}~=~0.11). The PD step was not detected in the 372 landmark
+patients analysed from the same origin (HR 1.20, 95\% CI 0.74--1.92;
+\emph{P}~=~0.46).
+
+Exploratory IPW gave an NCR HR of 4.01 (3.07--5.25), plateau
+\emph{P}~=~0.74 and PD versus PR+SD HR of 1.14 (0.71--1.82), without
+clinical-covariate adjustment (Table 2; Supplementary Figure S1). Of 435
+proxy-eligible patients, two had missing stage and one of these was
+included. Sparse stage--site patterns and extreme coefficients with
+large standard errors indicated inclusion-model instability. Stochastic
+treatment-end-date scenarios were descriptive, not calibrated inference
+(Supplementary Results). With only 30 patients with PD, a moderate
+increment could not be excluded.
+
+\subsection{Exploratory cross-cancer and molecular
+findings}\label{exploratory-cross-cancer-and-molecular-findings}
+
+Six tumour types met the less restrictive criteria for CR-versus-NCR
+analysis (pooled NCR HR at therapy end 4.02, 95\% CI 3.29--4.92;
+Supplementary Data 5). Supplementary Figure S3 shows diagnosis-origin
+cancer-specific estimates. Only ovarian cancer and lower-grade glioma
+met the four-state criteria without restriction, and the ovarian
+four-category topology was not universal (Supplementary Results, Table
+S4, Figure S4). No robust pretreatment molecular correlate of the CR
+threshold was identified; external testing was limited to pre-specified
+scores (pooled standardised general-proliferation difference +0.03, 95\%
+CI −0.32 to 0.37; Supplementary Table S6 and Figure S5).
+
+\section{Discussion}\label{discussion}
+
+Among patients alive at the end of first-line therapy in TCGA-OV,
+objective-response grouping obscured a large survival difference between
+CR and PR. Each NCR category had an unadjusted hazard ratio for death of
+3.6 to 4.5 versus CR, and the objective-response constraint was rejected
+in the primary and sensitivity analyses because PR carried a much higher
+risk. CR-versus-NCR was the best-supported single-parameter coding, with
+the lowest AIC/BIC and near-identical cross-validated discrimination.
+Support relative to a separate PD step was moderate, and the plateau
+test was underpowered and rejected in the only external four-class
+cohort. Equivalence among PR, SD and PD was not established, so the NCR
+hazard summarises the contrast with CR. We therefore prefer the CR
+threshold for parsimony and interpretability, not predictive
+superiority.
+
+CR and PR are already recorded separately, and first-line maintenance
+trials stratified randomisation by response or treatment
+outcome.\textsuperscript{5--7} The unadjusted estimate was lower with a
+clinical-matrix label (3.25, 2.38--4.43; 3.21 in 306 concordant labels)
+but changed little after adjustment (3.45 vs 3.59), compatible with
+misclassification of 65 TCGA-CDR-only labels. External CR-versus-NCR
+estimates were directionally consistent, but the pooled
+Hartung--Knapp--Sidik--Jonkman interval included 1. The only four-class
+cohort rejected the plateau (\emph{P}~=~0.010) and had slightly higher
+four-category discrimination (0.654 vs 0.639), so the internal NCR
+topology was not replicated. TCGA labels were chart-abstracted rather
+than centrally verified RECIST or GCIG assessments,\textsuperscript{13}
+so the result concerns recorded states.
+
+The recorded end of first-line therapy was used as an assessment-time
+proxy, so CR may reflect cytoreduction as well as chemosensitivity.
+Among 77 patients without macroscopic residual disease, 69 were CR, one
+was PR, and the NCR estimate was imprecise (1.54, 0.46--5.15; adjusted
+for age/stage 1.82, 0.53--6.23). Evidence was more precise with residual
+disease; this does not establish effect modification. Adjustment did not
+eliminate the NCR association, but similar estimates across strata do
+not exclude residual confounding by surgery. Within the E-value
+sensitivity framework and approximate hazard-to-risk-ratio conversion,
+the thresholds for confounder associations with both NCR and death were
+4.21 for the adjusted estimate and 3.27 for its interval to reach the
+null. These thresholds do not exclude confounding by BRCA/HRD,
+performance status or other factors. Therapy after the landmark may
+mediate rather than confound. The estimate is prognostic, not causal.
+
+Combining CR and PR omits prognostic information, whereas collapsing NCR
+states entailed little loss of cross-validated discrimination. Trial
+reports and prognostic analyses should present OS or PFI by CR, PR, SD
+and PD, or at least by CR versus NCR with the CR/PR split shown, using
+landmark or time-dependent methods. This recommendation concerns
+prognostic grouping, not NCR equivalence. It does not invalidate ORR as
+a measure of antitumour activity,\textsuperscript{3} imply that raising
+CR rates lengthens survival, set maintenance eligibility, or test ORR or
+CR as trial-level surrogates; CTNeoBC tested pathological complete
+response in breast cancer.\textsuperscript{42} The maintenance
+trials\textsuperscript{5--7} should not be read as treatment-effect
+comparisons between response strata.
+
+It remains unresolved whether PD carries additional risk beyond PR and
+SD. The post hoc diagnosis-origin analysis of all 453 labelled patients
+showed a nominal PD-step association (HR 1.55, 95\% CI 1.04--2.33;
+\emph{P}~=~0.038). In the separate operational HGSOC analyses, the
+PD-step HR was 1.90 in 401 diagnosis-origin patients and 1.44 in 334
+therapy-end landmark patients; both eligibility and time origin
+differed. The flat plateau may partly reflect survivor selection, not
+homogeneous NCR prognosis. The PD step remains sensitive to selection
+and underpowered, not disproven: only 30 landmark patients had PD, and
+the external estimate rested on six.
+
+Strengths include a patient-specific landmark, pre-specified coding
+comparisons, multiple selection analyses and independent external
+cohorts. Response dates and serial CA-125 measurements were unavailable,
+treatment end was derived from GDC records, and response status at the
+landmark was not verified, so residual guarantee-time bias cannot be
+excluded. IPW used a proxy-eligible target, an unstable inclusion model
+and fixed weights without correcting secondary complete-case selection;
+it does not establish elimination of selection bias. Residual disease
+appeared inconsistently recorded, limiting adjustment. The cohort
+required expression data and a recorded response; the
+expression-unrestricted analysis also removed the date-plausibility
+window, so it cannot isolate expression-related selection.
+Generalisability remains limited and post-landmark therapies were not
+modelled.
+
+The TCGA cohort predates routine neoadjuvant
+chemotherapy,\textsuperscript{43,44} first-line
+bevacizumab\textsuperscript{45,46} and PARP-inhibitor
+maintenance.\textsuperscript{5--7} The 2026 ESMO update includes
+rucaparib among first-line maintenance options, with recommendations
+incorporating molecular status and no evidence of disease, CR or PR
+after chemotherapy.\textsuperscript{47} These categories do not
+establish prognostic equivalence; response grouping under contemporary
+pathways requires validation. The external cohorts were small and
+heterogeneous, response definitions differed, and six GSE23554 tumours
+shared identifiers with an excluded series. Their fixed 6-month landmark
+could not verify response timing. The PD-step, delayed-entry,
+operational HGSOC and residual-disease analyses were post hoc.
+Contemporary trial data or an independent cohort with dated four-class
+response would provide the most direct validation.
+
+In conclusion, among patients alive at the end of first-line therapy,
+objective response obscured a large PR--CR difference. CR-versus-NCR was
+the best-supported single-parameter coding, but no clear discrimination
+advantage over four categories was demonstrated, and the plateau test
+was underpowered and rejected externally. CR and PR should be reported
+separately in prognostic analyses. NCR equivalence, additional PD risk
+and trial-level surrogacy of CR remain unestablished; these findings
+should not guide maintenance selection.
+
+\section{Ethical approval}\label{ethical-approval}
+
+This study is a secondary analysis of de-identified, publicly available
+data: open-access TCGA clinical and molecular data, GDC treatment
+records, and GEO/curatedOvarianData datasets. The source studies were
+conducted under their original ethical approvals and informed-consent
+procedures. No separate ethics approval or informed consent was required
+for this secondary analysis.
+
+\section{Acknowledgements}\label{acknowledgements}
+
+The results shown here are in whole or part based upon data generated by
+the TCGA Research Network (https://www.cancer.gov/tcga). We thank the
+patients who contributed samples to TCGA and the external cohorts, and
+the investigators who made these data publicly available.
+
+\section{Funding}\label{funding}
+
+This work was supported by the National Natural Science Foundation of
+China (grant nos. 82403759 to Cheng Xu and 82403616 to Ya Wang). The
+funders had no role in study design, data collection and analysis,
+decision to publish, or preparation of the manuscript.
+
+\section{Disclosure}\label{disclosure}
+
+The authors have declared no conflicts of interest.
+
+\section{Data availability}\label{data-availability}
+
+All data used in this study are publicly available through the sources
+listed below:
+
+\begin{itemize}
+\tightlist
+\item
+  TCGA-CDR and TCGA-OV clinical data, and TCGA-OV expression,
+  copy-number, methylation, protein and homologous recombination
+  deficiency score data, via UCSC Xena;
+\item
+  first-line treatment records, via the Genomic Data Commons API
+  (\texttt{/cases} endpoint, accessed October 2026);
+\item
+  somatic mutations, via cBioPortal
+  (\texttt{ov\_tcga\_pan\_can\_atlas\_2018});
+\item
+  external cohorts, via GEO (GSE63885, GSE23554) and the
+  curatedOvarianData Bioconductor package version 1.46.2 (GSE30161);
+\item
+  MSigDB gene sets, via the msigdbr R package (version 25.1.1).
+\end{itemize}
+
+\enlargethispage{\baselineskip}
+De-identified case-level identifiers, response labels, treatment day
+offsets, inclusion flags and exclusion reasons for the TCGA-OV cohort
+are provided as Supplementary Data 1; the external-cohort sample
+inventory, with response labels and covariates, as Supplementary Data 2;
+treatment-date audit flags as Supplementary Data 3; and the risk-set
+audit as Supplementary Data 4. Analysis output tables, the pre-specified
+gene-set audit and the data dictionary are provided in Supplementary
+Data 5. A frozen private code snapshot,
+\texttt{CRNCR\_reviewer\_code\_20261217.zip}, accompanies the submission
+for peer review, including scripts, configuration, software-version
+records, public-input retrieval instructions and the claim-to-source
+index. This reviewer attachment is distinct from Supplementary Data 5
+and is not a public release. All analysis and build scripts, analysis
+configuration and software-version records are available under the MIT
+licence at https://github.com/tjogzt/CRNCR-ovarian-landmark (release
+v1.1.0) and archived in Zenodo (DOI 10.5281/zenodo.25366608; concept DOI
+10.5281/zenodo.24055537). The AI coding assistant Qoder was used to
+support code development and refactoring; all analysis code was reviewed
+and verified by the authors.
+
+\filbreak
+\section{Author contributions}\label{author-contributions}
+
+Qingqing Mo: Methodology, Formal analysis, Data curation, Visualization,
+Writing -- original draft. Pingbo Chen: Investigation, Data curation,
+Validation, Writing -- review and editing. Cheng Xu: Methodology,
+Validation, Funding acquisition, Writing -- review and editing. Ya Wang:
+Methodology, Validation, Funding acquisition, Writing -- review and
+editing. Ting Hu: Investigation, Validation, Writing -- review and
+editing. Qian Sun: Investigation, Validation, Writing -- review and
+editing. Tao Zhu: Conceptualization, Methodology, Software, Supervision,
+Project administration, Writing -- review and editing. All authors read
+and approved the final manuscript.
+
+\section{Declaration of Generative AI and AI-assisted technologies in
+the \mbox{writing}
+process}\label{declaration-of-generative-ai-and-ai-assisted-technologies-in-the-writing-process}
+
+During the preparation of this work, the authors used Qoder, an
+AI-assisted writing tool, for language editing, consistency checking,
+and document formatting of the manuscript. All data processing,
+statistical analyses, results, interpretations, citations, and final
+text were reviewed and verified by the authors. The authors take full
+responsibility for the content of the publication.
+
+\clearpage\section{References}\label{references}\small\emergencystretch=3em\setstretch{1.02}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  {\interlinepenalty=10000
+Ozols RF, Bundy BN, Greer BE, et al.~Phase III trial of carboplatin
+  and paclitaxel compared with cisplatin and paclitaxel in patients with
+  optimally resected stage III ovarian cancer: a Gynecologic Oncology
+  Group study. \emph{\mbox{J}~\mbox{Clin}~\mbox{Oncol}}. 2003;21(17):3194-3200.
+  doi:\allowbreak 10.1200/JCO.2003.02.153\par}
+\item
+  {\interlinepenalty=10000
+Lheureux S, Gourley C, Vergote I, Oza AM. Epithelial ovarian cancer.
+  \emph{\mbox{Lancet}}. 2019;393(10177):1240-1253.
+  doi:\allowbreak 10.1016/S0140-6736(18)32552-2\par}
+\item
+  {\interlinepenalty=10000
+Eisenhauer EA, Therasse P, Bogaerts J, et al.~New response evaluation
+  criteria in solid tumours: revised RECIST guideline (version 1.1).
+  \emph{\mbox{Eur}~\mbox{J}~\mbox{Cancer}}. 2009;45(2):228-247.
+  doi:\allowbreak 10.1016/j.ejca.2008.10.026\par}
+\item
+  {\interlinepenalty=10000
+Rustin GJ, Vergote I, Eisenhauer E, et al.~Definitions for response
+  and progression in ovarian cancer clinical trials incorporating RECIST
+  1.1 and CA 125 agreed by the Gynecological Cancer Intergroup (GCIG).
+  \emph{\mbox{Int}~\mbox{J}~\mbox{Gynecol}~\mbox{Cancer}}. 2011;21(2):419-423.
+  doi:\allowbreak 10.1097/IGC.0b013e3182070f17\par}
+\item
+  {\interlinepenalty=10000
+Moore K, Colombo N, Scambia G, et al.~Maintenance olaparib in patients
+  with newly diagnosed advanced ovarian cancer. \emph{\mbox{N}~\mbox{Engl}~\mbox{J}~\mbox{Med}}.
+  2018;379(26):2495-2505. doi:\allowbreak 10.1056/NEJMoa1810858\par}
+\item
+  {\interlinepenalty=10000
+González-Martín A, Pothuri B, Vergote I, et al.~Niraparib in patients
+  with newly diagnosed advanced ovarian cancer. \emph{\mbox{N}~\mbox{Engl}~\mbox{J}~\mbox{Med}}.
+  2019;381(25):2391-2402. doi:\allowbreak 10.1056/NEJMoa1910962\par}
+\item
+  {\interlinepenalty=10000
+Ray-Coquard I, Pautier P, Pignata S, et al.~Olaparib plus bevacizumab
+  as first-line maintenance in ovarian cancer. \emph{\mbox{N}~\mbox{Engl}~\mbox{J}~\mbox{Med}}.
+  2019;381(25):2416-2428. doi:\allowbreak 10.1056/NEJMoa1911361\par}
+\item
+  {\interlinepenalty=10000
+González-Martín A, Harter P, Leary A, et al.~Newly diagnosed and
+  relapsed epithelial ovarian cancer: ESMO Clinical Practice Guideline
+  for diagnosis, treatment and follow-up. \emph{\mbox{Ann}~\mbox{Oncol}}.
+  2023;34(10):833-848. doi:\allowbreak 10.1016/j.annonc.2023.07.011\par}
+\item
+  {\interlinepenalty=10000
+Böhm S, Faruqi A, Said I, et al.~Chemotherapy response score:
+  development and validation of a system to quantify histopathologic
+  response to neoadjuvant chemotherapy in tubo-ovarian high-grade serous
+  carcinoma. \emph{\mbox{J}~\mbox{Clin}~\mbox{Oncol}}. 2015;33(22):2457-2463.
+  doi:\allowbreak 10.1200/JCO.2014.60.5212\par}
+\item
+  {\interlinepenalty=10000
+Cohen PA, Powell A, Böhm S, et al.~Pathological chemotherapy response
+  score is prognostic in tubo-ovarian high-grade serous carcinoma: a
+  systematic review and meta-analysis of individual patient data.
+  \emph{\mbox{Gynecol}~\mbox{Oncol}}. 2019;154(2):441-448.
+  doi:\allowbreak 10.1016/j.ygyno.2019.04.679\par}
+\item
+  {\interlinepenalty=10000
+You B, Colomban O, Heywood M, et al.~The strong prognostic value of
+  KELIM, a model-based parameter from CA 125 kinetics in ovarian cancer:
+  data from CALYPSO trial (a GINECO-GCIG study). \emph{\mbox{Gynecol}~\mbox{Oncol}}.
+  2013;130(2):289-294. doi:\allowbreak 10.1016/j.ygyno.2013.05.013\par}
+\item
+  {\interlinepenalty=10000
+Colomban O, Tod M, Leary A, et al.~Early modeled longitudinal CA-125
+  kinetics and survival of ovarian cancer patients: a GINECO AGO MRC CTU
+  study. \emph{\mbox{Clin}~\mbox{Cancer}~\mbox{Res}}. 2019;25(17):5342-5350.
+  doi:\allowbreak 10.1158/1078-0432.CCR-18-3335\par}
+\item
+  {\interlinepenalty=10000
+Villalobos VM, Wang YC, Sikic BI. Reannotation and analysis of
+  clinical and chemotherapy outcomes in the ovarian data set from The
+  Cancer Genome Atlas. \emph{\mbox{JCO}~\mbox{Clin}~\mbox{Cancer}~\mbox{Inform}}. 2018;2:1-16.
+  doi:\allowbreak 10.1200/CCI.17.00096\par}
+\item
+  {\interlinepenalty=10000
+Anderson JR, Cain KC, Gelber RD. Analysis of survival by tumor
+  response. \emph{\mbox{J}~\mbox{Clin}~\mbox{Oncol}}. 1983;1(11):710-719.
+  doi:\allowbreak 10.1200/JCO.1983.1.11.710\par}
+\item
+  {\interlinepenalty=10000
+Giobbie-Hurder A, Gelber RD, Regan MM. Challenges of guarantee-time
+  bias. \emph{\mbox{J}~\mbox{Clin}~\mbox{Oncol}}. 2013;31(23):2963-2969.
+  doi:\allowbreak 10.1200/JCO.2013.49.5283\par}
+\item
+  {\interlinepenalty=10000
+Suissa S. Immortal time bias in pharmaco-epidemiology. \emph{\mbox{Am}~\mbox{J}~\mbox{Epidemiol}}. 2008;167(4):492-499. doi:\allowbreak 10.1093/aje/kwm324\par}
+\item
+  {\interlinepenalty=10000
+Dafni U. Landmark analysis at the 25-year landmark point. \emph{\mbox{Circ}~\mbox{Cardiovasc}~\mbox{Qual}~\mbox{Outcomes}}. 2011;4(3):363-371.
+  doi:\allowbreak 10.1161/CIRCOUTCOMES.110.957951\par}
+\item
+  {\interlinepenalty=10000
+Grossman RL, Heath AP, Ferretti V, et al.~Toward a shared vision for
+  cancer genomic data. \emph{\mbox{N}~\mbox{Engl}~\mbox{J}~\mbox{Med}}. 2016;375(12):1109-1112.
+  doi:\allowbreak 10.1056/NEJMp1607591\par}
+\item
+  {\interlinepenalty=10000
+von Elm E, Altman DG, Egger M, et al.~The Strengthening the Reporting
+  of Observational Studies in Epidemiology (STROBE) statement:
+  guidelines for reporting observational studies. \emph{\mbox{Lancet}}.
+  2007;370(9596):1453-1457. doi:\allowbreak 10.1016/S0140-6736(07)61602-X\par}
+\item
+  {\interlinepenalty=10000
+Cancer Genome Atlas Research Network. Integrated genomic analyses of
+  ovarian carcinoma. \emph{\mbox{Nature}}. 2011;474(7353):609-615.
+  doi:\allowbreak 10.1038/nature10166\par}
+\item
+  {\interlinepenalty=10000
+Liu J, Lichtenberg T, Hoadley KA, et al.~An integrated TCGA pan-cancer
+  clinical data resource to drive high-quality survival outcome
+  analytics. \emph{\mbox{Cell}}. 2018;173(2):400-416.e11.
+  doi:\allowbreak 10.1016/j.cell.2018.02.052\par}
+\item
+  {\interlinepenalty=10000
+Goldman MJ, Craft B, Hastie M, et al.~Visualizing and interpreting
+  cancer genomics data via the Xena platform. \emph{\mbox{Nat}~\mbox{Biotechnol}}.
+  2020;38(6):675-678. doi:\allowbreak 10.1038/s41587-020-0546-8\par}
+\item
+  {\interlinepenalty=10000
+Burnham KP, Anderson DR. \emph{Model Selection and Multimodel
+  Inference: A Practical Information-Theoretic Approach}. 2nd
+  ed.~Springer; 2002. doi:\allowbreak 10.1007/b97636\par}
+\item
+  {\interlinepenalty=10000
+Schuirmann DJ. A comparison of the two one-sided tests procedure and
+  the power approach for assessing the equivalence of average
+  bioavailability. \emph{\mbox{J}~\mbox{Pharmacokinet}~\mbox{Biopharm}}. 1987;15(6):657-680.
+  doi:\allowbreak 10.1007/BF01068419\par}
+\item
+  {\interlinepenalty=10000
+van Buuren S, Groothuis-Oudshoorn K. mice: multivariate imputation by
+  chained equations in R. \emph{\mbox{J}~\mbox{Stat}~\mbox{Softw}}. 2011;45(3):1-67.
+  doi:\allowbreak 10.18637/jss.v045.i03\par}
+\item
+  {\interlinepenalty=10000
+Li KH, Raghunathan TE, Rubin DB. Large-sample significance levels from
+  multiply imputed data using moment-based statistics and an F reference
+  distribution. \emph{\mbox{J}~\mbox{Am}~\mbox{Stat}~\mbox{Assoc}}. 1991;86(416):1065-1073.
+  doi:\allowbreak 10.1080/01621459.1991.10475152\par}
+\item
+  {\interlinepenalty=10000
+Grambsch PM, Therneau TM. Proportional hazards tests and diagnostics
+  based on weighted residuals. \emph{\mbox{Biometrika}}. 1994;81(3):515-526.
+  doi:\allowbreak 10.1093/biomet/81.3.515\par}
+\item
+  {\interlinepenalty=10000
+Royston P, Parmar MK. Restricted mean survival time: an alternative to
+  the hazard ratio for the design and analysis of randomized trials with
+  a time-to-event outcome. \emph{\mbox{BMC}~\mbox{Med}~\mbox{Res}~\mbox{Methodol}}. 2013;13:152.
+  doi:\allowbreak 10.1186/1471-2288-13-152\par}
+\item
+  {\interlinepenalty=10000
+Uno H, Claggett B, Tian L, et al.~Moving beyond the hazard ratio in
+  quantifying the between-group difference in survival analysis. \emph{\mbox{J}~\mbox{Clin}~\mbox{Oncol}}. 2014;32(22):2380-2385. doi:\allowbreak 10.1200/JCO.2014.55.2208\par}
+\item
+  {\interlinepenalty=10000
+Harrell FE Jr, Lee KL, Mark DB. Multivariable prognostic models:
+  issues in developing models, evaluating assumptions and adequacy, and
+  measuring and reducing errors. \emph{\mbox{Stat}~\mbox{Med}}. 1996;15(4):361-387.
+  doi:\allowbreak 10.1002/(SICI)1097-0258(19960229)15:4\textless361::AID-SIM168\textgreater3.0.CO;2-4\par}
+\item
+  {\interlinepenalty=10000
+Seaman SR, White IR. Review of inverse probability weighting for
+  dealing with missing data. \emph{\mbox{Stat}~\mbox{Methods}~\mbox{Med}~\mbox{Res}}.
+  2013;22(3):278-295. doi:\allowbreak 10.1177/0962280210395740\par}
+\item
+  {\interlinepenalty=10000
+Ganzfried BF, Riester M, Haibe-Kains B, et al.~curatedOvarianData:
+  clinically annotated data for the ovarian cancer transcriptome.
+  \emph{\mbox{Database}~\mbox{(Oxford)}}. 2013;2013:bat013.
+  doi:\allowbreak 10.1093/database/bat013\par}
+\item
+  {\interlinepenalty=10000
+Waldron L, Riester M, Ramos M, Parmigiani G, Birrer M. The
+  doppelgänger effect: hidden duplicates in databases of transcriptome
+  profiles. \emph{\mbox{J}~\mbox{Natl}~\mbox{Cancer}~\mbox{Inst}}. 2016;108(11):djw146.
+  doi:\allowbreak 10.1093/jnci/djw146\par}
+\item
+  {\interlinepenalty=10000
+Berchuck A, Iversen ES, Luo J, et al.~Microarray analysis of early
+  stage serous ovarian cancers shows profiles predictive of favorable
+  outcome. \emph{\mbox{Clin}~\mbox{Cancer}~\mbox{Res}}. 2009;15(7):2448-2455.
+  doi:\allowbreak 10.1158/1078-0432.CCR-08-2430\par}
+\item
+  {\interlinepenalty=10000
+Lisowska KM, Olbryt M, Dudaladava V, et al.~Gene expression analysis
+  in ovarian cancer - faults and hints from DNA microarray study.
+  \emph{\mbox{Front}~\mbox{Oncol}}. 2014;4:6. doi:\allowbreak 10.3389/fonc.2014.00006\par}
+\item
+  {\interlinepenalty=10000
+Lisowska KM, Olbryt M, Student S, et al.~Unsupervised analysis reveals
+  two molecular subgroups of serous ovarian cancer with distinct gene
+  expression profiles and survival. \emph{\mbox{J}~\mbox{Cancer}~\mbox{Res}~\mbox{Clin}~\mbox{Oncol}}.
+  2016;142(6):1239-1252. doi:\allowbreak 10.1007/s00432-016-2147-y\par}
+\item
+  {\interlinepenalty=10000
+Marchion DC, Cottrill HM, Xiong Y, et al.~BAD phosphorylation
+  determines ovarian cancer chemosensitivity and patient survival.
+  \emph{\mbox{Clin}~\mbox{Cancer}~\mbox{Res}}. 2011;17(19):6356-6366.
+  doi:\allowbreak 10.1158/1078-0432.CCR-11-0735\par}
+\item
+  {\interlinepenalty=10000
+Ferriss JS, Kim Y, Duska L, et al.~Multi-gene expression predictors of
+  single drug responses to adjuvant chemotherapy in ovarian carcinoma:
+  predicting platinum resistance. \emph{\mbox{PLoS}~\mbox{One}}. 2012;7(2):e30550.
+  doi:\allowbreak 10.1371/journal.pone.0030550\par}
+\item
+  {\interlinepenalty=10000
+Dressman HK, Berchuck A, Chan G, et al.~An integrated genomic-based
+  approach to individualized treatment of patients with advanced-stage
+  ovarian cancer. \emph{\mbox{J}~\mbox{Clin}~\mbox{Oncol}}. 2007;25(5):517-525.
+  doi:\allowbreak 10.1200/JCO.2006.06.3743. Retraction in: \emph{\mbox{J}~\mbox{Clin}~\mbox{Oncol}}.
+  2012;30(6):678.\par}
+\item
+  {\interlinepenalty=10000
+Retraction. An integrated genomic-based approach to individualized
+  treatment of patients with advanced-stage ovarian cancer. \emph{\mbox{J}~\mbox{Clin}~\mbox{Oncol}}. 2012;30(6):678. doi:\allowbreak 10.1200/JCO.2012.42.0331\par}
+\item
+  {\interlinepenalty=10000
+Viechtbauer W. Conducting meta-analyses in R with the metafor package.
+  \emph{\mbox{J}~\mbox{Stat}~\mbox{Softw}}. 2010;36(3):1-48. doi:\allowbreak 10.18637/jss.v036.i03\par}
+\item
+  {\interlinepenalty=10000
+Cortazar P, Zhang L, Untch M, et al.~Pathological complete response
+  and long-term clinical benefit in breast cancer: the CTNeoBC pooled
+  analysis. \emph{\mbox{Lancet}}. 2014;384(9938):164-172.
+  doi:\allowbreak 10.1016/S0140-6736(13)62422-8\par}
+\item
+  {\interlinepenalty=10000
+Vergote I, Tropé CG, Amant F, et al.~Neoadjuvant chemotherapy or
+  primary surgery in stage IIIC or IV ovarian cancer. \emph{\mbox{N}~\mbox{Engl}~\mbox{J}~\mbox{Med}}. 2010;363(10):943-953. doi:\allowbreak 10.1056/NEJMoa0908806\par}
+\item
+  {\interlinepenalty=10000
+Kehoe S, Hook J, Nankivell M, et al.~Primary chemotherapy versus
+  primary surgery for newly diagnosed advanced ovarian cancer (CHORUS):
+  an open-label, randomised, controlled, non-inferiority trial.
+  \emph{\mbox{Lancet}}. 2015;386(9990):249-257.
+  doi:\allowbreak 10.1016/S0140-6736(14)62223-6\par}
+\item
+  {\interlinepenalty=10000
+Burger RA, Brady MF, Bookman MA, et al.~Incorporation of bevacizumab
+  in the primary treatment of ovarian cancer. \emph{\mbox{N}~\mbox{Engl}~\mbox{J}~\mbox{Med}}.
+  2011;365(26):2473-2483. doi:\allowbreak 10.1056/NEJMoa1104390\par}
+\item
+  {\interlinepenalty=10000
+Perren TJ, Swart AM, Pfisterer J, et al.~A phase 3 trial of
+  bevacizumab in ovarian cancer. \emph{\mbox{N}~\mbox{Engl}~\mbox{J}~\mbox{Med}}.
+  2011;365(26):2484-2496. doi:\allowbreak 10.1056/NEJMoa1103799\par}
+\item
+  {\interlinepenalty=10000
+González-Martín A, Ledermann JA, ESMO Guidelines Committee. ESMO
+  Clinical Practice Guideline Express Update on the management of
+  epithelial ovarian cancer. \emph{\mbox{ESMO}~\mbox{Open}}. 2026;11(2):106032.
+  doi:\allowbreak 10.1016/j.esmoop.2025.106032\par}
+\end{enumerate}
+
+\normalsize\clearpage\setstretch{1.12}\setlength{\parskip}{0.35em}\section{Figure legends}\label{figure-legends}
+
+\textbf{Figure 1. Study design, cohort flow and analysis structure.} (A)
+TCGA-OV discovery cohort: 454 response-labelled patients from 567
+primary tumours with U133A expression after sequential, mutually
+exclusive exclusions; the landmark cohort comprised 372 patients alive
+and under observation beyond the patient-specific landmark \emph{L} (end
+of first-line treatment, 60--365 days after diagnosis). (B) Serous
+external cohorts (GSE63885, GSE23554, GSE30161), analysed from a fixed
+6-month (183-day) landmark from diagnosis and pooled by REML
+random-effects meta-analysis. In the table, All/Serous denote any/serous
+histology; Landmark, serous patients alive beyond 183 days (later deaths
+counted); Total, their sum. NCR was defined by each source study, so the
+pooled HR combines cohort-specific contrasts and its interval reflects
+between-cohort heterogeneity; only GSE63885 supported four-category
+analysis. Triangles, external cohorts; diamond, pooled estimate.
+Retracted-source data were excluded. (C) Exploratory TCGA cross-cancer
+analyses timed from the end of first-line therapy. Of 5,377 canonically
+labelled tumours across 23 types, 760 (OV 396, LGG 262, treated BLCA
+102) were used for four-category topology and 1,142 from six types for
+CR-versus-NCR; TCGA-CDR eligibility rules apply, so the ovarian set
+differs from (A). BLCA, bladder urothelial carcinoma; CDR, Clinical Data
+Resource; CR, complete response; GDC, Genomic Data Commons; GEO, Gene
+Expression Omnibus; HR, hazard ratio; k, number of cohorts; LGG,
+lower-grade glioma; M1--M3 and M\textsubscript{PD}, four-category, objective-response,
+CR-versus-NCR and CR \textbar{} PR+SD \textbar{} PD codings; NCR,
+non-complete response (PR, SD or PD); OS, overall survival; OV, ovarian
+cancer; PD, progressive disease; PR, partial response; REML, restricted
+maximum likelihood; SD, stable disease; U133A, Affymetrix HT\_HG-U133A
+array; Xena, UCSC Xena browser.
+
+\textbf{Figure 2. Response grouping and prognostic discrimination in
+TCGA-OV.} (A--B) Kaplan--Meier OS estimates and unadjusted log-rank
+tests in 372 landmark patients: (A) CR/PR/SD/PD; (B) CR versus NCR
+(PR+SD+PD). Response-only CV C-indices were 0.630 (four-category) and
+0.632 (CR versus NCR), medians across 20 repeats of stratified 5-fold
+cross-validation in 343 covariate-complete patients. Curves extend to
+120 months but stop at last follow-up (right-censoring; no 120-month
+administrative censoring). (C) Death HRs versus CR (95\% CI; log scale)
+adjusted for age, stage and residual disease in the four-category model:
+all labelled patients from diagnosis (n=408), fixed 6-month landmark
+(n=382) and patient-specific therapy-end landmark (n=343). (D)
+Response-only lowest-AIC selection frequencies across 1000
+case-resampling bootstraps: landmark patients from therapy end (n=372),
+the same patients from diagnosis (n=372) and all labelled patients with
+OS from diagnosis (n=453). Frequencies measure selection stability, not
+model-correctness probabilities. Objective-response coding was never
+selected; CR \textbar{} PR+SD \textbar{} PD was post hoc. (E) Median
+paired C-index gains over clinical-only (n=343) across 20 repeats of
+5-fold cross-validation, with empirical 5th--95th percentiles (not
+confidence intervals). Equivalence among PR, SD and PD required the 90\%
+CI to lie within the fixed 0.67--1.50 margin; it was not established.
+AIC, Akaike information criterion; CI, confidence interval; CR, complete
+response; CV, cross-validation; HR, hazard ratio; NCR, non-complete
+response; OS, overall survival; PD, progressive disease; PR, partial
+response; SD, stable disease.
+
+\clearpage
+{\interlinepenalty=10000
+\textbf{Figure 3. External cohorts.} (A) Response-only, unadjusted death
+HRs (Wald 95\% CI; log scale) for NCR versus CR: TCGA-OV from diagnosis
+or the end of first-line therapy; external cohorts at a 6-month
+landmark; and REML pooling (k=3; n=138). The pooled Wald interval is
+1.43--12.6; the Hartung--Knapp--Sidik--Jonkman interval (0.30--59.3) and
+prediction interval (0.60--30.2), both including 1, are in Supplementary
+Table S3, as is a post hoc leave-one-out estimate excluding GSE23554
+(2.78, 1.78--4.35; I\textsuperscript{2}=0\%). Circles, TCGA-OV; triangles, external
+cohorts; diamond, pooled estimate. (B) OS by four-class response in
+GSE63885 after a 6-month landmark (n=69; 61 deaths), with an unadjusted
+log-rank test. The annotated C-index (0.654) is the median response-only
+four-category Harrell's C-index across 20 repeats of stratified 5-fold
+cross-validation (CR 47, PR 13, SD 3, PD 6); the CR-versus-NCR value was
+0.639. The 5th--95th percentiles were 0.635--0.666 and 0.626--0.651
+(split variability, not confidence intervals). Estimates are imprecise
+and separation rests largely on early PD deaths. The GSE63885
+PR-versus-CR estimate and objective-response test are in Table 2. (C)
+Response-only, unadjusted PD-versus-PR+SD HRs from CR \textbar{} PR+SD
+\textbar{} PD models, one row per time origin (diagnosis n=453; 6-month
+landmark n=426; therapy end n=372), plus the exploratory therapy-end IPW
+row (n=372) and GSE63885 (n=69). The adjusted (1.42, 0.86--2.34; n=343)
+and diagnosis-origin (1.20, 0.74--1.92; n=372) estimates are in Table 2
+and Results. The IPW row uses robust Wald CIs with weights treated as
+fixed. The shaded 0.67--1.50 band is the fixed equivalence margin for
+pairwise PR/SD/PD comparisons (90\% CIs), not a validated threshold;
+plotted intervals are 95\% CIs for PD versus PR+SD, so overlap is not
+evidence of equivalence. CI, confidence interval; CR, complete response;
+HR, hazard ratio; I\textsuperscript{2}, heterogeneity statistic; IPW, inverse probability
+of inclusion weighting; NCR, non-complete response; OS, overall
+survival; PD, progressive disease; PR, partial response; REML,
+restricted maximum likelihood; SD, stable disease.\par}
+
+
+\clearpage\section{Table legends}\label{table-legends}
+
+\textbf{Table 1. Characteristics of the TCGA-OV landmark cohort by
+first-line response, and of excluded patients.} The landmark cohort
+comprised 372 patients alive and under observation beyond the end of
+first-line therapy (\emph{L}); the excluded column includes all 82
+labelled patients excluded (one without OS data and 81 at the sequential
+steps in Figure 1A). Values are n (\%), median (IQR) or counts. Response
+labels were chart-abstracted, not centrally adjudicated; label source
+indicates whether the TCGA-CDR label was the only available label or was
+concordant or discordant with the legacy clinical-matrix field.
+\emph{P}-value tests, follow-up derivation and abbreviations are in the
+table notes.
+
+\textbf{Table 2. Comparison of response codings across time origins,
+populations, selection handling and the external four-class cohort.}
+Hazard ratios (95\% CI) for death from four-category (M1), CR-versus-NCR
+(M3) and CR \textbar{} PR+SD \textbar{} PD (M\textsubscript{PD}) models, in which CR,
+PR+SD and PD are separate categories; M2 is objective response (CR+PR
+versus SD+PD). Operational HGSOC: serous histology, grade G2--G4, FIGO
+III--IV (post hoc). The GSE63885 diagnosis row has no landmark; all
+other origins are diagnosis or the recorded end of first-line therapy,
+and the fixed landmark is 183 days from diagnosis. Test definitions,
+model selection, weighting and abbreviations are in the table notes.
+
+\clearpage\newgeometry{margin=10mm,headsep=2mm,footskip=5mm}\begin{landscape}\begingroup
+\fontsize{8}{9.4}\selectfont\setlength{\tabcolsep}{1.5pt}
+\section{Tables}\label{tables}
+
+\textbf{Table 1. Characteristics of the TCGA-OV landmark cohort by
+first-line response, and of excluded patients.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.25000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.17000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.10500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.10500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.10500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.10500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.10000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.06000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Characteristic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Level
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SD
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PD
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Excluded
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{P}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Patients, n & & 273 & 51 & 18 & 30 & 82 & \\
+Age, years & median (IQR) & 57 (50--67) & 58 (52--66) & 63 (51--67) & 60
+(53--64) & 59 (51--69) & 0.63 \\
+FIGO stage & & & & & & & 0.26 \\
+& I-II & 23 (8\%) & 0 (0\%) & 0 (0\%) & 2 (7\%) & 9 (11\%) & \\
+& III & 211 (77\%) & 41 (80\%) & 16 (89\%) & 22 (73\%) & 59 (72\%) & \\
+& IV & 39 (14\%) & 9 (18\%) & 2 (11\%) & 6 (20\%) & 12 (15\%) & \\
+& Missing & 0 (0\%) & 1 (2\%) & 0 (0\%) & 0 (0\%) & 2 (2\%) & \\
+Grade & & & & & & & 0.23 \\
+& G1-G2 & 31 (11\%) & 8 (16\%) & 0 (0\%) & 6 (20\%) & 15 (18\%) & \\
+& G3-G4 & 235 (86\%) & 43 (84\%) & 17 (94\%) & 23 (77\%) & 66 (80\%)
+& \\
+& Borderline/unknown (GB/GX) & 7 (3\%) & 0 (0\%) & 1 (6\%) & 0 (0\%) & 1
+(1\%) & \\
+& Missing & 0 (0\%) & 0 (0\%) & 0 (0\%) & 1 (3\%) & 0 (0\%) & \\
+Residual disease & & & & & & & \textless0.001 \\
+& R0 & 69 (25\%) & 1 (2\%) & 5 (28\%) & 2 (7\%) & 17 (21\%) & \\
+& 1--10 mm & 129 (47\%) & 23 (45\%) & 4 (22\%) & 13 (43\%) & 36 (44\%)
+& \\
+& 11--20 mm & 13 (5\%) & 4 (8\%) & 3 (17\%) & 5 (17\%) & 5 (6\%) & \\
+& \textgreater20 mm & 40 (15\%) & 20 (39\%) & 5 (28\%) & 8 (27\%) & 9
+(11\%) & \\
+& Missing & 22 (8\%) & 3 (6\%) & 1 (6\%) & 2 (7\%) & 15 (18\%) & \\
+First-line regimen (GDC) & & & & & & & 0.05 \\
+& No first-line record & 0 (0\%) & 0 (0\%) & 0 (0\%) & 0 (0\%) & 35
+(43\%) & \\
+& Non-platinum & 0 (0\%) & 1 (2\%) & 0 (0\%) & 1 (3\%) & 4 (5\%) & \\
+& Other platinum-based & 46 (17\%) & 13 (25\%) & 3 (17\%) & 8 (27\%) &
+18 (22\%) & \\
+& Platinum-taxane doublet & 227 (83\%) & 37 (73\%) & 15 (83\%) & 21
+(70\%) & 25 (30\%) & \\
+First-line therapy duration, days & median (IQR) & 119 (107--145) & 120
+(105--173) & 122 (109--152) & 129 (104--153) & 94 (28--222) & 0.84 \\
+End of first-line therapy, days from diagnosis & median (IQR) & 151
+(132--179) & 154 (126--201) & 160 (136--198) & 161 (127--188) & 133
+(52--254) & 0.61 \\
+Response label source & & & & & & & 0.003 \\
+& TCGA-CDR only & 58 (21\%) & 7 (14\%) & 0 (0\%) & 0 (0\%) & 5 (6\%)
+& \\
+& TCGA-CDR, concordant clinical-matrix label & 214 (78\%) & 44 (86\%) &
+18 (100\%) & 30 (100\%) & 77 (94\%) & \\
+& TCGA-CDR, discordant clinical-matrix label & 1 (\textless1\%) & 0
+(0\%) & 0 (0\%) & 0 (0\%) & 0 (0\%) & \\
+Follow-up after landmark in survivors, months & median (IQR) & 41
+(14--75) & 19 (17--24) & 13 (6--22) & 5 (2--14) & & \\
+Deaths after landmark & n (\%) & 140 (51\%) & 45 (88\%) & 10 (56\%) & 25
+(83\%) & & \\
+First-line response of excluded patients & CR/\allowbreak PR/\allowbreak SD/\allowbreak PD & & & & &
+46/\allowbreak 13/\allowbreak 12/\allowbreak 11 & \\
+\end{longtable}
+
+{\interlinepenalty=10000
+\noindent\fontsize{9.0}{10.8}\selectfont{}Percentages are column percentages and include missing values in the
+denominator; they may not sum to 100 because of rounding. \emph{P}
+values are from Fisher's exact tests (Monte Carlo, B=100,000) for
+categorical variables and Kruskal--Wallis tests for continuous
+variables; they are unadjusted for multiple comparisons and exclude
+missing values and excluded patients; inclusion comparisons between
+excluded and included patients are reported in the Results. Therapy-end
+dates were available for 26 of the 82 excluded patients; the
+therapy-duration and therapy-end medians in the Excluded column are
+calculated among these 26, and 35 had no first-line regimen record.
+Response labels are defined in Methods. Follow-up after the landmark is
+the median observed time to last contact among survivors (CR 133, PR 6,
+SD 8, PD 5), not a reverse Kaplan--Meier estimate; the reverse
+Kaplan--Meier median for the cohort was 73 months. Death percentages are
+not survival estimates; follow-up among survivors differed by response.
+The final row gives the numbers of excluded patients with CR/\allowbreak PR/\allowbreak SD/\allowbreak PD
+labels (46/\allowbreak 13/\allowbreak 12/\allowbreak 11). CR, complete response; FIGO, International
+Federation of Gynecology and Obstetrics; GB, borderline; GDC, Genomic
+Data Commons; GX, unknown grade; IQR, interquartile range; OS, overall
+survival; PD, progressive disease; PR, partial response; R0, no
+macroscopic residual disease; SD, stable disease; TCGA-CDR, TCGA
+Clinical Data Resource; TCGA-OV, The Cancer Genome Atlas ovarian cancer
+cohort.\par}
+
+
+\clearpage
+\textbf{Table 2. Comparison of response codings across time origins,
+populations, selection handling and the external four-class cohort.}
+
+\fontsize{8.0}{9.4}\selectfont\setlength{\tabcolsep}{1.5pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.12750}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.03600}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.10500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.09330}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.09330}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.09330}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.09330}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.09330}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.04100}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.04100}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.04100}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.09000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.05200}}@{}}
+\toprule\noalign{}
+\begin{minipage}[c]{\linewidth}\raggedright
+Analysis
+\end{minipage} & \begin{minipage}[c]{\linewidth}\raggedright
+Adj.
+\end{minipage} & \begin{minipage}[c]{\linewidth}\raggedright
+n (CR/\allowbreak PR/\allowbreak SD/\allowbreak PD)
+\end{minipage} & \begin{minipage}[c]{\linewidth}\raggedright
+PR vs CR
+\end{minipage} & \begin{minipage}[c]{\linewidth}\raggedright
+SD vs CR
+\end{minipage} & \begin{minipage}[c]{\linewidth}\raggedright
+PD vs CR
+\end{minipage} & \begin{minipage}[c]{\linewidth}\raggedright
+NCR vs CR
+\end{minipage} & \begin{minipage}[c]{\linewidth}\raggedright
+PD vs PR+SD
+\end{minipage} & \begin{minipage}[c]{\linewidth}\raggedright
+Plateau \emph{P}
+\end{minipage} & \begin{minipage}[c]{\linewidth}\raggedright
+M2 \emph{P}
+\end{minipage} & \begin{minipage}[c]{\linewidth}\raggedright
+PD-step \emph{P}
+\end{minipage} & \begin{minipage}[c]{\linewidth}\raggedright
+ΔAIC (M1/\allowbreak M2/\allowbreak M3/\allowbreak M\textsubscript{PD})
+\end{minipage} & \begin{minipage}[c]{\linewidth}\raggedright
+Bootstrap, \% M3 / M\textsubscript{PD}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TCGA-OV: all labelled with OS (453/\allowbreak 454) & No & 453 (319/\allowbreak 63/\allowbreak 30/\allowbreak 41) & 3.86
+(2.79--5.33) & 3.58 (2.18--5.89) & 5.89 (4.02--8.62) & 4.28 (3.28--5.57)
+& 1.55 (1.04--2.33) & 0.11 & \textless0.001 & 0.04 & 1.9/\allowbreak 55.7/\allowbreak 2.3/\allowbreak 0.0 &
+24 / 62 \\
+TCGA-OV: fixed 6-month landmark & No & 426 (304/\allowbreak 62/\allowbreak 26/\allowbreak 34) & 3.91
+(2.83--5.40) & 3.46 (2.08--5.76) & 5.02 (3.33--7.56) & 4.08 (3.11--5.33)
+& 1.32 (0.86--2.04) & 0.42 & \textless0.001 & 0.21 & 2.3/\allowbreak 55.4/\allowbreak 0.0/\allowbreak 0.5 &
+48 / 38 \\
+TCGA-OV: diagnosis, main cohort (372) & No & 372 (273/\allowbreak 51/\allowbreak 18/\allowbreak 30) & 3.61
+(2.54--5.14) & 4.07 (2.11--7.84) & 4.41 (2.84--6.85) & 3.89 (2.89--5.22)
+& 1.20 (0.74--1.92) & 0.72 & \textless0.001 & 0.46 & 3.4/\allowbreak 41.2/\allowbreak 0.0/\allowbreak 1.5 &
+68 / 23 \\
+TCGA-OV: therapy end (main) & No & 372 (273/\allowbreak 51/\allowbreak 18/\allowbreak 30) & 3.61
+(2.54--5.13) & 4.16 (2.16--8.00) & 4.50 (2.90--6.98) & 3.91 (2.91--5.26)
+& 1.22 (0.76--1.95) & 0.67 & \textless0.001 & 0.43 & 3.2/\allowbreak 41.0/\allowbreak 0.0/\allowbreak 1.4 &
+62 / 27 \\
+TCGA-OV: therapy end, adjusted & Yes & 343 (251/\allowbreak 47/\allowbreak 17/\allowbreak 28) & 3.14
+(2.14--4.62) & 3.73 (1.86--7.45) & 4.60 (2.89--7.32) & 3.59 (2.61--4.94)
+& 1.42 (0.86--2.34) & 0.37 & \textless0.001 & 0.18 & 2.0/\allowbreak 27.7/\allowbreak 0.0/\allowbreak 0.2 &
+--- \\
+TCGA-OV: platinum--taxane doublet & No & 300 (227/\allowbreak 37/\allowbreak 15/\allowbreak 21) & 3.32
+(2.21--5.00) & 3.81 (1.83--7.90) & 3.65 (2.17--6.15) & 3.48 (2.48--4.88)
+& 1.07 (0.61--1.89) & 0.92 & \textless0.001 & 0.81 & 3.8/\allowbreak 26.8/\allowbreak 0.0/\allowbreak 1.9 &
+77 / 17 \\
+TCGA-OV: HGSOC, therapy end (post hoc) & No & 334 (241/\allowbreak 49/\allowbreak 17/\allowbreak 27) & 3.51
+(2.44--5.03) & 3.96 (1.99--7.88) & 5.14 (3.24--8.15) & 3.94 (2.90--5.35)
+& 1.44 (0.88--2.35) & 0.35 & \textless0.001 & 0.16 & 1.9/\allowbreak 36.5/\allowbreak 0.00/\allowbreak 0.03
+& 43 / 44 \\
+GSE63885: diagnosis, no landmark & No & 70 (47/\allowbreak 13/\allowbreak 3/\allowbreak 7) & 3.03
+(1.52--6.03) & 1.69 (0.52--5.52) & 15.61 (6.09--40.00) & 3.35
+(1.91--5.86) & 5.86 (2.23--15.42) & 0.004 & \textless0.001 & 0.001 &
+1.1/\allowbreak 15.0/\allowbreak 8.4/\allowbreak 0.0 & --- \\
+GSE63885: fixed 6-month landmark & No & 69 (47/\allowbreak 13/\allowbreak 3/\allowbreak 6) & 3.04
+(1.53--6.05) & 1.69 (0.52--5.53) & 14.09 (5.27--37.72) & 3.24
+(1.84--5.72) & 5.28 (1.92--14.51) & 0.01 & \textless0.001 & 0.004 &
+1.1/\allowbreak 13.4/\allowbreak 6.3/\allowbreak 0.0 & --- \\
+TCGA-OV: therapy end, IPW & No & 372 (273/\allowbreak 51/\allowbreak 18/\allowbreak 30) & 3.73 (2.75--5.07)
+& 4.40 (2.38--8.14) & 4.41 (2.81--6.93) & 4.01 (3.07--5.25) & 1.14
+(0.71--1.82) & 0.74† & \textless0.001† & 0.58† & --- & --- \\
+TCGA-OV: therapy end, IPW, adjusted & Yes & 343 (251/\allowbreak 47/\allowbreak 17/\allowbreak 28) & 3.17
+(2.22--4.52) & 3.92 (2.12--7.22) & 4.67 (3.08--7.08) & 3.65 (2.72--4.89)
+& 1.41 (0.90--2.20) & 0.27† & \textless0.001† & 0.13† & --- & --- \\
+\end{longtable}
+
+{\interlinepenalty=10000
+\noindent\fontsize{9.0}{10.8}\selectfont{}Values are hazard ratios for death (95\% CI) from the stated model; rows
+are unadjusted unless Adj. is Yes (age, stage and residual disease).
+Plateau \emph{P}, M2 (objective-response) constraint \emph{P} and
+PD-step \emph{P} are likelihood-ratio tests of PR=SD=PD, PR=CR and
+SD=PD, and PD=PR+SD. ΔAIC is AIC minus the lowest AIC in the row; 0.00
+marks the reference, and differences below 2 do not distinguish codings.
+BIC selected M3 in every unweighted TCGA-OV row and M\textsubscript{PD} in both
+GSE63885 rows. Bootstrap gives the percentage of 1000 resamples (500 for
+the platinum--taxane subset) in which M3 and M\textsubscript{PD} had the lowest AIC.
+\emph{P} values are unadjusted for multiplicity; values below 0.001 are
+shown as \textless0.001. †Robust Wald \emph{P} from exploratory weighted
+models, not directly comparable with the likelihood-ratio \emph{P}
+values; weights were 0.86--2.24, with effective sample sizes of 357 and
+335. One of two missing-stage patients in the 435-person proxy target
+was included. Sparse stage--site patterns and extreme coefficients with
+large standard errors indicated inclusion-model instability. Variances
+treated weights as fixed; proxy eligibility and uncorrected
+complete-case selection limit interpretation, and bias removal is not
+established. Of 454 labelled patients, 453 had OS and 372 formed the
+landmark cohort. ΔAIC and bootstrap were not computed for weighted rows,
+and bootstrap was not computed for adjusted or external rows; ---, not
+computed. AIC, Akaike information criterion; BIC, Bayesian information
+criterion; CI, confidence interval; CR, complete response; FIGO,
+International Federation of Gynecology and Obstetrics; HGSOC, high-grade
+serous ovarian cancer; IPW, inverse probability of inclusion weighting;
+NCR, non-complete response; ORR, objective response rate; PD,
+progressive disease; PR, partial response; SD, stable disease; TCGA-OV,
+The Cancer Genome Atlas ovarian cancer cohort.\par}
+
+
+\endgroup\end{landscape}\restoregeometry
+\end{document}

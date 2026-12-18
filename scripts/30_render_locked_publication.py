@@ -16,6 +16,9 @@
 # Baseline PDFs are read only to bootstrap missing clean regions, with SHA-256
 # verification. Shipped regions permit portable rebuilding without the archive.
 # Page dimensions and vector scale remain exactly those of the observed baseline.
+# Approved exception: a layout may set output_page_size_pt to crop only the
+# delivered page's unused bottom band; page_size_pt still validates the source
+# MediaBox, and frozen regions are reused at 1:1 without re-freezing.
 # Required unchanged panels also carry ONLY their clean original PNG crop as a
 # PDF attachment in the portable region asset. Final PDFs remain wholly vector;
 # final PNGs reuse those exact pixels on the original unscaled raster canvas.
@@ -305,7 +308,8 @@ def prepare_regions(profile, baseline_dir, check_only):
 def render_figure(layout, regions, profile):
     """Recompose clean strips at 1:1 scale; compact only the deleted row bands."""
     with fitz.open() as document:
-        page = document.new_page(width=layout["page_size_pt"][0], height=layout["page_size_pt"][1])
+        size = layout.get("output_page_size_pt", layout["page_size_pt"])
+        page = document.new_page(width=size[0], height=size[1])
         proofs = []
         for region in layout["regions"]:
             locked = regions[region["name"]]
@@ -426,7 +430,11 @@ def main(argv=None):
         if sha256(path.read_bytes()) != expected:
             raise ValueError(f"Protected locked output changed: {path}")
     for name, (_, _, proofs) in figure_outputs.items():
-        print(f"{name}: original page size; {len(proofs)} clean vector regions; exact 144-dpi pixel parity")
+        layout = policy["locked_vector_layout"][name]
+        size = layout.get("output_page_size_pt", layout["page_size_pt"])
+        mode = "original page size" if size == layout["page_size_pt"] else "approved output-page crop"
+        print(f"{name}: {mode} {size[0]:g}x{size[1]:g} pt; {len(proofs)} clean vector regions; "
+              "exact 144-dpi pixel parity")
     print(f"{'Checked' if args.check_only else 'Rendered'} locked publication only; "
           f"{len(protected)} protected files unchanged; no fitting/tests/resampling. "
           "Downstream manuscript/claim/typography audits were not run.")

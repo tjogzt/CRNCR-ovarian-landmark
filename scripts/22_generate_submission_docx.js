@@ -58,6 +58,7 @@ function validateDocumentStyle(value) {
     "figure_page_margin_mm", "header_footer_gap_mm", "table_cell_margin_twips",
     "table_space_after_twips", "table_font_size_half_points",
     "main_table_font_size_half_points", "table_note_font_size_half_points",
+    "supplementary_table_s7_font_size_half_points",
     "table_note_line_spacing_twips",
     "wide_table_font_size_half_points", "very_wide_table_font_size_half_points",
     "table_border_size_eighth_points", "bullet_indent_left_twips",
@@ -234,9 +235,13 @@ function makeTable(lines, landscape, table = null, panel = null) {
   const fractions = isMainTable ? MAIN_FRACTIONS : isComparisonTable ? COMPARISON_FRACTIONS
     : supplementaryFractions(table, panel, rows[0].length);
   const ww = fractions ? fractionWidths(fractions, total) : widths(rows, total);
-  const small = Math.max(MIN_TABLE_SIZE, (isMainTable || isComparisonTable)
-    ? DOCUMENT_STYLE.main_table_font_size_half_points : DOCUMENT_STYLE.table_font_size_half_points);
+  const small = table === "S7" ? DOCUMENT_STYLE.supplementary_table_s7_font_size_half_points
+    : Math.max(MIN_TABLE_SIZE, (isMainTable || isComparisonTable)
+      ? DOCUMENT_STYLE.main_table_font_size_half_points : DOCUMENT_STYLE.table_font_size_half_points);
   const isS1d = table === "S1" && panel === "d";
+  // Table S7 numbers are right-aligned in the PDF, so mirror that here; its
+  // first two descriptive columns stay left-aligned like the other tables.
+  const isS7 = table === "S7";
   const continuedTable = ["S1", "S3", "S5"].includes(table);
   const cellMargin = DOCUMENT_STYLE.table_cell_margin_twips;
   const noBorder = { style: BorderStyle.NONE, size: 0, color: DOCUMENT_STYLE.table_border_color };
@@ -272,6 +277,7 @@ function makeTable(lines, landscape, table = null, panel = null) {
           width: { size: ww[ci], type: WidthType.DXA }, verticalAlign: VerticalAlign.CENTER,
           children: [new Paragraph({
             alignment: isS1d && ci > 0 ? AlignmentType.RIGHT
+              : (isS7 && ci >= 2) ? AlignmentType.RIGHT
               : ci >= TABLE_LAYOUT.left_aligned_column_count ? AlignmentType.CENTER : AlignmentType.LEFT,
             // Keep these short logical panels intact; do not bind different panels.
             keepNext: continuedTable && ri < rows.length - 1,

@@ -2,33 +2,58 @@
   "description": "Regression expectations for the author-approved manuscript configuration. These values are independent reference checks, not inputs to model fitting. Update only after separate scientific approval.",
   "source": "Pre-refactor scripts/27_validate_repository_structure.py in the verified 307-file submission baseline",
   "analysis": {
-    "survival.rmst_horizons_months": [36, 60],
-    "survival.sensitivity_rmst_horizons_months": [24, 36, 60],
-    "cohort.advanced_stages": ["III", "IV"],
-    "cohort.standard_duration_days": [84, 210],
+    "survival.rmst_horizons_months": [
+      36,
+      60
+    ],
+    "survival.sensitivity_rmst_horizons_months": [
+      24,
+      36,
+      60
+    ],
+    "cohort.advanced_stages": [
+      "III",
+      "IV"
+    ],
+    "cohort.standard_duration_days": [
+      84,
+      210
+    ],
     "cohort.maximum_start_day": 84,
     "cohort.minimum_tss_samples": 10,
     "cohort.minimum_topology_per_state": 3,
-    "cohort.high_grade_levels": ["G3", "G4"],
-    "cohort.platinum_agents": ["Carboplatin", "Cisplatin"],
-    "cohort.taxane_agents": ["Paclitaxel", "Docetaxel"],
-    "selection.ipw_truncation_quantiles": [0.01, 0.99],
+    "cohort.high_grade_levels": [
+      "G3",
+      "G4"
+    ],
+    "cohort.platinum_agents": [
+      "Carboplatin",
+      "Cisplatin"
+    ],
+    "cohort.taxane_agents": [
+      "Paclitaxel",
+      "Docetaxel"
+    ],
+    "selection.ipw_truncation_quantiles": [
+      0.01,
+      0.99
+    ],
     "api.cbioportal_datahub_commit": "86690e1ed9752b1dcd50b5657f5f05eafa4b6b78",
     "api.cbioportal_study_id": "ov_tcga_pan_can_atlas_2018",
     "api.cbioportal_mutation_profile_id": "ov_tcga_pan_can_atlas_2018_mutations",
-    "expression.lower_variance_fraction": 0.10,
+    "expression.lower_variance_fraction": 0.1,
     "expression.center_minimum_samples": 10,
     "expression.minimum_gene_set_size": 10,
     "expression.maximum_gene_set_size": 500,
     "expression.pathway_minimum_gene_set_size": 15,
     "molecular.fdr_threshold": 0.05,
-    "molecular.gene_effect_size_threshold": 0.20,
-    "molecular.constraint_nonrejection_threshold": 0.10,
-    "molecular.pathway_effect_size_threshold": 0.10,
-    "molecular.robustness_fraction": 0.80,
+    "molecular.gene_effect_size_threshold": 0.2,
+    "molecular.constraint_nonrejection_threshold": 0.1,
+    "molecular.pathway_effect_size_threshold": 0.1,
+    "molecular.robustness_fraction": 0.8,
     "external_validation.log2_trigger_maximum": 100,
     "external_validation.minimum_shared_genes": 1000,
-    "external_validation.duplicate_correlation_threshold": 0.90,
+    "external_validation.duplicate_correlation_threshold": 0.9,
     "external_validation.minimum_gene_coverage_fraction": 0.95,
     "external_validation.minimum_analysis_samples": 10,
     "external_validation.minimum_survival_events": 5,
@@ -41,24 +66,67 @@
     "multiomics.gistic_deletion_threshold": -1,
     "pancancer.minimum_model_events": 20,
     "integration.minimum_overlap_genes": 3,
-    "wgcna.max_p_outliers": 0.10,
+    "wgcna.max_p_outliers": 0.1,
     "wgcna.minimum_module_size": 30,
     "wgcna.merge_cut_height": 0.25,
-    "wgcna.hub_fraction": 0.10,
+    "wgcna.hub_fraction": 0.1,
     "wgcna.minimum_hub_count": 3,
     "wgcna.minimum_trait_samples": 10,
-    "wgcna.fallback_connectivity_penalty_weight": 0.10,
+    "wgcna.fallback_connectivity_penalty_weight": 0.1,
     "wgcna.fallback_slope_penalty_weight": 0.05,
     "wgcna.fallback_near_best_tolerance": 0.02,
-    "wgcna.stability_median_spearman_threshold": 0.70,
-    "wgcna.stability_q05_spearman_threshold": 0.50,
+    "wgcna.stability_median_spearman_threshold": 0.7,
+    "wgcna.stability_q05_spearman_threshold": 0.5,
     "wgcna.minimum_replication_count": 2,
-    "wgcna.microenvironment_correlation_threshold": 0.30
+    "wgcna.microenvironment_correlation_threshold": 0.3,
+    "clinical_model.covariates": [
+      "age_10y",
+      "stage_group",
+      "residual_group"
+    ],
+    "clinical_model.stage_levels": [
+      "I-II",
+      "III",
+      "IV"
+    ],
+    "clinical_model.residual_levels": [
+      "R0",
+      "1-10 mm",
+      "11-20 mm",
+      ">20 mm"
+    ],
+    "clinical_model.adjustment_label": "age+stage+residual",
+    "response_sensitivity.bootstrap_replicates": 1000,
+    "response_sensitivity.calibration_horizons_months": [
+      36,
+      60
+    ],
+    "response_sensitivity.calibration_deciles": 10,
+    "response_sensitivity.minimum_bootstrap_events": 10,
+    "response_sensitivity.maximum_abs_log_hazard": 10,
+    "response_sensitivity.minimum_valid_bootstrap": 950,
+    "response_sensitivity.common_outcome_minimum_fraction": 0.15,
+    "response_sensitivity.summary_prediction_quantiles": [
+      0.025,
+      0.975
+    ],
+    "selection_tipping.synthetic_landmark_time_months": 0.01
   },
   "response": {
-    "response.four_levels": ["CR", "PR", "SD", "PD"],
-    "response.objective_response_levels": ["CR+PR", "SD+PD"],
-    "response.cr_threshold_levels": ["CR", "Non-CR"]
+    "response.four_levels": [
+      "CR",
+      "PR",
+      "SD",
+      "PD"
+    ],
+    "response.objective_response_levels": [
+      "CR+PR",
+      "SD+PD"
+    ],
+    "response.cr_threshold_levels": [
+      "CR",
+      "Non-CR"
+    ]
   },
   "document_style": {
     "monospace_font_family": "Courier New",
@@ -67,5 +135,652 @@
     "landscape_table_width_twips": 14400,
     "landscape_page_width_twips": 11906,
     "landscape_page_height_twips": 16838
-  }
+  },
+  "schema_version": "2.0",
+  "baseline_commit": "e7a5523e4a4b46c6b1c0c28e7169fd6929512ee0",
+  "configuration_partition": {
+    "policy": "Three-tier governance: tunable runtime inputs, frozen scientific protocols, and mathematical/presentation constants. Only tunable inputs may change without a new protocol version.",
+    "tunable_sources": [
+      "config/analysis.yml",
+      "config/paths.example.yml",
+      "config/submission_profile.json"
+    ],
+    "submission_lock": "Random seeds, cohort rules, resampling counts and reported settings are locked for the submitted analysis even where their storage is config/analysis.yml; changing them in place is not authorized tuning.",
+    "method_registry": "The method_registry array below is the machine-readable audit snapshot. It does not supply runtime inputs to analysis code.",
+    "human_view": "docs/METHOD_REGISTRY.md"
+  },
+  "method_registry": [
+    {
+      "id": "17.main_adjustment",
+      "category": "frozen_protocol",
+      "value": [
+        "age_10y",
+        "stage_group",
+        "residual_group"
+      ],
+      "expression": "covars <- c(\"age_10y\", \"stage_group\", \"residual_group\")",
+      "source_file": "scripts/17_fit_therapy_end_landmark.R",
+      "source_symbol": "covars",
+      "anchor_text": "covars <- c(\"age_10y\", \"stage_group\", \"residual_group\")",
+      "source_sha256": "b4f4ea9d472ab88a6664cb6db16ba8c7c586994a6cca50dea3c4b15053904765",
+      "scientific_meaning": "Primary adjusted Cox model terms.",
+      "estimand": "M1/M2/M3 models at diagnosis and therapy-end landmarks; adjusted Table 2 rows",
+      "validation_level": "dynamic_regression",
+      "affected_outputs": [
+        "results/tables/ov_therapy_end_landmark/topology_by_landmark.csv",
+        "results/tables/main/Table2_model_comparison.csv",
+        "manuscript/source/methods_results.md"
+      ]
+    },
+    {
+      "id": "17.residual_sensitivity_adjustment",
+      "category": "frozen_protocol",
+      "value": [
+        "age_10y",
+        "stage_group"
+      ],
+      "expression": "cv <- if (adj) c(\"age_10y\", \"stage_group\") else character()",
+      "source_file": "scripts/17_fit_therapy_end_landmark.R",
+      "source_symbol": "cv",
+      "anchor_text": "cv <- if (adj) c(\"age_10y\", \"stage_group\") else character()",
+      "source_sha256": "b4f4ea9d472ab88a6664cb6db16ba8c7c586994a6cca50dea3c4b15053904765",
+      "scientific_meaning": "Deliberately reduced adjustment for residual-disease sensitivity analyses; must not be merged with the primary adjustment set.",
+      "estimand": "Residual-disease stratum-specific Cox models",
+      "validation_level": "dynamic_regression",
+      "affected_outputs": [
+        "results/tables/ov_therapy_end_landmark/noncr_by_residual_disease.csv",
+        "results/tables/supplementary/TableS3a_noncr_by_residual_disease.csv"
+      ]
+    },
+    {
+      "id": "17.equivalence_ci_level",
+      "category": "frozen_protocol",
+      "value": 0.9,
+      "expression": "qnorm(0.95)",
+      "source_file": "scripts/17_fit_therapy_end_landmark.R",
+      "source_symbol": "lo90/hi90",
+      "anchor_text": "lo90 <- exp(est - qnorm(0.95) * se); hi90 <- exp(est + qnorm(0.95) * se)",
+      "source_sha256": "b4f4ea9d472ab88a6664cb6db16ba8c7c586994a6cca50dea3c4b15053904765",
+      "scientific_meaning": "Two-sided 90% confidence level for the prespecified equivalence assessment; qnorm(0.95)=1.644854 is intentional and is not a 95% critical value.",
+      "estimand": "Pairwise equivalence CIs among PR, SD and PD",
+      "validation_level": "dynamic_regression",
+      "affected_outputs": [
+        "results/tables/ov_therapy_end_landmark/noncr_equivalence_therapy_end.csv",
+        "results/tables/main/Table2_model_comparison.csv"
+      ]
+    },
+    {
+      "id": "17.bootstrap_percentiles",
+      "category": "frozen_protocol",
+      "value": [
+        0.025,
+        0.975
+      ],
+      "expression": "quantile(boot_delta_C, c(0.025, 0.975))",
+      "source_file": "scripts/17_fit_therapy_end_landmark.R",
+      "source_symbol": "boot_median_low/boot_median_high",
+      "anchor_text": "quantile(boot_delta_C, 0.025)",
+      "source_sha256": "b4f4ea9d472ab88a6664cb6db16ba8c7c586994a6cca50dea3c4b15053904765",
+      "scientific_meaning": "Percentile endpoints for paired cross-validated C-index differences; descriptive split variability, not a confidence interval.",
+      "estimand": "Paired C-index delta summaries in Figure 2E and supplementary diagnostics",
+      "validation_level": "dynamic_regression",
+      "affected_outputs": [
+        "results/tables/ov_therapy_end_landmark/cv_discrimination_paired_delta_summary.csv",
+        "results/figures/ov_therapy_end_landmark/Figure2_therapy_end_topology.pdf"
+      ]
+    },
+    {
+      "id": "17.landmark_scheme_list",
+      "category": "frozen_protocol",
+      "value": [
+        "none",
+        "fixed183",
+        "fixed270",
+        "fixed365",
+        "therapy_end",
+        "therapy_end_plus30",
+        "therapy_end_any",
+        "therapy_end_imputed"
+      ],
+      "expression": "schemes <- c(...)",
+      "source_file": "scripts/17_fit_therapy_end_landmark.R",
+      "source_symbol": "schemes",
+      "anchor_text": "schemes <- c(\"none\", \"fixed183\", \"fixed270\", \"fixed365\", \"therapy_end\", \"therapy_end_plus30\", \"therapy_end_any\", \"therapy_end_imputed\")",
+      "source_sha256": "b4f4ea9d472ab88a6664cb6db16ba8c7c586994a6cca50dea3c4b15053904765",
+      "scientific_meaning": "Complete prespecified landmark scheme list; order labels are scientific estimands.",
+      "estimand": "All time-origin sensitivity models",
+      "validation_level": "dynamic_regression",
+      "affected_outputs": [
+        "results/tables/ov_therapy_end_landmark/topology_by_landmark.csv",
+        "results/tables/supplementary/TableS5_landmark_OS_results.csv"
+      ]
+    },
+    {
+      "id": "17.multiple_imputation_methods",
+      "category": "frozen_protocol",
+      "value": {
+        "age_10y": "pmm",
+        "stage_group": "polyreg",
+        "residual_group": "polyreg"
+      },
+      "expression": "method = c(time=\"\", event=\"\", response4=\"\", noncr=\"\", orr_fail=\"\", age_10y=\"pmm\", stage_group=\"polyreg\", residual_group=\"polyreg\")",
+      "source_file": "scripts/17_fit_therapy_end_landmark.R",
+      "source_symbol": "method",
+      "anchor_text": "age_10y = \"pmm\",",
+      "source_sha256": "b4f4ea9d472ab88a6664cb6db16ba8c7c586994a6cca50dea3c4b15053904765",
+      "scientific_meaning": "MICE imputation model choices: predictive mean matching for age, proportional odds logistic regression for categorical stage and residual disease.",
+      "estimand": "Multiple-imputation sensitivity analysis",
+      "validation_level": "dynamic_regression",
+      "affected_outputs": [
+        "results/tables/ov_therapy_end_landmark/multiple_imputation_hr.csv",
+        "results/tables/ov_therapy_end_landmark/multiple_imputation_tests.csv",
+        "results/tables/supplementary/TableS5_landmark_OS_results.csv"
+      ]
+    },
+    {
+      "id": "02.covariate_scaling",
+      "category": "frozen_protocol",
+      "value": 10,
+      "expression": "age_10y = age / 10",
+      "source_file": "scripts/02_prepare_clinical_cohort.R",
+      "source_symbol": "age_10y",
+      "anchor_text": "age_10y = age / 10",
+      "source_sha256": "26ae55d9378a8021be984ee6af8f8c74af17f37ab7edc0274cd431b8999de8df",
+      "scientific_meaning": "Age effect is expressed per ten years; this is a protocol effect scale, not a cosmetic arithmetic constant.",
+      "estimand": "Adjusted TCGA-OV clinical models",
+      "validation_level": "dynamic_regression",
+      "affected_outputs": [
+        "data/processed/tcga_ov_phase0_clinical.csv",
+        "results/tables/ov_therapy_end_landmark/topology_by_landmark.csv"
+      ]
+    },
+    {
+      "id": "02.main_adjustment",
+      "category": "frozen_protocol",
+      "value": [
+        "age_10y",
+        "stage_group",
+        "residual_group"
+      ],
+      "expression": "covariates <- if (adjusted) c(\"age_10y\", \"stage_group\", \"residual_group\") else character()",
+      "source_file": "scripts/02_prepare_clinical_cohort.R",
+      "source_symbol": "covariates",
+      "anchor_text": "covariates <- if (adjusted) c(\"age_10y\", \"stage_group\", \"residual_group\") else character()",
+      "source_sha256": "26ae55d9378a8021be984ee6af8f8c74af17f37ab7edc0274cd431b8999de8df",
+      "scientific_meaning": "Primary adjusted covariate set in phase-0 clinical models.",
+      "estimand": "Adjusted clinical sensitivity models",
+      "validation_level": "dynamic_regression",
+      "affected_outputs": [
+        "results/tables/ov_therapy_end_landmark/topology_by_landmark.csv",
+        "manuscript/source/methods_results.md"
+      ]
+    },
+    {
+      "id": "02.equivalence_ci_level",
+      "category": "frozen_protocol",
+      "value": 0.9,
+      "expression": "qnorm(0.95)",
+      "source_file": "scripts/02_prepare_clinical_cohort.R",
+      "source_symbol": "z90",
+      "anchor_text": "z90 <- qnorm(0.95)",
+      "source_sha256": "26ae55d9378a8021be984ee6af8f8c74af17f37ab7edc0274cd431b8999de8df",
+      "scientific_meaning": "Two-sided 90% critical value for equivalence comparisons; not interchangeable with 1.96.",
+      "estimand": "Phase-0 pairwise equivalence CIs",
+      "validation_level": "dynamic_regression",
+      "affected_outputs": [
+        "results/tables/ov_therapy_end_landmark/topology_by_landmark.csv"
+      ]
+    },
+    {
+      "id": "18.main_adjustment",
+      "category": "frozen_protocol",
+      "value": [
+        "age_10y",
+        "stage_group",
+        "residual_group"
+      ],
+      "expression": "covars <- c(\"age_10y\", \"stage_group\", \"residual_group\")",
+      "source_file": "scripts/18_analyze_selection_regimen_power.R",
+      "source_symbol": "covars",
+      "anchor_text": "covars <- c(\"age_10y\", \"stage_group\", \"residual_group\")",
+      "source_sha256": "da9686971928f52e4723fefa03a71b13da5ecd496817f9fa0ddd248b4b6cc68f",
+      "scientific_meaning": "Primary covariate set for selection/regimen sensitivity models.",
+      "estimand": "Adjusted selection and regimen models",
+      "validation_level": "dynamic_regression",
+      "affected_outputs": [
+        "results/tables/ov_selection_regimen_power/regimen_restriction_topology.csv",
+        "results/tables/main/Table2_model_comparison.csv"
+      ]
+    },
+    {
+      "id": "18.inclusion_model",
+      "category": "frozen_protocol",
+      "value": "included ~ response4 + age_m + stage_m + residual_m + label_source + tss_group",
+      "expression": "glm(included ~ response4 + age_m + stage_m + residual_m + label_source + tss_group, binomial, elig)",
+      "source_file": "scripts/18_analyze_selection_regimen_power.R",
+      "source_symbol": "ps_fit",
+      "anchor_text": "ps_fit <- glm(included ~ response4 + age_m + stage_m + residual_m + label_source + tss_group, binomial, elig)",
+      "source_sha256": "da9686971928f52e4723fefa03a71b13da5ecd496817f9fa0ddd248b4b6cc68f",
+      "scientific_meaning": "Stabilized eligibility model; it is exploratory, unstable for sparse stage/site cells and not a validated selection-bias correction.",
+      "estimand": "Inverse probability of inclusion weighting sensitivity rows",
+      "validation_level": "dynamic_regression",
+      "affected_outputs": [
+        "results/tables/ov_selection_regimen_power/inclusion_model_coefficients.csv",
+        "results/tables/ov_selection_regimen_power/ipw_topology.csv"
+      ]
+    },
+    {
+      "id": "18.date_imputation_mechanism",
+      "category": "frozen_protocol",
+      "value": "within-response empirical resampling of observed plausible end dates",
+      "expression": "draw[miss] <- vapply(as.character(d_os$response4[miss]), function(r) sample(pool_ends[[r]], 1), numeric(1))",
+      "source_file": "scripts/18_analyze_selection_regimen_power.R",
+      "source_symbol": "draw/pool_ends",
+      "anchor_text": "sample(pool_ends[[r]], 1)",
+      "source_sha256": "da9686971928f52e4723fefa03a71b13da5ecd496817f9fa0ddd248b4b6cc68f",
+      "scientific_meaning": "Unusable treatment-end dates are drawn from observed plausible dates of the same response category, without survival conditioning.",
+      "estimand": "Stochastic treatment-end-date sensitivity",
+      "validation_level": "dynamic_regression",
+      "affected_outputs": [
+        "results/tables/ov_selection_regimen_power/stochastic_date_imputation_summary.csv",
+        "results/tables/supplementary/TableS3c_topology_delayed_entry_and_L_adjusted.csv"
+      ]
+    },
+    {
+      "id": "18.power_simulation_design",
+      "category": "frozen_protocol",
+      "value": "exponential event times with rate calibrated to median observed NCR follow-up; censoring by empirical resampling times configured multiplier",
+      "expression": "t_ev <- rexp(nrow(nc), rate * hr^x); t_c <- sample(nc$time, nrow(nc), replace = TRUE) * censoring_multiplier",
+      "source_file": "scripts/18_analyze_selection_regimen_power.R",
+      "source_symbol": "sim_power",
+      "anchor_text": "t_ev <- rexp(nrow(nc), rate * hr^x); t_c <- sample(nc$time, nrow(nc), replace = TRUE) * censoring_multiplier",
+      "source_sha256": "da9686971928f52e4723fefa03a71b13da5ecd496817f9fa0ddd248b4b6cc68f",
+      "scientific_meaning": "Hypothetical power design is a simulation based on observed follow-up, not an observed treatment effect. Full branch coverage has not been established.",
+      "estimand": "Design-only power simulation",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/ov_selection_regimen_power/pd_step_simulated_power.csv",
+        "results/tables/ov_selection_regimen_power/pd_step_required_sample_size.csv"
+      ]
+    },
+    {
+      "id": "14.locked_score_panel",
+      "category": "frozen_protocol",
+      "value": [
+        "general_proliferation",
+        "replication_composite",
+        "replication_licensing",
+        "dna_synthesis",
+        "atr_checkpoint",
+        "robust_nine_composite",
+        "MKI67_expression_z",
+        "replication_excess",
+        "licensing_given_proliferation"
+      ],
+      "expression": "scores_tested <- c(...)",
+      "source_file": "scripts/14_validate_locked_scores.R",
+      "source_symbol": "scores_tested",
+      "anchor_text": "scores_tested <- c(\"general_proliferation\", \"replication_composite\", \"replication_licensing\",",
+      "source_sha256": "8de0e3fce56b2d704938701359ce48e29b86c74b872448d70a32afcd0827a4d2",
+      "scientific_meaning": "Nine prespecified tested scores, including exploratory composite/RNA/protein derivatives; no data-driven addition.",
+      "estimand": "External score-direction validation",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/phase4_external_validation/meta_analysis_noncr_minus_cr.csv",
+        "results/tables/supplementary/TableS6_primary_external_scores.csv"
+      ]
+    },
+    {
+      "id": "14.meta_analysis_cohort_definitions",
+      "category": "frozen_protocol",
+      "value": [
+        "primary_external",
+        "external_plus_retracted",
+        "external_plus_TCGA",
+        "all_cohorts",
+        "external_all_histology",
+        "external_debulking_adjusted"
+      ],
+      "expression": "meta_specs <- tribble(...)",
+      "source_file": "scripts/14_validate_locked_scores.R",
+      "source_symbol": "meta_specs",
+      "anchor_text": "meta_specs <- tribble(",
+      "source_sha256": "8de0e3fce56b2d704938701359ce48e29b86c74b872448d70a32afcd0827a4d2",
+      "scientific_meaning": "Six prespecified meta-analysis cohort combinations retained for audit; the retracted cohort may appear only in explicitly labelled sensitivity specifications and primary evidence excludes it.",
+      "estimand": "External score meta-analyses",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/phase4_external_validation/meta_analysis_noncr_minus_cr.csv",
+        "results/tables/phase4_external_validation/GSE63885_four_class_scores.csv"
+      ]
+    },
+    {
+      "id": "14.external_se_ci_protocol",
+      "category": "frozen_protocol",
+      "value": 0.95,
+      "expression": "qnorm(0.975)",
+      "source_file": "scripts/14_validate_locked_scores.R",
+      "source_symbol": "external_se",
+      "anchor_text": "(REML_high - REML_low) / (2 * qnorm(0.975))",
+      "source_sha256": "8de0e3fce56b2d704938701359ce48e29b86c74b872448d70a32afcd0827a4d2",
+      "scientific_meaning": "Two-sided 95% normal quantile used to recover the external standard error from a reported interval.",
+      "estimand": "External score meta-analysis precision",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/phase4_external_validation/external_locked_scores_by_sample.csv"
+      ]
+    },
+    {
+      "id": "14.figure_errorbar_z",
+      "category": "math_or_presentation",
+      "value": 1.96,
+      "expression": "1.96 * se",
+      "source_file": "scripts/14_validate_locked_scores.R",
+      "source_symbol": "low/high",
+      "anchor_text": "low = estimate - 1.96 * se, high = estimate + 1.96 * se",
+      "source_sha256": "8de0e3fce56b2d704938701359ce48e29b86c74b872448d70a32afcd0827a4d2",
+      "scientific_meaning": "Approximate normal multiplier for plotted 95% error bars only; not used as a model-based interval or equivalence critical value.",
+      "estimand": "Displayed Figure S5 error bars",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/figures/supplementary/FigureS5_external_proliferation.pdf"
+      ]
+    },
+    {
+      "id": "06.adjustment_grid",
+      "category": "frozen_protocol",
+      "value": {
+        "response_only": [],
+        "pre_residual_technical": [
+          "age_z",
+          "stage_group",
+          "tss_collapsed",
+          "diagnosis_year_z"
+        ],
+        "full_technical": [
+          "age_z",
+          "stage_group",
+          "residual_group",
+          "tss_collapsed",
+          "diagnosis_year_z"
+        ],
+        "matched_no_purity": [
+          "age_z",
+          "stage_group",
+          "residual_group",
+          "tss_collapsed",
+          "diagnosis_year_z"
+        ],
+        "matched_pathology_purity": [
+          "age_z",
+          "stage_group",
+          "residual_group",
+          "tss_collapsed",
+          "diagnosis_year_z",
+          "pathology_tumor_pct_z"
+        ],
+        "matched_ESTIMATE_purity": [
+          "age_z",
+          "stage_group",
+          "residual_group",
+          "tss_collapsed",
+          "diagnosis_year_z",
+          "TumorPurity"
+        ]
+      },
+      "expression": "adjustment_sets <- list(...)",
+      "source_file": "scripts/06_validate_molecular_topology.R",
+      "source_symbol": "adjustment_sets",
+      "anchor_text": "adjustment_sets <- list(",
+      "source_sha256": "a5e01ce2b2d0057a165a228c2fc092ab4ed6c67d34e097ff4c00c0e5052afe31",
+      "scientific_meaning": "Six prespecified covariate/purity adjustment definitions for molecular topology validation; matched subsets use complete_on restrictions independently.",
+      "estimand": "Molecular topology validation grid",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/compact/molecular_topology/hallmark_topology_robustness.csv",
+        "results/tables/compact/molecular_topology/gene_topology_robustness.csv"
+      ]
+    },
+    {
+      "id": "06.label_source_definitions",
+      "category": "frozen_protocol",
+      "value": {
+        "unified_supplemental": "response4",
+        "curatedOvarianData_TCGA": "curated_response",
+        "xena_primary_clinical": "response_clinical"
+      },
+      "expression": "label_sets <- c(...)",
+      "source_file": "scripts/06_validate_molecular_topology.R",
+      "source_symbol": "label_sets",
+      "anchor_text": "label_sets <- c(",
+      "source_sha256": "a5e01ce2b2d0057a165a228c2fc092ab4ed6c67d34e097ff4c00c0e5052afe31",
+      "scientific_meaning": "Three response-label sources define separate validation strata; they are not interchangeable labels.",
+      "estimand": "Molecular topology label-source sensitivity",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/compact/molecular_topology/hallmark_topology_robustness.csv",
+        "manuscript/source/supplementary.md"
+      ]
+    },
+    {
+      "id": "06.pathology_zero_rule",
+      "category": "frozen_protocol",
+      "value": "normal, stromal and tumor percentages all recorded as exactly zero are treated as missing tumor purity",
+      "expression": "pathology_all_zero = !is.na(pathology_normal_pct)",
+      "source_file": "scripts/06_validate_molecular_topology.R",
+      "source_symbol": "pathology_all_zero",
+      "anchor_text": "pathology_all_zero = !is.na(pathology_normal_pct)",
+      "source_sha256": "a5e01ce2b2d0057a165a228c2fc092ab4ed6c67d34e097ff4c00c0e5052afe31",
+      "scientific_meaning": "Missing-data rule for implausible all-zero pathology composition; affects purity-adjusted complete cases.",
+      "estimand": "Pathology purity adjustment",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/compact/molecular_topology/hallmark_topology_robustness.csv"
+      ]
+    },
+    {
+      "id": "08.wgcna_algorithm_options",
+      "category": "frozen_protocol",
+      "value": {
+        "networkType": "signed hybrid",
+        "TOMType": "signed",
+        "corType": "bicor",
+        "pearsonFallback": "individual",
+        "pamRespectsDendro": false
+      },
+      "expression": "blockwiseModules(datExpr, ...)",
+      "source_file": "scripts/08_fit_wgcna_network.R",
+      "source_symbol": "blockwiseModules",
+      "anchor_text": "pamRespectsDendro = FALSE",
+      "source_sha256": "57684b8c895d651a7dd46b9f70fd2dd99160e4d7e7ad0798f95a4f2a4968d23a",
+      "scientific_meaning": "WGCNA network construction algorithm choices defining the modules; changing them defines a new analysis, not a runtime preference.",
+      "estimand": "Discovery WGCNA network and module eigengenes",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/compact/wgcna/soft_threshold.csv",
+        "results/tables/compact/wgcna/module_trait_results.csv"
+      ]
+    },
+    {
+      "id": "10.wgcna_algorithm_options",
+      "category": "frozen_protocol",
+      "value": {
+        "networkType": "signed hybrid",
+        "TOMType": "signed",
+        "corType": "bicor",
+        "pearsonFallback": "individual",
+        "pamRespectsDendro": false
+      },
+      "expression": "blockwiseModules(datExpr, ...)",
+      "source_file": "scripts/10_run_wgcna_sensitivity.R",
+      "source_symbol": "blockwiseModules",
+      "anchor_text": "pamRespectsDendro = FALSE",
+      "source_sha256": "2eb44a37c0d8762abc89ec200f3ab64e170165a16ffa96ae381d4a91aca0ac9c",
+      "scientific_meaning": "WGCNA algorithm choices for sensitivity networks; preserved as part of the frozen method, not opened as tuning knobs.",
+      "estimand": "WGCNA sensitivity networks",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/compact/wgcna_sensitivity/network_summary.csv"
+      ]
+    },
+    {
+      "id": "10.association_adjustment_layers",
+      "category": "frozen_protocol",
+      "value": {
+        "response_only": [],
+        "pre_residual": [
+          "age_z",
+          "stage_group",
+          "tss_collapsed",
+          "diagnosis_year_z"
+        ],
+        "full": [
+          "age_z",
+          "stage_group",
+          "tss_collapsed",
+          "diagnosis_year_z",
+          "residual_group"
+        ]
+      },
+      "expression": "association_sets <- list(...)",
+      "source_file": "scripts/10_run_wgcna_sensitivity.R",
+      "source_symbol": "association_sets",
+      "anchor_text": "association_sets <- list(",
+      "source_sha256": "2eb44a37c0d8762abc89ec200f3ab64e170165a16ffa96ae381d4a91aca0ac9c",
+      "scientific_meaning": "Three nested adjustment layers for module-trait tests; BH correction is applied within network, layer and test.",
+      "estimand": "WGCNA module-trait sensitivity",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/compact/wgcna_sensitivity/response_signal_stability_audit.csv"
+      ]
+    },
+    {
+      "id": "16.pancancer_adjustment_by_tumour",
+      "category": "frozen_protocol",
+      "value": {
+        "OV": "age_z + stage_late",
+        "LGG": "age_z + grade_high",
+        "BLCA": "age_z + stage_late"
+      },
+      "expression": "OV_all = list(..., covars = c(\"age_z\",\"stage_late\"), ...)",
+      "source_file": "scripts/16_fit_pancancer_topology.R",
+      "source_symbol": "covars",
+      "anchor_text": "OV_all = list(d = pt %>% filter(cancer == \"OV\"), covars = c(\"age_z\", \"stage_late\"), tier = \"reference\")",
+      "source_sha256": "e258744f51c8af4167da9e8b2952a9b1e286099ab71b306c47e4fbdc00258f53",
+      "scientific_meaning": "Tumour-type-specific adjustment sets and evidence tiers; must not be globally unified across OV, LGG and BLCA.",
+      "estimand": "Exploratory pan-cancer topology models",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/pancancer_topology/topology_models_by_set.csv"
+      ]
+    },
+    {
+      "id": "12.multiomics_nuisance_sets",
+      "category": "frozen_protocol",
+      "value": "three nuisance adjustment sets defined in nuisance_sets",
+      "expression": "nuisance_sets <- list(...)",
+      "source_file": "scripts/12_integrate_replication_multiomics.R",
+      "source_symbol": "nuisance_sets",
+      "anchor_text": "nuisance_sets <- list(",
+      "source_sha256": "2ba9c51a7a3ff31bdbd50bd0000f146036fd9f32cca81e03a09f372e0a50a66b",
+      "scientific_meaning": "Prespecified technical and biological nuisance adjustment sets and downstream interaction covariates.",
+      "estimand": "External multiomics replication models",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/phase3_replication_multiomics/multiomics_response_associations.csv",
+        "results/tables/phase3_replication_multiomics/score_response_associations.csv",
+        "results/tables/phase3_replication_multiomics/M3_multiomics_interactions.csv"
+      ]
+    },
+    {
+      "id": "12.multiomics_cv_formulas",
+      "category": "frozen_protocol",
+      "value": "five cross-validated response-discrimination formula definitions",
+      "expression": "cv_formulas <- list(...)",
+      "source_file": "scripts/12_integrate_replication_multiomics.R",
+      "source_symbol": "cv_formulas",
+      "anchor_text": "cv_formulas <- list(",
+      "source_sha256": "2ba9c51a7a3ff31bdbd50bd0000f146036fd9f32cca81e03a09f372e0a50a66b",
+      "scientific_meaning": "Five prespecified model formulas for replication discrimination; their response codings and predictors define distinct estimands.",
+      "estimand": "Multiomics replication discrimination",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/phase3_replication_multiomics/M3_clinical_increment_cv_summary.csv"
+      ]
+    },
+    {
+      "id": "12.or_wald_z",
+      "category": "frozen_protocol",
+      "value": 1.96,
+      "expression": "1.96 * se",
+      "source_file": "scripts/12_integrate_replication_multiomics.R",
+      "source_symbol": "CI95_low/CI95_high",
+      "anchor_text": "CI95_low = exp(estimate - 1.96 * se),",
+      "source_sha256": "2ba9c51a7a3ff31bdbd50bd0000f146036fd9f32cca81e03a09f372e0a50a66b",
+      "scientific_meaning": "Approximate 95% OR interval multiplier used for reported replication associations; if changed, must be replaced by a single exact confidence-level-derived critical value with regression.",
+      "estimand": "Odds-ratio intervals in multiomics replication",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/phase3_replication_multiomics/M3_multiomics_interactions.csv"
+      ]
+    },
+    {
+      "id": "03.sensitivity_model_formulas",
+      "category": "frozen_protocol",
+      "value": [
+        "response4 + age_10y + stage_missing + residual_missing",
+        "response_m3 + age_10y + stage_missing + residual_missing"
+      ],
+      "expression": "coxph(Surv(time,event) ~ response4/response_m3 + age_10y + stage_missing + residual_missing)",
+      "source_file": "scripts/03_run_clinical_sensitivity.R",
+      "source_symbol": "m1/m3",
+      "anchor_text": "m1 <- coxph(Surv(time, event) ~ response4 + age_10y + stage_missing + residual_missing, data = dat)",
+      "source_sha256": "312aab70612078d503f0e5b20ed244c65bd13895e7a801889d11b7aea9809612",
+      "scientific_meaning": "Phase-0 sensitivity models deliberately represent missing stage and residual disease as explicit categories; do not replace with the primary complete-case formula.",
+      "estimand": "Phase-0 clinical sensitivity models",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/ov_hgsoc_sensitivity/hgsoc_topology_by_setting.csv",
+        "manuscript/source/supplementary.md"
+      ]
+    },
+    {
+      "id": "05.surrogate_variable_method",
+      "category": "frozen_protocol",
+      "value": "leek",
+      "expression": "num.sv(expression, mod, method = \"leek\")",
+      "source_file": "scripts/05_fit_molecular_topology.R",
+      "source_symbol": "num.sv",
+      "anchor_text": "num.sv(expression, mod, method = \"leek\")",
+      "source_sha256": "cf1c0c2639acc7b6840e57fc591bb88888d8aee274604caabb78bbcd5c6b4adb",
+      "scientific_meaning": "Leek surrogate-variable method for expression confounding adjustment, bounded by configured maximum_surrogate_variables.",
+      "estimand": "Molecular topology discovery",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/compact/molecular_topology/hallmark_topology_robustness.csv"
+      ]
+    },
+    {
+      "id": "07.pathway_gsva_method",
+      "category": "frozen_protocol",
+      "value": {
+        "method": "GSVA",
+        "kcdf": "Gaussian",
+        "FDR": "BH"
+      },
+      "expression": "gsvaParam(...) with kcdf=\"Gaussian\"; p.adjust(method=\"BH\")",
+      "source_file": "scripts/07_run_pathway_enrichment.R",
+      "source_symbol": "gsva_param/FDR_all_collections",
+      "anchor_text": "kcdf = \"Gaussian\"",
+      "source_sha256": "38f60454da2698bf4c81b52e527af6f0cf2f31a11106af133404ddab7be6aa2f",
+      "scientific_meaning": "Gaussian-kernel GSVA for continuous expression scores and Benjamini-Hochberg FDR across the prespecified pathway collection.",
+      "estimand": "Pathway enrichment scores",
+      "validation_level": "static_inventory",
+      "affected_outputs": [
+        "results/tables/compact/pathway_enrichment/robust_M3_ranked_pathways.csv",
+        "manuscript/source/supplementary.md"
+      ]
+    }
+  ],
+  "governance_view_sha256": "8ab8bc232fc8e80a919b47349ad00ab79f99338d01c86a3c70f305c619d25ad2"
 }

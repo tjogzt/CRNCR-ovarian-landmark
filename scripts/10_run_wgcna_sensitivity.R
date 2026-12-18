@@ -136,6 +136,10 @@ expr_net_all <- sweep(expr_net_all, 1L, rowMeans(expr_net_all), FUN = "-")
 expr_net_all <- sweep(expr_net_all, 1L, rowMeans(expr_net_raw_all), FUN = "+")
 
 select_power <- function(datExpr, network_id) {
+  # Prefer the smallest soft-threshold power meeting both the scale-free R^2
+  # and connectivity rules. If none passes, rank the same observed fits by a
+  # documented proximity-with-penalty score and take the lowest near-best power.
+  # The returned table is the complete power-selection audit trail.
   message("Selecting soft threshold for ", network_id, "...")
   sft <- pickSoftThreshold(
     datExpr,
@@ -244,6 +248,11 @@ extract_global <- function(fit, coefs, network_id, adjustment, test_name, n) {
 }
 
 fit_module_associations <- function(me_keep, network_id) {
+  # Test each module eigengene in three nested adjustment layers. Response-only
+  # fits omit all covariates; pre-residual fits add age, stage, tissue source
+  # site and diagnosis year; full fits additionally adjust for residual disease.
+  # BH correction is applied within each network, adjustment layer and test,
+  # never across unrelated estimands.
   association_sets <- list(
     response_only = character(0),
     pre_residual = c("age_z", "stage_group", "tss_collapsed", "diagnosis_year_z"),
@@ -372,6 +381,8 @@ build_network <- function(n_genes, network_id) {
 
   message("Constructing ", network_id, " network with ", ncol(datExpr),
           " genes at power ", power_fit$power, "...")
+  # Reset the configured seed immediately before the only stochastic network
+  # construction call so prior power-selection work cannot shift the RNG state.
   set.seed(seed)
   net <- blockwiseModules(
     datExpr,
